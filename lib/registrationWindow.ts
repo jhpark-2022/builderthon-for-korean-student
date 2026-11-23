@@ -12,10 +12,14 @@ import { CONSENT_NOTICE_READY } from "@/data/crossingForm";
 /** 지금 등록을 받는 회차. crossing_registrations.event_slug에 그대로 들어갑니다. */
 export const CURRENT_EVENT = "crossing-seoul-2026-12";
 
-/** TODO: confirm. 등록 창. 예: opensAt "2026-10-20T12:00:00+09:00". 둘 다 null = 아직 안 엶. */
+/**
+ * 등록 창. 둘 다 null = 아직 안 엶.
+ * DECIDED 2026-11-23 (사용자: "일단 다 닫아줘"): 등록 마감. opensAt이 null이면 closed가 되지 않아 naru.community의 여는 시각을 함께 적습니다.
+ * DB에서도 새 등록을 막습니다(supabase/migrations/0026_crossing_registration_closed.sql).
+ */
 export const CROSSING_WINDOW: { opensAt: string | null; closesAt: string | null } = {
-  opensAt: null,
-  closesAt: null,
+  opensAt: "2026-11-15T00:00:00+09:00",
+  closesAt: "2026-11-23T16:10:00+09:00",
 };
 
 export type RegistrationState = "not_open" | "open" | "closed";

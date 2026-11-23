@@ -15,7 +15,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useLocale } from "@/lib/LocaleContext";
-import { naru, naruLinks, partnerContact, openChatLabels } from "@/data/naru";
+import { naru, naruLinks, partnerContact, openChatLabels, register as registerCopy } from "@/data/naru";
+import { CROSSING_WINDOW } from "@/lib/registrationWindow";
 import { decemberEventLabel, formatDecemberRange, DECEMBER_CITY } from "@/lib/naruDates";
 import OpenChatLink from "@/components/ui/OpenChatLink";
 import MobileChatBar from "@/components/shared/MobileChatBar";
@@ -80,7 +81,7 @@ export default function NaruHome() {
                 </div>
                 <div>
                   <p className={`break-keep ${HEADING} ${INK}`}>{t(C.decemberLine)}</p>
-                  <p className={`mt-1 break-keep ${META} ${SOFT}`}>{t(crossingCopy.noteShort)}</p>
+                  <p className={`mt-1 break-keep ${META} ${SOFT}`}>{/* DECIDED 2026-11-23: 마감 시각이 적히면 등록 시작 안내 대신 마감 안내. */}{t(CROSSING_WINDOW.closesAt ? registerCopy.closed : crossingCopy.noteShort)}</p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Link href="/crossing" onClick={() => track("naru_cta", { src: "home-crossing", to: "crossing" })} className={BTN_PRIMARY}>
                       {t(naru.events.crossingCta)}

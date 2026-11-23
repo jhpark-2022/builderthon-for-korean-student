@@ -116,6 +116,7 @@
 | 날짜 | 파일 | 한 줄 | 상태 |
 | --- | --- | --- | --- |
 | 11-09 | `readme-brief.md` | README를 읽는 사람 셋으로 | 적용 (dc4af93) |
+| 11-23 | `registration-close-brief.md` | 크로싱 서울 등록을 DB와 main에서 닫음 | 적용 |
 
 ## 3. 점검과 리뷰 (보고서)
 
