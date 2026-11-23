@@ -8,6 +8,7 @@
 
 ### 2026-11
 
+- [2026-11-23 크로싱 서울 등록 마감](#2026-11-23-registration-closed)
 - [2026-11-16 출제사 로고 크기와 레이지 요거트 바탕](#2026-11-16-problem-setter-logos)
 - [2026-11-16 프로그램 빈 화면](#2026-11-16-reveal-fix)
 - [2026-11-16 상금 후원에 법무법인 웨이브](#2026-11-16-lawfirm-wave)
@@ -578,6 +579,16 @@
 ### 2026-06
 
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
+
+---
+
+<a id="2026-11-23-registration-closed"></a>
+## 2026-11-23 크로싱 서울 등록 마감
+- 범위: lib/registrationWindow.ts, components/naru/redesign/NaruHome.tsx, supabase/migrations/0026_crossing_registration_closed.sql, docs/registration-close-brief.md, docs/README.md
+- 한 것: 사용자 요청("일단 다 닫아줘"). 16:10 KST로 마감. naru.community는 다른 Vercel 배포라 DB 트리거로 새 등록을 막고, main의 등록 창과 홈 안내도 마감으로 바꿈. 이미 들어온 등록은 그대로. 근거: brand 7장 팀 줄의 등록, 판단 질문은 이미 등록한 사람의 자리를 지키는 쪽.
+- 검증: tsc 통과. DB 행 수 그대로, 되돌리는 삽입 시험은 거절. 로컬 API 403 registration_closed.
+- 브리프: docs/registration-close-brief.md
+- 커밋: 919734e
 
 ---
 
