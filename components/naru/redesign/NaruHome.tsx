@@ -46,7 +46,10 @@ export default function NaruHome() {
         {/* ── 히어로 ─────────────────────────────────────────────── */}
         <section id="top" aria-labelledby="naru-title" className="pt-[calc(var(--site-header-height,96px)+28px)] lg:pt-[calc(var(--site-header-height,96px)+40px)]">
           <div className={FRAME}>
-            {/* DECIDED 2026-11-13 (사용자: naru.community에 맞춤): 인장을 오른쪽 위에 크게, 태그라인이 그 위로 겹쳐 지나갑니다. */}
+            {/* DECIDED 2026-11-13 (사용자: naru.community에 맞춤): 인장을 오른쪽 위에 크게, 태그라인이 그 위로 겹쳐 지나갑니다.
+                DECIDED 2026-12-10 (사용자: "overlap 된 부분들이 많음"): 겹침을 걷습니다. 1024, 768 폭에서는 태그라인이 인장 안의 "나루"를
+                덮어 둘 다 읽히지 않았습니다. 인장은 오른쪽 위 그대로이고, 제목은 인장 아래에서 시작합니다. 한국어 xl부터는 인장이 제목 오른쪽에 섭니다
+                (제목 둘째 줄 약 800px + 인장 280px이 1120px 안에 들어감). 영문 제목은 길어 xl에서도 인장 아래입니다. */}
             <div className="relative">
               <Image
                 src={locale === "en" ? "/naru/naru-master-en-v3-paper.svg" : "/naru/naru-master-v3-paper.png"}
@@ -55,9 +58,9 @@ export default function NaruHome() {
                 height={900}
                 unoptimized={locale === "en"}
                 priority
-                className="absolute right-0 top-0 block h-auto w-[150px] sm:w-[240px] lg:w-[420px]"
+                className="absolute right-0 top-0 block h-auto w-[120px] sm:w-[200px] xl:w-[280px]"
               />
-              <h1 id="naru-title" className={`relative z-10 break-keep pt-[72px] sm:pt-[104px] lg:pt-[120px] ${DISPLAY} ${NAVY}`}>
+              <h1 id="naru-title" className={`relative z-10 break-keep pt-[136px] sm:pt-[216px] ${locale === "en" ? "xl:pt-[296px]" : "xl:pt-[120px]"} ${DISPLAY} ${NAVY}`}>
                 <span className="block">{t(naru.hero.titleLine1)}</span>{" "}
                 <span className="block text-[#845185]">{t(naru.hero.titleLine2)}</span>
               </h1>

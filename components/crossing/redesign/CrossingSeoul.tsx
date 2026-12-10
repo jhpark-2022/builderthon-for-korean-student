@@ -446,7 +446,9 @@ export default function CrossingSeoul() {
               </div>
 
               {photos.length > 0 && (
-                <figure className="lg:col-span-6 lg:-mt-16">
+                <figure className={`lg:col-span-6 ${locale === "en" ? "" : "lg:-mt-16"}`}>
+                  {/* 2026-12-10 (사용자: "overlap 된 부분들이 많음"): 사진을 위로 당기는 -mt-16은 한국어 워드마크 폭에서만 맞습니다.
+                      영문 "CROSSING SEOUL."은 오른쪽 칸까지 넘어가 사진이 글자를 덮었습니다. */}
                   <button
                     type="button"
                     aria-haspopup="dialog"

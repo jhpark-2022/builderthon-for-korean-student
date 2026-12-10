@@ -13,6 +13,7 @@ import { SiteMenu, type SitemapPage } from "@/components/shared/SiteChrome";
 import type { SitePage } from "@/components/shared/PageChips";
 import PageSwipe from "@/components/shared/PageSwipe";
 import { useActiveSection, type NavAnchor } from "@/components/journey/JourneyNav";
+import { registrationState } from "@/lib/registrationWindow";
 
 // DECIDED 2026-11-07 (redesign/crossing): 세 페이지(나루 홈, 크로싱 서울, 8월 기록)의 새 헤더. JourneyNav를 대신합니다.
 // 목차는 가운데가 아니라 워드마크 바로 옆, 본문과 같은 왼쪽 선에서 시작합니다. 글자는 본문 크기(17px)이고,
@@ -20,7 +21,10 @@ import { useActiveSection, type NavAnchor } from "@/components/journey/JourneyNa
 // 순서는 이 페이지의 화면 순서입니다. naruNav의 순서는 옛 홈(함께하는 곳이 맨 위)의 것이라 여기서 다시 늘어놓습니다.
 // DECIDED 2026-11-15 (사용자: "https://naru.community/crossing 이거 대로 내 version update 해줘"): 남는 것(#gains)이 화면에 다시 서서 목차에도 둡니다.
 // 그 전 2026-11-12 dedupe R2는 남는 것을 뺐습니다.
-const ORDER = ["december", "gains", "partners", "register"];
+// DECIDED 2026-12-10 (사용자: "overlap 된 부분들이 많음"): 등록이 닫히면 #register 장이 화면에 없어 목차에서도 뺍니다.
+// 남아 있으면 첫 그리기 때 잡힌 #register(곧 사라짐)를 현위치 판정이 계속 붙잡아 "등록"에 불이 켜진 채였고,
+// 폰 목차 줄은 그 칸을 보이려고 오른쪽으로 밀려 "프로그램"이 "램"으로 잘려 메뉴 단추 밑에 깔린 것처럼 보였습니다.
+const ORDER = ["december", "gains", "partners", ...(registrationState() === "closed" ? [] : ["register"])];
 const CROSSING_ANCHORS: NavAnchor[] = ORDER.map((id) => naruNav.find((a) => a.id === id)).filter((a): a is NavAnchor => !!a);
 
 // DECIDED 2026-11-13: 8월 기록의 새 화면(components/archive/redesign/Aug2026.tsx)의 다섯 장. 다른 두 페이지와 같은 폭에서 목차가 섭니다.
@@ -50,6 +54,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
   const headerRef = useRef<HTMLElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [railShifted, setRailShifted] = useState(false);
 
   // 히어로와 스크롤 여백이 읽는 헤더 높이. JourneyNav와 같은 변수입니다.
   useEffect(() => {
@@ -93,6 +98,16 @@ export default function SiteHeader({ page }: { page: SitePage }) {
     const fade = 32; // 오른쪽 끝의 흐려지는 폭(mask)
     if (c.left < r.left || c.right > r.right - fade) rail.scrollLeft += c.left - r.left;
   }, [active]);
+
+  // 목차 줄이 끝까지 밀려 앞 칸이 반쯤 남을 때, 왼쪽 끝을 칼로 자른 듯 두지 않고 흐리게 합니다(2026-12-10 시각 점검).
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const onRail = () => setRailShifted(rail.scrollLeft > 2);
+    onRail();
+    rail.addEventListener("scroll", onRail, { passive: true });
+    return () => rail.removeEventListener("scroll", onRail);
+  }, []);
 
   const jump = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -183,7 +198,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
               <SiteMenu page={page} sitemap={SITEMAP} />
             </div>
             <nav aria-label={t(dict.nav.sectionsAria)} className="min-w-0 flex-1">
-              <div ref={railRef} className="flex min-h-[48px] items-center gap-6 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div ref={railRef} className={`flex min-h-[48px] items-center gap-6 overflow-x-auto pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
                 {sectionLinks("text-[0.9375rem]")}
               </div>
             </nav>

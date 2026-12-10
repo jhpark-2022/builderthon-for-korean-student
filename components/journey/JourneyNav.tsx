@@ -123,10 +123,11 @@ export function useActiveSection(enabled: boolean, anchors: NavAnchor[]) {
   useEffect(() => {
     // 2026-10-13 (폰 점검): 맨 위로 돌아오면 현위치를 비웁니다. 그 전에는 마지막 챕터의 칩이 맨 위에서도 켜져 있었습니다.
     if (!enabled) { setActive(null); return; }
-    const nodes = anchors
+    // 2026-12-10: 장이 그린 뒤에 사라질 수 있어(등록 마감 뒤 #register) 읽을 때마다 다시 찾습니다. 떨어져 나간 노드는 top이 0이라 늘 선 안으로 잡혔습니다.
+    const find = () => anchors
       .map((a) => document.getElementById(a.id))
       .filter((n): n is HTMLElement => !!n);
-    if (!nodes.length) return;
+    if (!find().length) return;
     // DECIDED 2026-10-13 (폰 점검): 현위치는 판정선(화면 높이의 35%, 적어도 140px)을 지난 마지막 항목입니다. 세 페이지 모두 같습니다.
     // 그 전에는 /naru만 이 방식이었고(2026-10-10, 구조 브리프 3.2) 홈과 /2026-08은 IntersectionObserver의 겹침 비율로
     // 골랐습니다. 그 비율은 문턱(0, 0.15, 0.4, 0.75)을 넘을 때만 갱신돼서, 칩으로 뛰어 내려간 직후에는 지나온 긴 챕터의
@@ -136,6 +137,8 @@ export function useActiveSection(enabled: boolean, anchors: NavAnchor[]) {
     const read = () => {
       raf = 0;
       let current: string | null = null;
+      const nodes = find();
+      if (!nodes.length) { setActive(null); return; }
       const line = Math.max(140, window.innerHeight * 0.35);
       for (const n of nodes) if (n.getBoundingClientRect().top <= line) current = n.id;
       // 2026-11-05 (사용자: /crossing 목차 다시, 마지막 칸 "등록"): 페이지 끝에 닿았고 마지막 항목이 화면 안에 있으면 마지막 항목이 현위치입니다.
