@@ -6,6 +6,10 @@
 
 ## 목차
 
+### 2026-12
+
+- [2026-12-10 겹침 점검](#2026-12-10-overlap-review)
+
 ### 2026-11
 
 - [2026-11-23 크로싱 서울 등록 마감](#2026-11-23-registration-closed)
@@ -579,6 +583,15 @@
 ### 2026-06
 
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
+
+---
+
+<a id="2026-12-10-overlap-review"></a>
+## 2026-12-10 겹침 점검
+- 범위: components/naru/redesign/NaruHome.tsx, components/crossing/redesign/CrossingSeoul.tsx, components/shared/SiteHeader.tsx, components/journey/JourneyNav.tsx
+- 한 것: 사용자 요청("overlap 된 부분들이 많음"). 세 페이지와 도구 페이지를 다섯 폭, 두 언어로 점검해 겹침 셋을 고침. 홈 히어로는 제목이 인장 위를 지나가지 않고 인장 아래(한국어 xl부터 왼쪽)에서 시작(2026-11-13 결정을 대신함). 영문 /crossing 히어로 사진이 워드마크를 덮던 -mt-16은 한국어에만. 등록 마감 뒤 목차의 "등록" 칸을 빼고 현위치 판정이 사라진 장을 잡지 않게 함. 근거: brand 10장 사이트 규칙(글은 하나의 축), 판단 질문은 읽히는 첫 화면 쪽.
+- 검증: tsc 통과. 1440, 1280, 1024, 768, 390, 360 폭 한국어와 영어에서 자동 겹침 검사 0(매니페스토 슬라이드 화살표 제외).
+- 커밋: 4645602
 
 ---
 
