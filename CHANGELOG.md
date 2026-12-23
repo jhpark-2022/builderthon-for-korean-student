@@ -8,6 +8,7 @@
 
 ### 2026-12
 
+- [2026-12-23 Brand Boost 찾음, 웨이브 링크 보류](#2026-12-23-brandboost)
 - [2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역](#2026-12-23-december-retro)
 - [2026-12-23 홈 정렬, 새 매니페스토, 함께한 사람들](#2026-12-23-home-manifesto-people)
 - [2026-12-10 겹침 점검](#2026-12-10-overlap-review)
@@ -587,6 +588,13 @@
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
 
 ---
+
+<a id="2026-12-23-brandboost"></a>
+## 2026-12-23 Brand Boost 찾음, 웨이브 링크 보류
+- 범위: data/partnerInfo.ts, components/crossing/redesign/CrossingSeoul.tsx, components/archive/redesign/Aug2026.tsx
+- 한 것: 사용자 요청("brand boost 를 주식회사 쭉, 건국대 창업지원관 쪽에 있을거임"). Brand Boost(주식회사 쭉)의 공식 사이트 brandboost.kr와 소개, 8월 내역(굿즈 60세트)을 넣었다. 근거는 LinkedIn 회사 페이지의 주소(능동로 120)와 메일 도메인 brand-boost.asia.
+  법무법인 웨이브는 받은 로고가 wavelaw.co.kr의 로고와 달라, 같은 곳인지 확인할 때까지 링크와 소개를 비웠다. 근거: brand 9장 금액 예외 둘째(내역 자리).
+- 검증: tsc, build 통과.
 
 <a id="2026-12-23-december-retro"></a>
 ## 2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역

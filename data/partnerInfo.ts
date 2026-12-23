@@ -1,13 +1,15 @@
 // DECIDED 2026-12-23 (사용자: "브랜드들은 클릭하면 거기 웹사이트로 이동, 그리고 회사 소개도 나오면 좋겠음", "the description of the companies need to be the same or similar length"):
 // 로고 이름(data/naru.ts, components/archive/redesign/copy.ts의 name)마다 공식 사이트와 한 줄 소개. 한국어 28~36자, 영어 76~90자로 길이를 맞춥니다.
 // 소개는 각 회사의 공식 사이트(없으면 LinkedIn 회사 페이지)에서 2026-12-23에 읽은 말로만 썼고, 최상급, 금지어(brand 9장), 가운뎃점, em dash는 뺐습니다.
-// url이 없는 곳은 공식 주소를 확인하지 못한 곳이라 링크를 걸지 않습니다(싱가포르 한인회, NUS Korea Society). Brand Boost는 확인이 안 돼 소개도 비웁니다.
+// url이 없는 곳은 공식 주소를 확인하지 못한 곳이라 링크를 걸지 않습니다(싱가포르 한인회: koreansingapore.org가 열리지 않음, NUS Korea Society: 계정을 못 찾음).
+// 법무법인 웨이브는 받은 로고(금색 마름모)가 wavelaw.co.kr의 로고와 달라 같은 곳인지 확인 전이라 링크와 소개를 비웁니다.
+// Brand Boost는 주식회사 쭉(ZOOC, 건국대 창의관)의 서비스(사용자, LinkedIn 회사 페이지, brandboost.kr 2026-12-23).
 
 // DECIDED 2026-12-23 (사용자: "얼마나 후원을 해주었는지도 8월이랑 12월 dropbox mcp 써서 파악하고 반영도 해줘", "merge to the main, 내역까지"):
 // aug, dec는 그 행사에서 실제로 받은 것(12월은 취소 전 확정된 것). Dropbox 자료와 Gmail에서 확인된 값만 쓰고, 자료끼리 어긋나는 금액
 // (8월 해시드 요청액, 12월 법무법인 웨이브, AXMOS)은 쓰지 않습니다. brand 9장 금액 예외에 이 자리를 더했습니다.
 export type Note = { ko: string; en: string };
-export type PartnerInfo = { url?: string; ko: string; en: string; aug?: Note; dec?: Note };
+export type PartnerInfo = { url?: string; ko?: string; en?: string; aug?: Note; dec?: Note };
 const n = (ko: string, en: string): Note => ({ ko, en });
 
 export const partnerInfo: Record<string, PartnerInfo> = {
@@ -26,6 +28,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   "Jeju Haenyeo": { url: "https://jejuhaenyeosg.com/", ko: "제주 해녀의 음식과 이야기를 공연처럼 선보이는 싱가포르 다이닝", en: "A performance dining experience in Singapore built on the food and stories of Jeju haenyeo", aug: n("0→100 상 음료 바우처", "Drink vouchers for the 0→100 award") },
   "Onword Lab": { url: "https://www.onwordlab.com/", ko: "업종별 AI 에이전트 팀으로 오래된 회사의 반복 업무를 맡는 회사", en: "A company deploying industry AI agent teams to take busy work off older businesses", aug: n("멘토링", "Mentoring") },
   REmited: { url: "https://www.linkedin.com/company/remited/", ko: "영수증 구매 데이터로 브랜드에 소비자 행동 데이터를 주는 서비스", en: "A Seoul data service that turns receipt purchase data into consumer insight for brands", aug: n("멘토링", "Mentoring") },
+  "Brand Boost": { url: "https://www.brandboost.kr/", ko: "AI로 제작 사양을 정리해 파트너와 잇는 맞춤 제작 서비스", en: "A custom merch service that uses AI to spec each order and match it with the right maker", aug: n("굿즈, 후드와 캡 60세트", "Merch, 60 hoodie and cap sets") },
   Hashed: { url: "https://www.hashed.com/", ko: "AI, 크립토 등 프런티어 기술 창업자에 초기 투자하는 벤처 펀드", en: "An early-stage venture fund backing founders in AI, crypto and other frontier technology", aug: n("Day 1 장소비 지원", "Funding for the Day 1 venue") },
   "SMU KSA": { url: "https://www.linkedin.com/company/smu-komos/", ko: "싱가포르경영대학교의 한인 학생들이 직접 꾸리는 학생회", en: "The Korean student association at Singapore Management University, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
   "NUS Korea Society": { ko: "싱가포르국립대학교의 한인 학생들이 직접 꾸리는 학생회", en: "The Korean student society at the National University of Singapore, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
@@ -41,7 +44,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   Lovable: { url: "https://lovable.dev/", ko: "대화로 설명하면 웹 앱과 사이트를 만들어 주는 AI 개발 도구", en: "An AI building tool that turns plain-language prompts into working web apps and sites", dec: n("참가자 1인 100 크레딧", "100 credits per participant") },
   Readray: { url: "https://readray.ai", ko: "논문, 영상, 글을 함께 읽으며 핵심을 정리해 주는 AI 도구", en: "An AI reading tool, formerly LilysAI, that summarizes papers, videos and articles", dec: n("수상 팀원 15명, Pro 2개월", "Two months of Pro for 15 award winners") },
   "와이드모바일 도시락eSIM WideMobile": { url: "https://www.dosirakesim.com/", ko: "유심 교체 없이 해외에서 데이터를 쓰는 eSIM 서비스 도시락이심", en: "Dosirak eSIM, a service for using mobile data abroad without swapping your SIM card", dec: n("상금 100만 원, 두 부문 50만 원씩", "KRW 1,000,000 in prizes, 500,000 for each of two awards") },
-  "법무법인 웨이브 Lawfirm WAVE": { url: "https://www.wavelaw.co.kr", ko: "기업과 스타트업의 법률 문제를 한 팀으로 맡는 법무법인", en: "A Korean law firm handling corporate and startup legal work as a single integrated team", dec: n("상금", "Prize money") },
+  "법무법인 웨이브 Lawfirm WAVE": { dec: n("상금", "Prize money") },
   "Terminal Espresso House": { url: "https://www.linkedin.com/company/terminalespressohouse/", ko: "한국에서 에스프레소 하우스 매장을 운영하는 커피 브랜드", en: "A Korean coffee brand running an espresso house, which supplied the event's snacks", dec: n("다과", "Refreshments") },
   "트레바리 TREVARI": { url: "https://trevari.co.kr", ko: "한 달에 한 권 읽고, 쓰고, 대화하는 독서모임 커뮤니티", en: "A Korean book club community where members read a book a month, write and meet to talk", dec: n("독서모임 10만 원 쿠폰 80장", "80 book club vouchers worth KRW 100,000 each") },
   "Carraway & Gatsby Corporation": { url: "https://cgcorp.io", ko: "AI와 소프트웨어 프로덕트를 직접 만들고 운영하는 독립 회사", en: "An independent AI and software company that builds and runs its own web products", dec: n("Day 1 Lovable 워크숍 진행", "Ran the Day 1 Lovable workshop") },

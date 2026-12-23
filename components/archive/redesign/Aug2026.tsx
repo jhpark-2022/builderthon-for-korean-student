@@ -66,7 +66,7 @@ function Logos({ list, cols }: { list: Logo[]; cols: string }) {
               <div className={CARD}>{img}</div>
             )}
             {info?.aug && <p className={`mt-2 break-keep ${META} font-semibold ${INK}`}>{t(info.aug)}</p>}
-            {info && <p className={`${info.aug ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{t(info)}</p>}
+            {info && <p className={`${info.aug ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{info.ko && info.en ? t({ ko: info.ko, en: info.en }) : ""}</p>}
           </li>
         );
       })}

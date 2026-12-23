@@ -322,7 +322,7 @@ function PartnerCell({ l, caption, area, maxH, size, className = "" }: { l: Part
       )}
       {caption && <p className={`mt-2 break-keep ${META} font-semibold ${INK}`}>{caption}</p>}
       {info?.dec && <p className={`${caption ? "mt-0.5" : "mt-2"} break-keep ${META} ${INK}`}>{t(info.dec)}</p>}
-      {info && <p className={`${caption || info.dec ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{t(info)}</p>}
+      {info && <p className={`${caption || info.dec ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{info.ko && info.en ? t({ ko: info.ko, en: info.en }) : ""}</p>}
     </div>
   );
 }
