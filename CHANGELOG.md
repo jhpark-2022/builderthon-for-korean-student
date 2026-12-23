@@ -594,7 +594,7 @@
 - 범위: data/partnerInfo.ts, components/crossing/redesign/CrossingSeoul.tsx, components/archive/redesign/Aug2026.tsx
 - 한 것: 사용자 요청("brand boost 를 주식회사 쭉, 건국대 창업지원관 쪽에 있을거임"). Brand Boost(주식회사 쭉)의 공식 사이트 brandboost.kr와 소개, 8월 내역(굿즈 60세트)을 넣었다. 근거는 LinkedIn 회사 페이지의 주소(능동로 120)와 메일 도메인 brand-boost.asia.
   법무법인 웨이브는 받은 로고가 wavelaw.co.kr의 로고와 달라, 같은 곳인지 확인할 때까지 링크와 소개를 비웠다. 근거: brand 9장 금액 예외 둘째(내역 자리).
-- 같은 날 뒤(사용자: "그냥 없는거는 검색해서 찾아봐봐"): 싱가포르 한인회는 인스타그램 @koreanassociation.sg, SMU KSA는 KOMOS 인스타그램 @komos_sg, 법무법인 웨이브는 wavelaw.co.kr(영문명 Lawfirm WAVE)로 연결. NUS Korea Society는 못 찾아 링크 없음.
+- 같은 날 뒤(사용자: "그냥 없는거는 검색해서 찾아봐봐"): 싱가포르 한인회는 인스타그램 @koreanassociation.sg, SMU KSA는 KOMOS 인스타그램 @komos_sg, 법무법인 웨이브는 wavelaw.co.kr(영문명 Lawfirm WAVE)로 연결. NUS Korea Society는 이어서 사용자("링크드인에서도 확인을 해봐")대로 LinkedIn에서 찾아 KORIDGE 싱가포르 국립대학교 한인회 페이지로 연결.
 - 검증: tsc, build 통과.
 
 <a id="2026-12-23-december-retro"></a>

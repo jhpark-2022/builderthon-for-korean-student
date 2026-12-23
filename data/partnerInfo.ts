@@ -1,7 +1,7 @@
 // DECIDED 2026-12-23 (사용자: "브랜드들은 클릭하면 거기 웹사이트로 이동, 그리고 회사 소개도 나오면 좋겠음", "the description of the companies need to be the same or similar length"):
 // 로고 이름(data/naru.ts, components/archive/redesign/copy.ts의 name)마다 공식 사이트와 한 줄 소개. 한국어 28~36자, 영어 76~90자로 길이를 맞춥니다.
 // 소개는 각 회사의 공식 사이트(없으면 LinkedIn 회사 페이지)에서 2026-12-23에 읽은 말로만 썼고, 최상급, 금지어(brand 9장), 가운뎃점, em dash는 뺐습니다.
-// url이 없는 곳은 공식 계정을 찾지 못한 곳이라 링크를 걸지 않습니다(NUS Korea Society: LinkedIn, Instagram, Gmail, Dropbox에서 못 찾음).
+// NUS Korea Society는 LinkedIn 회사 페이지 "KORIDGE 싱가포르 국립대학교 한인회"(회장 경력의 NUSKS가 가리키는 곳). 페이지에 적힌 인스타그램 @nus__ks는 열리지 않아 LinkedIn으로.
 // 싱가포르 한인회(koreansingapore.org가 열리지 않음)와 SMU KSA(KOMOS)는 공식 인스타그램으로. 법무법인 웨이브는 wavelaw.co.kr(영문명 Lawfirm WAVE, 2026-02 리뉴얼로 로고가 바뀐 것으로 봄).
 // Brand Boost는 주식회사 쭉(ZOOC, 건국대 창의관)의 서비스(사용자, LinkedIn 회사 페이지, brandboost.kr 2026-12-23).
 
@@ -31,7 +31,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   "Brand Boost": { url: "https://www.brandboost.kr/", ko: "AI로 제작 사양을 정리해 파트너와 잇는 맞춤 제작 서비스", en: "A custom merch service that uses AI to spec each order and match it with the right maker", aug: n("굿즈, 후드와 캡 60세트", "Merch, 60 hoodie and cap sets") },
   Hashed: { url: "https://www.hashed.com/", ko: "AI, 크립토 등 프런티어 기술 창업자에 초기 투자하는 벤처 펀드", en: "An early-stage venture fund backing founders in AI, crypto and other frontier technology", aug: n("Day 1 장소비 지원", "Funding for the Day 1 venue") },
   "SMU KSA": { url: "https://www.instagram.com/komos_sg/", ko: "싱가포르경영대학교의 한인 학생들이 직접 꾸리는 학생회", en: "The Korean student association at Singapore Management University, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
-  "NUS Korea Society": { ko: "싱가포르국립대학교의 한인 학생들이 직접 꾸리는 학생회", en: "The Korean student society at the National University of Singapore, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
+  "NUS Korea Society": { url: "https://www.linkedin.com/company/koridge/", ko: "싱가포르국립대학교의 한인 학생들이 직접 꾸리는 학생회", en: "The Korean student society at the National University of Singapore, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
   "NTU KSA": { url: "https://www.linkedin.com/company/ntu-ksa-korean-student-association/", ko: "난양공과대학교의 한인 학생들이 직접 꾸리는 한인 학생회", en: "The Korean student association at Nanyang Technological University, run by its students", aug: n("주관, 모객과 설명회", "Organiser, recruiting and the info session") },
 
   "Lazy Yogurt": { url: "https://www.lazyyogurt.com/", ko: "72시간 동안 유청을 걸러 만드는 수제 그릭요거트 브랜드", en: "A handmade Greek yogurt brand from Seoul that strains its yogurt for 72 hours", dec: n("이슈 출제, 우수팀 후속 미팅", "Set an issue, follow-up meeting for the top team") },
