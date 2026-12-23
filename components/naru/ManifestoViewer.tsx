@@ -6,7 +6,7 @@
 // 내려받기 버튼 대신 PDF의 쪽을 이미지로 뽑아(public/naru/manifesto/{ko,en}-N.jpg) 옆으로 넘깁니다.
 // 폰 폭에 A4 한 장이면 본문 글자가 작아서, 쪽을 누르면 전체 화면으로 커지고 거기서도 넘기고 확대해 읽습니다.
 // 넘기기는 라이브러리 없이 가로 스크롤 스냅입니다. 손가락 스와이프, 트랙패드, 키보드(←, →, Esc)가 같은 길로 갑니다.
-// 원본은 docs/manifesto-web/{ko,en}.html입니다. 고친 뒤 이미지를 다시 뽑습니다:
+// 원본(2026-12-23부터): 한국어는 Dropbox 12월 빌더톤/그룹 기획/메니페스토.pdf, 영어는 docs/manifesto-web/en-2026-12.html. PDF를 pdftoppm으로 뽑습니다. 그 전 방식:
 //   Chrome --headless --no-pdf-header-footer --print-to-pdf로 PDF, pdftoppm -scale-to-x 2400(ko-N)과 1000(ko-s-N)으로 PNG,
 //   크림 #FCFBF8을 곱해(PIL ImageChops.multiply) jpeg 88. 쪽 수가 바뀌면 아래 PAGES도 바꿉니다.
 
@@ -16,13 +16,18 @@ import { createPortal } from "react-dom";
 import { track } from "@vercel/analytics";
 import { BODY, META } from "@/components/ui/typography";
 
-const PAGES = { ko: 6, en: 7 } as const;
+const PAGES = { ko: 6, en: 6 } as const;
 // 이미지를 다시 뽑으면 올립니다. 파일 이름이 같아 브라우저가 옛 쪽을 보여 주지 않게.
-const V = "20261031b";
+const V = "20261223";
 // 뽑은 이미지의 크기. 2026-10-25 (사용자: "너무 흐린데"): 1400px 한 벌을 next/image가 다시 줄이고 눌러 글자가 흐렸습니다.
 // 넘기는 줄은 1000px(-s-), 전체 화면은 2400px 원본을 최적화 없이(unoptimized) 그대로 씁니다.
-const SMALL = { w: 1000, h: 1416 };
-const LARGE = { w: 2400, h: 3397 };
+// DECIDED 2026-12-23 (사용자: Downloads/메니페스토.pdf "이거"): 한국어는 새 매니페스토(편지글, 6쪽, Letter 판)로 바꿉니다.
+// 원본은 Dropbox 12월 빌더톤/그룹 기획/메니페스토.pdf. 같은 날 사용자("영어 버전으로도 만들어줘"): 영어는 그 번역을 같은 Letter 판 6쪽으로
+// 조판했습니다(docs/manifesto-web/en-2026-12.html, Chrome --print-to-pdf). 그 전 영어 7쪽(A4)은 docs/manifesto-web/en.html에 남아 있습니다.
+const SIZES = {
+  ko: { small: { w: 1000, h: 1295 }, large: { w: 2400, h: 3106 } },
+  en: { small: { w: 1000, h: 1295 }, large: { w: 2400, h: 3106 } },
+} as const;
 
 type Props = { locale: "ko" | "en"; t: (p: { ko: string; en: string }) => string };
 
@@ -139,9 +144,11 @@ export default function ManifestoViewer({ locale, t }: Props) {
       {/* 쪽은 가운데에 서고 양옆 쪽이 조금 보여 넘길 수 있다는 것을 말합니다. */}
       {/* DECIDED 2026-10-26 (사용자: "누르기 전에도 슬라이더 화살표"): 화살표가 넘기는 줄 위 양옆에 섭니다(전체 화면과 같은 자리). 끝에서는 반대쪽 끝으로. */}
       {/* 2026-10-26 (사용자: "아예 잘리는 경계를 넓혀야"): sm부터 넘기는 줄이 글 기둥을 벗어나 화면 폭(양옆 24px 남김, 최대 72rem)까지 넓어집니다.
-          옆 쪽이 글 기둥 끝에서 잘리지 않고 화면 쪽으로 이어집니다. html의 overflow-x: clip이 가로 넘침을 막습니다. */}
+          옆 쪽이 글 기둥 끝에서 잘리지 않고 화면 쪽으로 이어집니다. html의 overflow-x: clip이 가로 넘침을 막습니다.
+          DECIDED 2026-12-23 (사용자, 스크린숏: "삐져나와 있음"): 나루 홈에서는 이 줄이 테두리 상자의 오른쪽 7칸 안에 있어, 넓힌 줄이
+          그 칸 가운데를 기준으로 퍼져 상자 오른쪽 선 밖으로 나가고 왼쪽 화살표는 글 칸 한가운데에 떴습니다. 넓히기를 걷고 줄은 제 칸 안에 둡니다. */}
       <div
-        className="relative sm:left-1/2 sm:w-[min(calc(100vw-48px),72rem)] sm:-translate-x-1/2"
+        className="relative"
         onPointerEnter={(e) => { if (e.pointerType === "mouse") setHold(true); }}
         onPointerLeave={(e) => { if (e.pointerType === "mouse") setHold(false); }}
         onFocus={() => setHold(true)}
@@ -173,17 +180,17 @@ export default function ManifestoViewer({ locale, t }: Props) {
             // 2026-10-26 (사용자: "그라디언트로 빠지는 페이지 너무 금방 사라져"): 양끝 흐림을 14% → 8%로 좁히고 끝도 35%까지만 흐립니다. 옆 쪽 불투명도 0.7 → 0.85.
             style={{ opacity: i === a.index ? 1 : 0.85 }}
           >
-            <Image src={thumbs[i]} alt="" width={SMALL.w} height={SMALL.h} unoptimized loading={i < 2 ? "eager" : "lazy"} className="block h-auto w-full" />
+            <Image src={thumbs[i]} alt="" width={SIZES[locale].small.w} height={SIZES[locale].small.h} unoptimized loading={i < 2 ? "eager" : "lazy"} className="block h-auto w-full" />
           </button>
         ))}
         <span aria-hidden className="w-[calc((100%-min(78vw,420px))/2-12px)] shrink-0 sm:w-[calc((100%-420px)/2-16px)]" />
       </div>
       {/* DECIDED 2026-11-15 (모바일 점검): 폰에서는 화살표가 표지 글 위에 얹혀 가려서 숨깁니다. 폰은 밀어 넘기기와 아래 점으로 넘깁니다(크게 보기와 같음). */}
-      <Arrow dir="prev" onClick={() => step(-1)} disabled={false} label={prevLabel} className="absolute left-[4px] top-1/2 z-10 hidden -translate-y-1/2 sm:left-[12px] sm:flex" />
-      <Arrow dir="next" onClick={() => step(1)} disabled={false} label={nextLabel} className="absolute right-[4px] top-1/2 z-10 hidden -translate-y-1/2 sm:right-[12px] sm:flex" />
+      {/* DECIDED 2026-12-23 (화면 점검 하): 쪽 위 양끝의 화살표가 옆 쪽 글 위에 얹혀, 아래 점 줄 양옆으로 옮깁니다. */}
       </div>
       {/* 애플식 점 줄: 지금 쪽은 길쭉한 알약이 되어 3.5초 동안 차오르고, 나머지는 점. 점을 누르면 그 쪽으로. 오른쪽에 재생/정지. */}
       <div className="mt-[16px] flex items-center justify-center gap-[8px]">
+        <Arrow dir="prev" onClick={() => step(-1)} disabled={false} label={prevLabel} className="hidden sm:flex" />
         <div role="group" aria-label={t({ ko: "쪽 고르기", en: "Choose a page" })} className="flex items-center">
           {Array.from({ length: count }, (_, i) => {
             const here = i === a.index;
@@ -212,6 +219,7 @@ export default function ManifestoViewer({ locale, t }: Props) {
             );
           })}
         </div>
+        <Arrow dir="next" onClick={() => step(1)} disabled={false} label={nextLabel} className="hidden sm:flex" />
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
@@ -243,7 +251,7 @@ export default function ManifestoViewer({ locale, t }: Props) {
           >
             {srcs.map((src, i) => (
               <div key={src} data-slide className="flex h-full w-full shrink-0 snap-center justify-center overflow-y-auto px-[8px] pb-[16px] sm:px-[24px]">
-                <Image src={src} alt={alt(i)} width={LARGE.w} height={LARGE.h} unoptimized loading={Math.abs(i - b.index) <= 1 ? "eager" : "lazy"} className="h-auto w-full max-w-[900px] self-start rounded-lg sm:h-full sm:w-auto sm:max-w-full sm:object-contain" />
+                <Image src={src} alt={alt(i)} width={SIZES[locale].large.w} height={SIZES[locale].large.h} unoptimized loading={Math.abs(i - b.index) <= 1 ? "eager" : "lazy"} className="h-auto w-full max-w-[900px] self-start rounded-lg sm:h-full sm:w-auto sm:max-w-full sm:object-contain" />
               </div>
             ))}
           </div>
