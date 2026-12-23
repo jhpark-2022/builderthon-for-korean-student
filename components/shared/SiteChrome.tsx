@@ -143,7 +143,9 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
         className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-[0.9375rem] font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
       >
         {current?.label}
-        {page === "aug" && (
+        {/* DECIDED 2026-12-23 (사용자: "영상 멈추기 버튼이 왜 있지?"): 지금 /2026-08(Aug2026)에는 영상도 로고 띠도 없어 멈출 게 없습니다.
+            멈출 움직임을 넘겨주는 옛 8월 화면(Journey, onMotionToggle)에서만 섭니다. */}
+        {page === "aug" && onMotionToggle && (
           <Image src="/partners/zero100-wordmark.png" alt="" width={602} height={127} className="h-3 w-auto opacity-70 brightness-0" />
         )}
         <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
