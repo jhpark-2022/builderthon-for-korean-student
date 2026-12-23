@@ -15,7 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useLocale } from "@/lib/LocaleContext";
-import { naru, naruLinks, partnerContact } from "@/data/naru";
+import { naru, naruLinks } from "@/data/naru";
 import { decemberEventLabel, formatDecemberRange, DECEMBER_CITY } from "@/lib/naruDates";
 import MobileChatBar from "@/components/shared/MobileChatBar";
 import ManifestoViewer from "@/components/naru/ManifestoViewer";
@@ -24,6 +24,7 @@ import { DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_
 import MediaSection from "@/components/shared/MediaSection";
 import { copy as C } from "./copy";
 import { retro } from "@/components/crossing/redesign/retroCopy";
+import { aug } from "@/components/archive/redesign/copy";
 
 /** "주최 HOST"에서 한국어 이름만. 영문 화면은 "Host"처럼 첫 글자만 크게. */
 function roleName(text: string) {
@@ -37,6 +38,7 @@ const ROW = `grid gap-2 border-b ${RULE} py-5 lg:grid-cols-[11rem_minmax(0,1fr)]
 export default function NaruHome() {
   const { t, locale } = useLocale();
   const crew = naru.how.layers.find((l) => l.join.id === "join-crew");
+  const photo = naru.eventHero.photos.find((p) => !!p.src);
 
   return (
     <>
@@ -70,6 +72,10 @@ export default function NaruHome() {
             <div className="relative z-10 mt-12 grid gap-4 lg:mt-[60px] lg:grid-cols-12 lg:gap-12">
               <p className={`break-keep ${HEADING} ${INK} lg:col-span-8`}><Lines text={t(C.groupConcrete)} /></p>
               <p className={`break-keep ${BODY} ${SOFT} lg:col-span-8`}><Lines text={t(C.groupName)} /></p>
+              {/* DECIDED 2026-12-24 (사용자: "make every proposed edits", docs/home-proof-brief.md B): 첫 화면에 행동 하나. 12월이 끝나 나루가 보여 줄 첫 무대는 8월 기록입니다. */}
+              <div className="mt-4 lg:col-span-8">
+                <Link href={naruLinks.archive} onClick={() => track("naru_cta", { src: "home-hero", to: "archive" })} className={`${BTN_PRIMARY} w-full sm:w-auto`}>{t(C.recordCta)}</Link>
+              </div>
             </div>
           </div>
         </section>
@@ -101,7 +107,27 @@ export default function NaruHome() {
                 </div>
                 <div>
                   <p className={`break-keep ${BODY} ${SOFT}`}>{t(C.recordLine)}</p>
-                  <Link href={naruLinks.archive} onClick={() => track("naru_cta", { src: "record", to: "archive" })} className={LINK}>{t(C.recordCta)}</Link>
+                  {/* DECIDED 2026-12-24 (사용자: "make every proposed edits", docs/home-proof-brief.md A): 홈에 8월 장면 하나. 사진 한 장과 brand 8장의 숫자 넷,
+                      9팀 줄 아래 "아무도 시키지 않았어요"가 사람 이야기를 받습니다(brand 3장 원칙 4). 숫자와 글은 8월 기록(components/archive/redesign/copy.ts)과 같은 값. */}
+                  <div className="mt-5 grid gap-6 sm:grid-cols-2 sm:items-start lg:gap-8">
+                    {photo && (
+                      <Link href={naruLinks.archive} className="relative block aspect-[4/3] overflow-hidden rounded-[18px] bg-[#F6F4EE]">
+                        <Image src={photo.src} alt={t(photo.alt)} fill sizes="(max-width: 639px) 100vw, 420px" className="object-cover" />
+                      </Link>
+                    )}
+                    <dl className={`border-t ${RULE}`}>
+                      {aug.numbers.map((n) => (
+                        <div key={n.value.en} className={`grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 border-b ${RULE} py-3`}>
+                          <dt className={`${HEADING} tabular-nums ${NAVY}`}>{t(n.value)}</dt>
+                          <dd className={`break-keep ${BODY} ${INK}`}>
+                            {t(n.label)}
+                            {"note" in n && n.note && <span className={`block ${META} ${SOFT}`}>{t(n.note)}</span>}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <Link href={naruLinks.archive} onClick={() => track("naru_cta", { src: "record", to: "archive" })} className={`mt-4 inline-flex ${LINK}`}>{t(C.recordCta)}</Link>
                 </div>
               </li>
               <li className={ROW}>
@@ -175,8 +201,17 @@ export default function NaruHome() {
               ))}
             </ol>
 
-            <h3 className={`mt-10 ${HEADING} ${INK}`}>{t(C.companyLabel)}</h3>
-            <dl className={`mt-4 border-t ${RULE}`}>
+            {/* DECIDED 2026-12-24 (사용자: "make every proposed edits", docs/home-proof-brief.md C): 회사용 넷은 접어 둡니다. 학생에게는 길고, 회사는 눌러서 봅니다(brand 4장 홈의 기업 말). */}
+            <details className="group mt-10">
+              <summary className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 border-b ${RULE} pb-3 [&::-webkit-details-marker]:hidden`}>
+                <h3 className={`${HEADING} ${INK}`}>{t(C.companyLabel)}</h3>
+                <span className={`inline-flex items-center gap-1 ${META} font-semibold ${NAVY}`}>
+                  <span className="group-open:hidden">{t({ ko: "펼쳐 보기", en: "Show" })}</span>
+                  <span className="hidden group-open:inline">{t({ ko: "접기", en: "Hide" })}</span>
+                  <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </summary>
+            <dl>
               {naru.how.company.map((c, i) => (
                 <div key={i} className={`grid gap-1 border-b ${RULE} py-5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-x-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:py-6`}>
                   <dt className={`break-keep ${BODY} font-bold ${INK}`}>{t(c.title)}</dt>
@@ -184,6 +219,7 @@ export default function NaruHome() {
                 </div>
               ))}
             </dl>
+            </details>
 
             {/* DECIDED 2026-11-15 (사용자: "https://naru.community/crossing 이거 대로 내 version update 해줘"): naru.community 판. 운영진 줄은 버튼이
                 아니라 위 목록과 같은 한 줄(이름과 부탁, 그 아래 메일 주소). */}
@@ -193,8 +229,8 @@ export default function NaruHome() {
                 <dd className={`break-keep ${BODY} ${SOFT}`}>
                   {t(C.ask)}
                   <span className="mt-2 block">
-                    {t(partnerContact.addressLabel)}{" "}
-                    <a href={`mailto:${naruLinks.contact}`} className={`-my-3 inline-flex min-h-[44px] select-all items-center py-3 font-semibold ${NAVY} underline decoration-naru-navy/30 underline-offset-4 hover:decoration-naru-navy`}>{naruLinks.contact}</a>
+                    {/* DECIDED 2026-12-24 (home-proof-brief D): 개인 주소를 화면 글자로 두지 않고 메일 버튼으로. 역할 주소가 생기면 data/naru.ts naruLinks.contact만 바꿉니다. */}
+                    <a href={`mailto:${naruLinks.contact}`} className={`-my-3 inline-flex min-h-[44px] items-center py-3 font-semibold ${NAVY} underline decoration-naru-navy/30 underline-offset-4 hover:decoration-naru-navy`}>{t({ ko: "메일 보내기", en: "Send an email" })}</a>
                   </span>
                 </dd>
               </div>

@@ -8,6 +8,7 @@
 
 ### 2026-12
 
+- [2026-12-24 홈에 8월 사진과 숫자](#2026-12-24-home-proof)
 - [2026-12-23 크로싱 히어로 사진 높이, 홈 12월 줄, 폰 점검](#2026-12-23-hero-align)
 - [2026-12-23 Brand Boost, 한인회, KOMOS, 웨이브 링크](#2026-12-23-brandboost)
 - [2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역](#2026-12-23-december-retro)
@@ -589,6 +590,14 @@
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
 
 ---
+
+<a id="2026-12-24-home-proof"></a>
+## 2026-12-24 홈에 8월 사진과 숫자
+- 범위: components/naru/redesign/NaruHome.tsx, docs/home-proof-brief.md, docs/README.md
+- 한 것: 사용자("make every proposed edits", 외부 사이트 비교 리뷰 뒤). 홈 #record에 8월 사진과 숫자 넷, 히어로에 8월 기록 보기 버튼, 회사가 얻는 것 넷은 접기, 메일 주소는 메일 보내기 버튼으로.
+  근거: brand 3장 원칙 4(사람으로 전한다), 8장 숫자, 2장 판단 질문 둘. 브랜치 design/home-proof.
+- 검증: tsc 통과, 1512px과 405px 가로 넘침 0.
+- 브리프: docs/home-proof-brief.md
 
 <a id="2026-12-23-hero-align"></a>
 ## 2026-12-23 크로싱 히어로 사진 높이, 홈 12월 줄, 폰 점검
