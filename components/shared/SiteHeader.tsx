@@ -14,6 +14,7 @@ import type { SitePage } from "@/components/shared/PageChips";
 import PageSwipe from "@/components/shared/PageSwipe";
 import { useActiveSection, type NavAnchor } from "@/components/journey/JourneyNav";
 import { registrationState } from "@/lib/registrationWindow";
+import { retro } from "@/components/crossing/redesign/retroCopy";
 
 // DECIDED 2026-11-07 (redesign/crossing): 세 페이지(나루 홈, 크로싱 서울, 8월 기록)의 새 헤더. JourneyNav를 대신합니다.
 // 목차는 가운데가 아니라 워드마크 바로 옆, 본문과 같은 왼쪽 선에서 시작합니다. 글자는 본문 크기(17px)이고,
@@ -25,7 +26,11 @@ import { registrationState } from "@/lib/registrationWindow";
 // 남아 있으면 첫 그리기 때 잡힌 #register(곧 사라짐)를 현위치 판정이 계속 붙잡아 "등록"에 불이 켜진 채였고,
 // 폰 목차 줄은 그 칸을 보이려고 오른쪽으로 밀려 "프로그램"이 "램"으로 잘려 메뉴 단추 밑에 깔린 것처럼 보였습니다.
 const ORDER = ["december", "gains", "partners", ...(registrationState() === "closed" ? [] : ["register"])];
-const CROSSING_ANCHORS: NavAnchor[] = ORDER.map((id) => naruNav.find((a) => a.id === id)).filter((a): a is NavAnchor => !!a);
+// DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로"): 페이지 맨 아래의 회고(#retro)가 목차 끝 칸입니다. 글은 components/crossing/redesign/retroCopy.ts.
+const CROSSING_ANCHORS: NavAnchor[] = [
+  ...ORDER.map((id) => naruNav.find((a) => a.id === id)).filter((a): a is NavAnchor => !!a),
+  { id: "retro", label: retro.navLabel },
+];
 
 // DECIDED 2026-11-13: 8월 기록의 새 화면(components/archive/redesign/Aug2026.tsx)의 다섯 장. 다른 두 페이지와 같은 폭에서 목차가 섭니다.
 const AUG_ANCHORS: NavAnchor[] = [
@@ -183,13 +188,14 @@ export default function SiteHeader({ page }: { page: SitePage }) {
                 rel="noopener noreferrer"
                 aria-label={t({ ko: "오픈채팅, 카카오톡 새 창", en: "Open chat, KakaoTalk, new window" })}
                 onClick={() => trackOpenChat("nav")}
-                className="inline-flex h-10 min-w-[40px] items-center justify-center gap-2 rounded-[10px] bg-naru-navy px-4 text-[0.9375rem] font-bold text-[#fff] transition-colors duration-150 hover:bg-[#1D338A] max-[419px]:w-10 max-[419px]:px-0"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[10px] bg-naru-navy px-4 text-[0.9375rem] font-bold text-[#fff] transition-colors duration-150 hover:bg-[#1D338A] max-[419px]:w-11 max-[419px]:px-0"
               >
                 <ChatGlyph className="block h-4 w-4" />
                 <span className="max-[419px]:sr-only">{t(dict.nav.openChat)}</span>
               </a>
             )}
-            <LocaleToggle className="tap-44 h-10 !min-h-0 !py-0 !text-[0.9375rem]" />
+            {/* DECIDED 2026-12-23 (화면 점검 중 6): 폰에서 오픈채팅과 EN/KR이 40px라 누르는 높이 44px로. */}
+            <LocaleToggle className="tap-44 h-11 !min-h-0 !py-0 !text-[0.9375rem]" />
           </div>
         </div>
         <div className={rail}>
@@ -198,7 +204,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
               <SiteMenu page={page} sitemap={SITEMAP} />
             </div>
             <nav aria-label={t(dict.nav.sectionsAria)} className="min-w-0 flex-1">
-              <div ref={railRef} className={`flex min-h-[48px] items-center gap-6 overflow-x-auto pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
+              <div ref={railRef} className={`flex min-h-[48px] items-center gap-4 overflow-x-auto pr-8 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
                 {sectionLinks("text-[0.9375rem]")}
               </div>
             </nav>

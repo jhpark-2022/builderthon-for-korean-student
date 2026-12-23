@@ -151,7 +151,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // script below, and kept in sync afterwards by the provider's effect, so a
     // visitor who has chosen English gets lang="en" - this is only the value the
     // markup ships with.
-    <html lang="ko" data-locale="ko" style={{ colorScheme: "light" }} className={pretendard.variable}>
+    // DECIDED 2026-12-23 (화면 점검 중 5): 그 스크립트가 서버 값("ko")을 바꾸는 것이 의도라 suppressHydrationWarning으로 경고를 끕니다.
+    <html suppressHydrationWarning lang="ko" data-locale="ko" style={{ colorScheme: "light" }} className={pretendard.variable}>
       <body className="font-sans antialiased bg-naru-ink text-naru-text">
         <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOTSTRAP }} />
         <LocaleProvider>

@@ -140,7 +140,7 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
           if (openRef.current) hold.current = mouse;
           setOpen((value) => !value);
         }}
-        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-sm font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
+        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-[0.9375rem] font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
       >
         {current?.label}
         {page === "aug" && (

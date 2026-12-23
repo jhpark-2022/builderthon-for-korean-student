@@ -15,17 +15,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useLocale } from "@/lib/LocaleContext";
-import { naru, naruLinks, partnerContact, openChatLabels, register as registerCopy } from "@/data/naru";
-import { CROSSING_WINDOW } from "@/lib/registrationWindow";
+import { naru, naruLinks, partnerContact } from "@/data/naru";
 import { decemberEventLabel, formatDecemberRange, DECEMBER_CITY } from "@/lib/naruDates";
-import OpenChatLink from "@/components/ui/OpenChatLink";
 import MobileChatBar from "@/components/shared/MobileChatBar";
 import ManifestoViewer from "@/components/naru/ManifestoViewer";
 import { SiteFooter } from "@/components/home/shared";
-import { copy as crossingCopy } from "@/components/crossing/redesign/copy";
 import { DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, BTN_GHOST, LINK, Lines } from "@/components/shared/redesign";
 import MediaSection from "@/components/shared/MediaSection";
 import { copy as C } from "./copy";
+import { retro } from "@/components/crossing/redesign/retroCopy";
 
 /** "주최 HOST"에서 한국어 이름만. 영문 화면은 "Host"처럼 첫 글자만 크게. */
 function roleName(text: string) {
@@ -50,8 +48,11 @@ export default function NaruHome() {
                 DECIDED 2026-12-10 (사용자: "overlap 된 부분들이 많음"): 겹침을 걷습니다. 1024, 768 폭에서는 태그라인이 인장 안의 "나루"를
                 덮어 둘 다 읽히지 않았습니다. 인장은 오른쪽 위 그대로이고, 제목은 인장 아래에서 시작합니다. xl부터는 두 언어 모두 인장이 제목 오른쪽에 섭니다
                 (제목 폭은 인장 280px과 틈 40px을 뺀 만큼). 2026-12-10 뒤 사용자("english and korean version 에 위치가 너무 바뀜"): 영문만
-                인장 아래로 내려가 첫 화면이 비었습니다. 영문은 낱말이 길어 xl에서 80px로 줄여 네 줄 안에 듭니다. */}
-            <div className="relative">
+                인장 아래로 내려가 첫 화면이 비었습니다. 영문은 낱말이 길어 xl에서 80px로 줄여 네 줄 안에 듭니다.
+                DECIDED 2026-12-23 (사용자, 스크린숏: "높이가 안맞음"): xl에서 인장 위끝은 0, 제목은 120px 아래에서 시작해 높이가 어긋났습니다.
+                같은 날 사용자(1174px 스크린숏: "로고 사이즈를 줄이면 안되고 ... 동일선상에 있어야지"): lg부터 제목과 인장을 한 줄에 두고 세로 가운데를 맞춥니다.
+                인장 크기는 그대로(lg 200px, xl 280px)이고, 1024px 근처에서 둘째 줄이 모자라면 제목 글자만 폭에 맞춰 100px 아래로 줄어듭니다. */}
+            <div className="relative lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-10">
               <Image
                 src={locale === "en" ? "/naru/naru-master-en-v3-paper.svg" : "/naru/naru-master-v3-paper.png"}
                 alt={t(naru.hero.logoAlt)}
@@ -59,9 +60,9 @@ export default function NaruHome() {
                 height={900}
                 unoptimized={locale === "en"}
                 priority
-                className="absolute right-0 top-0 block h-auto w-[120px] sm:w-[200px] xl:w-[280px]"
+                className="absolute right-0 top-0 block h-auto w-[120px] sm:w-[200px] lg:static lg:order-2 lg:shrink-0 xl:w-[280px]"
               />
-              <h1 id="naru-title" className={`relative z-10 break-keep pt-[136px] sm:pt-[216px] xl:pt-[120px] ${DISPLAY} ${locale === "en" ? "xl:max-w-[calc(100%-320px)] xl:text-[5rem]" : ""} ${NAVY}`}>
+              <h1 id="naru-title" className={`relative z-10 break-keep pt-[136px] sm:pt-[216px] lg:min-w-0 lg:pt-0 ${DISPLAY} ${locale === "en" ? "lg:text-[5rem]" : "lg:text-[min(6.25rem,calc((100vw-320px)/8.2))] xl:text-[min(6.25rem,calc((min(100vw,75rem)-400px)/8.3))]"} ${NAVY}`}>
                 <span className="block">{t(naru.hero.titleLine1)}</span>{" "}
                 <span className="block text-[#845185]">{t(naru.hero.titleLine2)}</span>
               </h1>
@@ -85,12 +86,12 @@ export default function NaruHome() {
                 </div>
                 <div>
                   <p className={`break-keep ${HEADING} ${INK}`}>{t(C.decemberLine)}</p>
-                  <p className={`mt-1 break-keep ${META} ${SOFT}`}>{/* DECIDED 2026-11-23: 마감 시각이 적히면 등록 시작 안내 대신 마감 안내. */}{t(CROSSING_WINDOW.closesAt ? registerCopy.closed : crossingCopy.noteShort)}</p>
+                  {/* DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로"): 마감 안내 대신 열지 않았다는 한 줄. 누르면 /crossing 맨 위의 회고가 먼저 섭니다. */}
+                  <p className={`mt-1 break-keep ${META} ${SOFT}`}>{t(retro.homeNote)}</p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <Link href="/crossing" onClick={() => track("naru_cta", { src: "home-crossing", to: "crossing" })} className={BTN_PRIMARY}>
-                      {t(naru.events.crossingCta)}
+                    <Link href="/crossing#retro" onClick={() => track("naru_cta", { src: "home-crossing", to: "crossing-retro" })} className={BTN_PRIMARY}>
+                      {t(retro.homeCta)}
                     </Link>
-                    <OpenChatLink t={t} src="home-crossing" label={openChatLabels.december} variant="secondary" className="!min-h-[48px] !rounded-[10px] max-sm:w-full" />
                   </div>
                 </div>
               </li>
@@ -230,12 +231,14 @@ export default function NaruHome() {
         {/* ── 매니페스토 ─────────────────────────────────────────────── */}
         <section id="join-ways" aria-labelledby="manifesto-title" className="mt-14 pb-16 lg:mt-20 lg:pb-20">
           <div className={FRAME}>
-            <div className="rounded-[22px] px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-12 lg:py-12">
-              <div className="lg:col-span-5">
+            {/* DECIDED 2026-12-23 (사용자, 스크린숏: "파일이 너무 옆에 가있음"): 왼쪽 5칸 글, 오른쪽 7칸 넘기는 줄로 나눠 쪽이 상자 오른쪽 끝에 붙었습니다.
+                글을 위에 두고 넘기는 줄은 상자 폭 전체에서 가운데에 섭니다. */}
+            <div className="rounded-[22px] px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 lg:px-12 lg:py-12">
+              <div>
                 <h2 id="manifesto-title" className={`${TITLE} ${INK}`}>{t(naru.join.manifesto.label)}</h2>
                 <p className={`mt-3 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.manifestoBody)} /></p>
               </div>
-              <div className="mt-8 lg:col-span-7 lg:mt-0">
+              <div className="mt-8">
                 <ManifestoViewer locale={locale === "en" ? "en" : "ko"} t={t} />
               </div>
             </div>

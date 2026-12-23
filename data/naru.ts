@@ -3788,14 +3788,14 @@ export const decemberPartners: { heading: Phrase; groups: { label: Phrase; lead?
       // 바탕만 걷은 원래 색. 마름모 아래 두 줄 글자라 square 높이. 링크 없이 둡니다.
       logos: [
         { name: "와이드모바일 도시락eSIM WideMobile", src: "/partners/logos/paper/dosirak-esim.png", w: 846, h: 122 },
-        { name: "법무법인 웨이브 Lawfirm WAVE", src: "/partners/logos/paper/lawfirm-wave.png", w: 618, h: 465, square: true },
+        { name: "법무법인 웨이브 Lawfirm WAVE", src: "/partners/logos/paper/lawfirm-wave.png", w: 618, h: 465, square: true , boost: true },
       ],
     },
     // DECIDED 2026-11-06 (사용자: "terminal espresso house (다과지원) 넣어줘"). 원본은 CI/Terminal Espresso House.jpeg(검정 바탕 흰 글자)이고,
     // 바탕을 걷어 흰 실루엣으로(크림 위에서는 globals.css가 잉크 색으로). 사람 그림 아래 두 줄 글자라 크라이치즈버거처럼 square 높이.
     {
       label: { ko: "다과 지원", en: "Refreshments" },
-      logos: [{ name: "Terminal Espresso House", src: "/partners/logos/white/trimmed/terminal-espresso.png", w: 363, h: 321, square: true }],
+      logos: [{ name: "Terminal Espresso House", src: "/partners/logos/white/trimmed/terminal-espresso.png", w: 363, h: 321, square: true , boost: true }],
     },
     // DECIDED 2026-11-08 (사용자: "트레바리 ... 반영을 해줘"). 파트너맵(11-07 확정): 참가 학생 전원에게 독서모임 쿠폰. 금액은 쓰지 않습니다(brand 9장).
     // 로고는 파트너맵 소스(크로싱서울_파트너맵_소스/logos/trevari.png)의 주황 워드마크를 여백만 잘라 원래 색 그대로. 사이트를 curl로 열어 봤습니다.
@@ -3809,7 +3809,7 @@ export const decemberPartners: { heading: Phrase; groups: { label: Phrase; lead?
     // 원본은 CI/CGC (러버블 워크샵).jpeg(흰 바탕 남색). 바탕을 걷고 남색은 흰색으로, 파란 점은 밝은 파랑으로 올렸습니다(밝은 판 없이).
     {
       label: { ko: "Lovable 워크숍", en: "Lovable workshop" },
-      logos: [{ name: "Carraway & Gatsby Corporation", src: "/partners/logos/paper/cgc.png", w: 833, h: 232, url: "https://cgcorp.io" }],
+      logos: [{ name: "Carraway & Gatsby Corporation", src: "/partners/logos/paper/cgc.png", w: 833, h: 232, url: "https://cgcorp.io" , boost: true }],
     },
     {
       label: { ko: "커뮤니티, 홍보", en: "Community and PR" },

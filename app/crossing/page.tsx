@@ -20,7 +20,8 @@ const HOME_LD = {
       name: `${DECEMBER_EVENT_NAME?.ko ?? "크로싱 서울"} ${DECEMBER_EVENT_NAME?.en ?? "CROSSING SEOUL"}`,
       startDate: DECEMBER_STARTS_AT,
       ...(DECEMBER_ENDS_AT ? { endDate: DECEMBER_ENDS_AT } : {}),
-      eventStatus: "https://schema.org/EventScheduled",
+      // DECIDED 2026-12-23: 열지 않았습니다(docs/december-retro-brief.md).
+      eventStatus: "https://schema.org/EventCancelled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: {
         "@type": "Place",

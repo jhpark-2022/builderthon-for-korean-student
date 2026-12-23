@@ -33,6 +33,10 @@ import {
 } from "@/lib/naruDates";
 import { TIMETABLE_OPEN } from "@/lib/crossingOps";
 import { VOTE_BUTTON_OPEN } from "@/lib/crossingVote";
+
+// DECIDED 2026-12-23 (사용자: 12월은 열지 않음, 회고는 페이지 아래): 아래 닷새는 계획의 기록이라, 쓰러 가는 도구(시간표 상자, 인기투표 단추,
+// 시간표 페이지 링크)는 그리지 않거나 글자로만 둡니다. 다시 열 때 true. 화면 점검(2026-12-23) 상 1.
+const HELD = false;
 import { useCrossingRegisterOptional } from "@/components/crossing/RegisterProvider";
 import PhotoLightbox, { warmPhoto } from "@/components/shared/PhotoLightbox";
 import MobileChatBar from "@/components/shared/MobileChatBar";
@@ -40,6 +44,8 @@ import MediaSection from "@/components/shared/MediaSection";
 import OpenChatLink from "@/components/ui/OpenChatLink";
 import { SiteFooter } from "@/components/home/shared";
 import { copy as C } from "./copy";
+import { partnerInfo } from "@/data/partnerInfo";
+import RetroDecember, { RetroNotice } from "./RetroDecember";
 import {
   DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN, BTN_GHOST, LINK, Lines, formatDotRange,
 } from "@/components/shared/redesign";
@@ -259,7 +265,7 @@ function MissionCard({ id, title, listLabel, rows, reward, upload, href }: { id:
           </ul>
           <p className={`mt-3 break-keep ${META} ${SOFT}`}>
             {reward}{" "}
-            {m ? <>{upload.slice(0, m.index)}<Link href={href} className={linkCls}>{m[0]}</Link>{upload.slice(m.index! + m[0].length)}</> : upload}
+            {m && HELD ? <>{upload.slice(0, m.index)}<Link href={href} className={linkCls}>{m[0]}</Link>{upload.slice(m.index! + m[0].length)}</> : upload}
           </p>
         </div>
       </Collapse>
@@ -282,9 +288,11 @@ const CARD_LINK = "transition-colors hover:bg-[#F6F4EE] focus-visible:outline fo
 // DECIDED 2026-11-15 (모바일 점검): 폰에서는 로고 아래에 설명을 둡니다. 옆에 두면 설명이 좁은 칸에서 "곳" 한 글자로 줄을 넘겼습니다.
 // 연사 사진도 폰에서는 4:5 한 장(글 높이만큼 늘어나 긴 띠가 되던 것).
 const BANNER = "flex min-h-[5rem] flex-col items-start gap-3 rounded-2xl sm:flex-row sm:items-center sm:gap-5 bg-[#F0EEE8] px-5 py-4 transition-colors hover:bg-[#E9E6DE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy lg:px-7";
-/** 줄마다 칸 수가 같고, 남는 마지막 줄은 가운데로 모입니다. 칸 너비는 gap-3(0.75rem) 기준입니다. */
-const ROW5 = "w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-3rem)/5)]";
-const ROW4 = "w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-2.25rem)/4)]";
+// DECIDED 2026-12-23 (화면 점검 중 8): 다 차지 않은 줄을 가운데로 모으던 칸을 걷고, 8월 기록과 같은 왼쪽부터 채우는 격자로. 제목의 왼쪽 축과 맞습니다.
+const GRID4 = "mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4";
+const GRID5 = "mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5";
+const ROW5 = "";
+const ROW4 = "";
 
 /** 후원사 한 칸. 로고는 카드 가운데, 맡은 일은 카드 아래 한 줄. 링크가 있으면 카드가 링크입니다. */
 /**
@@ -298,16 +306,23 @@ function inkSize(l: PartnerLogo, h0: number) {
   return { width: Math.round(h * r), height: Math.round(h) };
 }
 
+// DECIDED 2026-12-23 (사용자: "브랜드들은 클릭하면 거기 웹사이트로 이동, 그리고 회사 소개도 나오면 좋겠음"): 카드는 그 회사 사이트로 가는 링크,
+// 아래에 맡은 일(caption)과 같은 길이의 한 줄 소개(data/partnerInfo.ts). 소개 칸은 높이를 맞춰 줄마다 카드 아래끝이 같습니다.
 function PartnerCell({ l, caption, area, maxH, size, className = "" }: { l: PartnerLogo; caption?: string; area: number; maxH: number; size?: { width: number; height: number }; className?: string }) {
+  const { t } = useLocale();
+  const info = partnerInfo[l.name];
+  const href = l.url ?? info?.url;
   const logo = <Image src={l.src} alt={l.name} width={l.w} height={l.h} unoptimized style={size ?? logoSize(l, area, maxH, 140)} className="block" />;
   return (
     <div className={className}>
-      {l.url ? (
-        <a href={l.url} target="_blank" rel="noopener noreferrer" className={`${CARD} ${CARD_LINK}`}>{logo}</a>
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={`${CARD} ${CARD_LINK}`}>{logo}<span className="sr-only">{t({ ko: ", 새 창", en: ", opens in a new tab" })}</span></a>
       ) : (
         <div className={CARD}>{logo}</div>
       )}
-      {caption && <p className={`mt-2 break-keep text-center ${META} text-caption`}>{caption}</p>}
+      {caption && <p className={`mt-2 break-keep ${META} font-semibold ${INK}`}>{caption}</p>}
+      {info?.dec && <p className={`${caption ? "mt-0.5" : "mt-2"} break-keep ${META} ${INK}`}>{t(info.dec)}</p>}
+      {info && <p className={`${caption || info.dec ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{t(info)}</p>}
     </div>
   );
 }
@@ -416,7 +431,8 @@ export default function CrossingSeoul() {
           {t(C.previewCta)}
         </button>
       )}
-      {regState === "closed" && <span className={`${BTN_GHOST} ${BTN_BIG} cursor-default ${SOFT}`}>{t(registerCopy.closed)}</span>}
+      {/* DECIDED 2026-12-23 (화면 점검 중 3): 누를 수 없는 마감 표시가 버튼 모양(18px, 테두리)이라 글자 크기가 하나 늘고 눌러지는 것처럼 보였습니다. 본문 한 줄로. */}
+      {regState === "closed" && <p className={`${BODY} ${SOFT}`}>{t({ ko: "등록은 마감됐어요.", en: registerCopy.closed.en })}</p>}
     </div>
   );
 
@@ -428,6 +444,9 @@ export default function CrossingSeoul() {
         {/* ── 히어로 ─────────────────────────────────────────────── */}
         <section id="top" aria-labelledby="hero-title" className="pt-[calc(var(--site-header-height,96px)+28px)] lg:pt-[calc(var(--site-header-height,96px)+40px)]">
           <div className={FRAME}>
+            {/* DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로", 이어서 "회고를 아래로, 그리고 너무 양이 많음"): 맨 위에는 열지 않았다는 한 줄과
+                회고 링크만, 회고는 페이지 맨 아래(#retro)입니다. 브리프: docs/december-retro-brief.md */}
+            <div className="mb-8 lg:mb-10"><RetroNotice /></div>
             <p className={`${HEADING} tabular-nums ${INK}`}>{formatDotRange(DECEMBER_STARTS_AT, DECEMBER_ENDS_AT)}, {DECEMBER_CITY[locale === "en" ? "en" : "ko"]}</p>
             <h1 id="hero-title" lang={locale} className={`mt-2 break-keep ${DISPLAY} ${NAVY}`}>
               {name}<span aria-hidden className="text-naru-orange">.</span>
@@ -493,7 +512,7 @@ export default function CrossingSeoul() {
 
             {/* DECIDED 2026-11-09 (사용자, 스크린숏: "day 2 and 3 두 날다 필요한데, day 3 에만 있으니 오해를 살거 같음. day 1 에도 필요한데"):
                 시간표와 미션 올리기 상자를 Day 3 칸 안에서 닷새 목록 위로. 글 기둥(데스크톱 날짜 칸 오른쪽)에 맞춥니다. */}
-            {timetable && (
+            {timetable && HELD && (
               <div className="mt-8 lg:mt-10 lg:pl-[16rem]">
                 <div className="max-w-[42rem] rounded-xl bg-[#F6F4EE] p-4 sm:p-5">
                   {TIMETABLE_OPEN ? (
@@ -570,7 +589,7 @@ export default function CrossingSeoul() {
                                         <p className={`break-keep ${BODY} font-semibold ${INK}`}>
                                           {r.where && (
                                             <span className={`font-normal ${SOFT}`}>
-                                              {r.href ? (
+                                              {r.href && HELD ? (
                                                 <Link href={r.href} className={`font-semibold ${NAVY} underline decoration-naru-navy/30 underline-offset-[3px] hover:decoration-naru-navy`}>{t(r.where)}</Link>
                                               ) : t(r.where)}
                                               :{" "}
@@ -656,7 +675,7 @@ export default function CrossingSeoul() {
                           <Link href={s.matchCta.href} onClick={() => track("naru_cta", { src: "day1", to: "match" })} className={LINK}>{t(C.matchLabel)}</Link>
                         </div>
                       )}
-                      {s.voteCta && (
+                      {s.voteCta && HELD && (
                         <div className="mt-5 max-w-[42rem]">
                           {VOTE_BUTTON_OPEN ? (
                             <Link href={s.voteCta.href} className={`${BTN_GHOST} w-full`}>{t(s.voteCta.label)}</Link>
@@ -739,7 +758,7 @@ export default function CrossingSeoul() {
 
                   <div className={GROUP}>
                     <h3 className={`${HEADING} ${INK}`}>{t({ ko: "출제사", en: "Problem setters" })}</h3>
-                    <div className="mt-3 flex flex-wrap justify-center gap-3">
+                    <div className={GRID4}>
                       {problemSetters.map((l) => (
                         <PartnerCell key={l.name} l={l} area={l.square ? 5200 : 3000} maxH={l.square ? 68 : 40} size={inkSize(l, 28)} className={ROW4} />
                       ))}
@@ -758,7 +777,7 @@ export default function CrossingSeoul() {
                         />
                       </div>
                     )}
-                    <div className="mt-3 flex flex-wrap justify-center gap-3">
+                    <div className={GRID5}>
                       {main.logos.map((l) => (
                         <PartnerCell key={l.name} l={l as PartnerLogo} area={3000} maxH={40} className={ROW5} />
                       ))}
@@ -767,7 +786,7 @@ export default function CrossingSeoul() {
 
                   <div className={GROUP}>
                     <h3 className={`${HEADING} ${INK}`}>{t({ ko: "후원", en: "Sponsors and partners" })}</h3>
-                    <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-5">
+                    <div className={GRID4}>
                       {others.map(({ l, caption }) => (
                         // DECIDED 2026-11-16 (법무법인 웨이브를 넣으며): 마름모 아래 두 줄 글자인 정사각 로고는 높이 42에서 글자가 읽히지 않아, 출제사 줄처럼 더 큰 넓이와 높이.
                         <PartnerCell key={l.name} l={l} caption={caption} area={l.square ? 4400 : 2600} maxH={l.square ? 64 : 42} className={ROW4} />
@@ -795,6 +814,9 @@ export default function CrossingSeoul() {
 
         {/* ── 미디어(이 행사 기사만) ─────────────────────────────────────── */}
         <MediaSection only="crossing" />
+
+        {/* ── 회고(열지 않은 12월) ─────────────────────────────────────────── */}
+        <RetroDecember />
 
         {/* ── 등록 ─────────────────────────────────────────────── */}
         {regState !== "closed" && (

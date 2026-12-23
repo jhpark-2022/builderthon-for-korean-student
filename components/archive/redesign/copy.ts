@@ -4,7 +4,7 @@
 // 지난 이벤트의 기록이라 사람 이름과 그때의 표기를 그대로 씁니다(brand 5장 예외가 아니라 8월 기록의 원래 내용).
 import type { Phrase } from "@/data/dictionaryCore";
 
-type Person = { name: Phrase; org: Phrase };
+type Person = { name: Phrase; org: Phrase; photo?: string; linkedin?: string };
 type Logo = { name: string; src: string; w: number; h: number };
 
 const p = (ko: string, en: string): Phrase => ({ ko, en });
@@ -60,42 +60,44 @@ export const aug = {
 
   peopleTitle: p("함께한 사람들", "The people"),
   peopleLead: p("소속과 상관없이, 개인 시간을 내서 와 준 분들이에요.", "They came on their own time, separately from where they work."),
+  // DECIDED 2026-12-23 (사용자: "소속이랑 뭐를 하고 있는지도 더 자세하게 like 연사 part, 반복되는 경우는 간단히, 직접 링크드인으로", "다 링크드인 hyperlink 들 넣어줘"):
+  // 처음 나오는 자리는 지금 직함까지, 두 번째부터는 소속만. 신상길 님은 사용자 요청으로 FUJIFILM BI Singapore 유지. 한장환 님은 같은 날 사용자 결정으로 AWS(LinkedIn 경력에 2026.03부터 현직). 직함은 2026-12-23 LinkedIn 기준.
   people: [
     {
       label: p("연사", "Speakers"),
       list: [
-        { name: p("원대로 대표님", "Won Dae-ro"), org: p("Wilt Venture Builder 대표 (싱가포르)", "Managing Director, Wilt Venture Builder (SG)") },
-        { name: p("한장환 님", "Jang Whan Han"), org: p("Oracle AI Database 제품관리 Senior Director Architect", "Senior Director Architect, AI Database Product Management, Oracle") },
-        { name: p("박희덕 대표님", "Park Hee-deok"), org: p("트랜스링크인베스트먼트 대표\u2002GP", "CEO\u2002General Partner, Translink Investment") },
+        { name: p("원대로 대표님", "Won Dae-ro"), org: p("Wilt Venture Builder 창업자, 대표 (싱가포르)", "Founder & CEO, Wilt Venture Builder (SG)"), photo: "/people/2026-08/won.jpg", linkedin: "https://www.linkedin.com/in/wondaero/" },
+        { name: p("한장환 님", "Jang Whan Han"), org: p("AWS Well-Architected Solution Innovation 솔루션즈 아키텍트 (싱가포르)", "Well-Architected Solution Innovation Solutions Architect, AWS (SG)"), photo: "/people/2026-08/han-jh.jpg", linkedin: "https://www.linkedin.com/in/jangwhan/" },
+        { name: p("박희덕 대표님", "Park Hee-deok"), org: p("트랜스링크인베스트먼트 대표, GP", "CEO and General Partner, Translink Investment"), photo: "/people/2026-08/park.jpg", linkedin: "https://www.linkedin.com/in/hee-duk-park-304079bb/" },
       ] as Person[],
     },
     {
       label: p("피드백 패널", "Feedback panel"),
       list: [
-        { name: p("박희덕 대표님", "Park Hee-deok"), org: same("Translink Investment") },
-        { name: p("원대로 대표님", "Won Dae-ro"), org: same("Wilt Venture Builder") },
-        { name: p("한정필 교수님", "Jungpil Hahn"), org: same("NUS Computing") },
-        { name: p("이동훈 대표님", "Lee Dong-hoon"), org: same("Codepresso") },
-        { name: p("황현진 이사님", "Hyunjin Hwang"), org: same("Codepresso") },
-        { name: p("신상길 님", "Shin Sang-gil"), org: same("FUJIFILM BI Singapore") },
-        { name: p("신동혁 총괄님", "Shin Dong-hyuk"), org: same("AWS") },
-        { name: p("백민정 총괄님", "MJ Baek"), org: same("Codepresso") },
+        { name: p("박희덕 대표님", "Park Hee-deok"), org: same("Translink Investment"), photo: "/people/2026-08/park.jpg", linkedin: "https://www.linkedin.com/in/hee-duk-park-304079bb/" },
+        { name: p("원대로 대표님", "Won Dae-ro"), org: same("Wilt Venture Builder"), photo: "/people/2026-08/won.jpg", linkedin: "https://www.linkedin.com/in/wondaero/" },
+        { name: p("한정필 교수님", "Jungpil Hahn"), org: p("NUS School of Computing 정보시스템 애널리틱스 Provost’s Chair 교수", "Provost’s Chair Professor of Information Systems and Analytics, NUS School of Computing"), photo: "/people/2026-08/hahn.jpg", linkedin: "https://www.linkedin.com/in/jungpil/" },
+        { name: p("이동훈 대표님", "Lee Dong-hoon"), org: p("Codepresso 대표", "CEO, Codepresso"), photo: "/people/2026-08/lee-dh.jpg", linkedin: "https://www.linkedin.com/in/donghun-lee-8888a13a/" },
+        { name: p("황현진 이사님", "Hyunjin Hwang"), org: p("Codepresso 공동창업자, 이사, 프로덕트 리드", "Co-founder, Director, Product Lead, Codepresso"), photo: "/people/2026-08/hwang-hj.jpg", linkedin: "https://www.linkedin.com/in/hyunjin-hwang-40892697/" },
+        { name: p("신상길 님", "Shin Sang-gil"), org: p("FUJIFILM BI Singapore 비즈니스 솔루션 고객 성공 총괄", "Head of Customer Success, Business Solutions & Services, FUJIFILM BI Singapore"), photo: "/people/2026-08/shin-sg.jpg", linkedin: "https://www.linkedin.com/in/steveskshin/" },
+        { name: p("신동혁 총괄님", "Shin Dong-hyuk"), org: p("AWS APJC Applied AI, Emerging Tech GTM 총괄", "Head of GTM, Applied AI & Emerging Tech APJC, AWS"), photo: "/people/2026-08/shin-dh.jpg", linkedin: "https://www.linkedin.com/in/donghyukshin/" },
+        { name: p("백민정 총괄님", "MJ Baek"), org: p("Codepresso GTM 전략, 파트너십 총괄", "Go-to-market strategy and partnerships lead, Codepresso"), photo: "/people/2026-08/baek.jpg", linkedin: "https://www.linkedin.com/in/mjbaek/" },
       ] as Person[],
     },
     {
       label: p("멘토", "Mentors"),
       list: [
-        { name: p("한장환 님", "Han Jang-whan"), org: same("Oracle") },
-        { name: p("김지훈 이사님", "Jihoon Kim"), org: same("Codepresso") },
-        { name: p("Brian Bae 대표님", "Brian Bae"), org: same("REmited") },
-        { name: p("김종현 이사님", "Joseph JongHyun Kim"), org: same("YMX") },
-        { name: p("황영준 님", "Hwang Young-jun"), org: same("T3Q") },
-        { name: p("이유택 님", "Lee Yoo-taek"), org: same("NTU") },
-        { name: p("신동혁 총괄님", "Shin Dong-hyuk"), org: same("AWS") },
-        { name: p("이화영 님", "Lee Hwa-young"), org: same("AWS") },
-        { name: p("임석건 님", "Lim Seok-geon"), org: same("NetApp") },
-        { name: p("이동훈 대표님", "Lee Dong-hoon"), org: same("Codepresso") },
-        { name: p("황현진 이사님", "Hyunjin Hwang"), org: same("Codepresso") },
+        { name: p("한장환 님", "Han Jang-whan"), org: same("AWS"), photo: "/people/2026-08/han-jh.jpg", linkedin: "https://www.linkedin.com/in/jangwhan/" },
+        { name: p("김지훈 이사님", "Jihoon Kim"), org: p("Codepresso 이사", "Director, Codepresso"), photo: "/people/2026-08/kim-jh.jpg", linkedin: "https://www.linkedin.com/in/jihoon-kim-613878134/" },
+        { name: p("Brian Bae 대표님", "Brian Bae"), org: p("Team REmited 대표 (Google for Startups Accelerator 2026)", "CEO, Team REmited (Google for Startups Accelerator 2026)"), photo: "/people/2026-08/bae.jpg", linkedin: "https://www.linkedin.com/in/brian-bae-ba638a131/" },
+        { name: p("김종현 이사님", "Joseph JongHyun Kim"), org: p("YMX 사업개발 총괄, 개인정보보호책임자(DPO)", "Head of Business Development and Data Protection Officer, YMX"), photo: "/people/2026-08/kim-joseph.jpg", linkedin: "https://www.linkedin.com/in/josephkim1020/" },
+        { name: p("황영준 님", "Hwang Young-jun"), org: p("AI 엔지니어 (Agentic Systems), 전 T3Q", "AI Engineer (Agentic Systems), formerly T3Q"), photo: "/people/2026-08/hwang-yj.jpg", linkedin: "https://www.linkedin.com/in/hopper0620/" },
+        { name: p("이유택 님", "Lee Yoo-taek"), org: p("Google Forward Deployed Engineer", "Forward Deployed Engineer, Google"), photo: "/people/2026-08/lee-yt.jpg", linkedin: "https://www.linkedin.com/in/yutaek/" },
+        { name: p("신동혁 총괄님", "Shin Dong-hyuk"), org: same("AWS"), photo: "/people/2026-08/shin-dh.jpg", linkedin: "https://www.linkedin.com/in/donghyukshin/" },
+        { name: p("이화영 님", "Lee Hwa-young"), org: p("AWS GTM, AI와 클라우드 엔터프라이즈 세일즈", "GTM, AI & Cloud Enterprise Sales, AWS"), photo: "/people/2026-08/lee-hy.jpg", linkedin: "https://www.linkedin.com/in/hwayoung-lee-bbb79a134/" },
+        { name: p("임석건 님", "Lim Seok-geon"), org: p("NetApp APAC AWS 세일즈 스페셜리스트", "AWS Sales Specialist APAC, NetApp"), photo: "/people/2026-08/lim.jpg", linkedin: "https://www.linkedin.com/in/sugkun-lim/" },
+        { name: p("이동훈 대표님", "Lee Dong-hoon"), org: same("Codepresso"), photo: "/people/2026-08/lee-dh.jpg", linkedin: "https://www.linkedin.com/in/donghun-lee-8888a13a/" },
+        { name: p("황현진 이사님", "Hyunjin Hwang"), org: same("Codepresso"), photo: "/people/2026-08/hwang-hj.jpg", linkedin: "https://www.linkedin.com/in/hyunjin-hwang-40892697/" },
       ] as Person[],
     },
   ],
@@ -135,6 +137,7 @@ export const aug = {
     p("그리고 마지막 날 무대에 선 21팀", "And the 21 teams on the final day"),
   ],
   thanksClose: p("이 이름들이 지금의 나루를 만들었어요.", "Those names are what NARU is made of."),
-  next: p("다음 자리는 12월, 서울이에요.", "Next up: December, in Seoul."),
-  nextCta: p("크로싱 서울 보기", "See CROSSING SEOUL"),
+  // DECIDED 2026-12-23 (화면 점검 상 2): 12월은 열지 않았습니다. 홈의 다음 줄과 같은 말로, 버튼은 회고로.
+  next: p("12월 서울은 열지 않았어요. 왜 그렇게 됐는지 적어 뒀어요.", "December in Seoul did not happen. We wrote down why."),
+  nextCta: p("회고 보기", "Read the look-back"),
 };

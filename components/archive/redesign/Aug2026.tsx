@@ -22,6 +22,7 @@ import MediaSection from "@/components/shared/MediaSection";
 import { SiteFooter } from "@/components/shared/SiteChrome";
 import { DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
 import { aug as C } from "./copy";
+import { partnerInfo } from "@/data/partnerInfo";
 
 const ZOOM = "relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
 // DECIDED 2026-11-15 (사용자: "https://naru.community/crossing 이거 대로 내 version update 해줘"): naru.community 판. 소제목은 HEADING,
@@ -46,14 +47,29 @@ function Chapter({ id, title, lead, last, children }: { id: string; title: strin
   );
 }
 
+// DECIDED 2026-12-23 (사용자: "브랜드들은 클릭하면 거기 웹사이트로 이동, 그리고 회사 소개도 나오면 좋겠음"): /crossing의 함께하는 곳과 같은 카드. 링크와 소개는 data/partnerInfo.ts.
 function Logos({ list, cols }: { list: Logo[]; cols: string }) {
+  const { t } = useLocale();
   return (
-    <ul className={`mt-3 grid grid-cols-2 gap-3 ${cols}`}>
-      {list.map((l) => (
-        <li key={l.name} className={CARD}>
-          <Image src={l.src} alt={l.name} width={l.w} height={l.h} unoptimized className={LOGO} />
-        </li>
-      ))}
+    <ul className={`mt-3 grid grid-cols-2 gap-x-3 gap-y-5 ${cols}`}>
+      {list.map((l) => {
+        const info = partnerInfo[l.name];
+        // DECIDED 2026-12-23 (화면 점검 중 7): 정사각에 가까운 인장, 글자 덩어리(NUS, NTU KSA)는 높이 40px에서 작은 점처럼 보여 64px까지.
+        const img = <Image src={l.src} alt={l.name} width={l.w} height={l.h} unoptimized className={l.w / l.h < 1.4 ? LOGO.replace("max-h-10", "max-h-16") : LOGO} />;
+        return (
+          <li key={l.name}>
+            {info?.url ? (
+              <a href={info.url} target="_blank" rel="noopener noreferrer" className={`${CARD} transition-colors hover:bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy`}>
+                {img}<span className="sr-only">{t({ ko: ", 새 창", en: ", opens in a new tab" })}</span>
+              </a>
+            ) : (
+              <div className={CARD}>{img}</div>
+            )}
+            {info?.aug && <p className={`mt-2 break-keep ${META} font-semibold ${INK}`}>{t(info.aug)}</p>}
+            {info && <p className={`${info.aug ? "mt-1" : "mt-2"} line-clamp-4 min-h-[6.2em] break-keep ${META} ${SOFT} lg:line-clamp-3 lg:min-h-[4.65em]`}>{t(info)}</p>}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -94,7 +110,7 @@ export default function Aug2026() {
           <ol className={`border-t ${RULE}`}>
             {C.numbers.map((n, i) => (
               <li key={i} className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b ${RULE} py-4 lg:py-5`}>
-                <span className={`w-[4.5rem] shrink-0 ${HEADING} tabular-nums ${i === 3 ? "text-naru-orange" : NAVY}`}>{t(n.value)}</span>
+                <span className={`w-[4.5rem] shrink-0 ${HEADING} tabular-nums ${NAVY}`}>{t(n.value)}</span>
                 <span className={`break-keep ${BODY} font-semibold ${INK}`}>{t(n.label)}</span>
                 {n.note && <span className={`${META} ${SOFT}`}>{t(n.note)}</span>}
               </li>
@@ -154,9 +170,25 @@ export default function Aug2026() {
                 <h3 className={SUB}>{t(g.label)}</h3>
                 <ul className={`mt-3 border-t ${RULE}`}>
                   {g.list.map((m) => (
-                    <li key={m.name.en} className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b ${RULE} py-3`}>
-                      <span className={`${BODY} font-semibold ${INK}`}>{t(m.name)}</span>
-                      <span className={`break-keep text-right ${META} ${SOFT}`}>{t(m.org)}</span>
+                    // DECIDED 2026-12-23 (사용자: "여기에 사람들 얼굴 이미지들도 다 넣어줘"): 이름 앞에 얼굴 사진. 사진이 없는 분은 같은 크기의 빈 원.
+                    <li key={m.name.en} className={`flex items-center gap-3 border-b ${RULE} py-3`}>
+                      {m.photo ? (
+                          <Image src={m.photo} alt="" width={96} height={96} className="block h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-[#E3E0D8]" />
+                        ) : (
+                          <span aria-hidden className="block h-11 w-11 shrink-0 rounded-full bg-[#F0EEE8] ring-1 ring-[#E3E0D8]" />
+                        )}
+                      <span className="min-w-0">
+                        {m.linkedin ? (
+                          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className={`group/in -my-2 inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap py-2 ${BODY} font-semibold ${INK} hover:text-[#12246B]`}>
+                            {t(m.name)}
+                            <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-[#6B6964] group-hover/in:text-[#12246B]"><path fill="currentColor" d="M3.6 5.9h-2v8.6h2V5.9zM2.6 1.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM14.4 9.6c0-2.3-1.2-3.9-3.3-3.9-1.1 0-1.8.6-2.1 1.1v-.9H7v8.6h2V10c0-1.1.4-2.1 1.6-2.1s1.6 1 1.6 2.2v4.4h2.2V9.6z" /></svg>
+                            <span className="sr-only">{t({ ko: "LinkedIn 프로필, 새 창", en: "LinkedIn profile, opens in a new tab" })}</span>
+                          </a>
+                        ) : (
+                          <span className={`whitespace-nowrap ${BODY} font-semibold ${INK}`}>{t(m.name)}</span>
+                        )}
+                        <span className={`mt-0.5 block break-keep ${META} ${SOFT}`}>{t(m.org)}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -199,7 +231,7 @@ export default function Aug2026() {
           <p className={`mt-6 break-keep ${HEADING} ${NAVY}`}>{t(C.thanksClose)}</p>
           <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#F0EEE8] px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-7">
             <p className={`break-keep ${HEADING} ${INK}`}>{t(C.next)}</p>
-            <Link href="/crossing" className={`${BTN_PRIMARY} shrink-0`}>{t(C.nextCta)}</Link>
+            <Link href="/crossing#retro" className={`${BTN_PRIMARY} shrink-0`}>{t(C.nextCta)}</Link>
           </div>
         </Chapter>
       </main>
