@@ -87,7 +87,6 @@ export default function NaruHome() {
                 <div>
                   <p className={`break-keep ${HEADING} ${INK}`}>{t(C.decemberLine)}</p>
                   {/* DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로"): 마감 안내 대신 열지 않았다는 한 줄. 누르면 /crossing 맨 위의 회고가 먼저 섭니다. */}
-                  <p className={`mt-1 break-keep ${META} ${SOFT}`}>{t(retro.homeNote)}</p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Link href="/crossing#retro" onClick={() => track("naru_cta", { src: "home-crossing", to: "crossing-retro" })} className={BTN_PRIMARY}>
                       {t(retro.homeCta)}

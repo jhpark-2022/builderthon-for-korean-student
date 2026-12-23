@@ -8,6 +8,7 @@
 
 ### 2026-12
 
+- [2026-12-23 크로싱 히어로 사진 높이, 홈 12월 줄](#2026-12-23-hero-align)
 - [2026-12-23 Brand Boost, 한인회, KOMOS, 웨이브 링크](#2026-12-23-brandboost)
 - [2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역](#2026-12-23-december-retro)
 - [2026-12-23 홈 정렬, 새 매니페스토, 함께한 사람들](#2026-12-23-home-manifesto-people)
@@ -588,6 +589,13 @@
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
 
 ---
+
+<a id="2026-12-23-hero-align"></a>
+## 2026-12-23 크로싱 히어로 사진 높이, 홈 12월 줄
+- 범위: components/crossing/redesign/CrossingSeoul.tsx, components/naru/redesign/NaruHome.tsx, components/crossing/redesign/retroCopy.ts
+- 한 것: 사용자 스크린숏("좀 높이가 맞았으면 좋겠는데"). 한국어 데스크톱 히어로에서 날짜와 워드마크를 왼쪽 칸에 넣어 사진 위끝을 날짜 줄에 맞췄다(-mt-16 대신). 영문은 워드마크가 칸보다 넓어 그대로.
+  같은 날 사용자("열지 않았어요는 빼줘"): 홈 12월 줄의 안내 문장을 빼고 회고 보기 버튼만 둔다. 근거: brand 5장 같은 사실은 두 번까지(/crossing 맨 위 알림이 받음).
+- 검증: tsc 통과, 1728px에서 날짜 줄 위끝 227, 사진 위끝 233.
 
 <a id="2026-12-23-brandboost"></a>
 ## 2026-12-23 Brand Boost, 한인회, KOMOS, 웨이브 링크

@@ -438,6 +438,16 @@ export default function CrossingSeoul() {
 
   const timetable = d.stages[1].timetableCta;
 
+  const sideBySide = locale !== "en";
+  const heroHeading = (
+    <>
+      <p className={`${HEADING} tabular-nums ${INK}`}>{formatDotRange(DECEMBER_STARTS_AT, DECEMBER_ENDS_AT)}, {DECEMBER_CITY[locale === "en" ? "en" : "ko"]}</p>
+      <h1 id="hero-title" lang={locale} className={`mt-2 break-keep ${DISPLAY} ${NAVY} lg:whitespace-nowrap`}>
+        {name}<span aria-hidden className="text-naru-orange">.</span>
+      </h1>
+    </>
+  );
+
   return (
     <>
       <main id="main" tabIndex={-1} className="naru-min12 bg-[#FCFBF8] focus:outline-none">
@@ -447,14 +457,14 @@ export default function CrossingSeoul() {
             {/* DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로", 이어서 "회고를 아래로, 그리고 너무 양이 많음"): 맨 위에는 열지 않았다는 한 줄과
                 회고 링크만, 회고는 페이지 맨 아래(#retro)입니다. 브리프: docs/december-retro-brief.md */}
             <div className="mb-8 lg:mb-10"><RetroNotice /></div>
-            <p className={`${HEADING} tabular-nums ${INK}`}>{formatDotRange(DECEMBER_STARTS_AT, DECEMBER_ENDS_AT)}, {DECEMBER_CITY[locale === "en" ? "en" : "ko"]}</p>
-            <h1 id="hero-title" lang={locale} className={`mt-2 break-keep ${DISPLAY} ${NAVY}`}>
-              {name}<span aria-hidden className="text-naru-orange">.</span>
-            </h1>
+            {/* DECIDED 2026-12-23 (사용자, 스크린숏: "좀 높이가 맞았으면 좋겠는데"): 한국어 데스크톱에서는 날짜와 워드마크를 왼쪽 칸 안에 넣어
+                사진 위끝이 날짜 줄과 맞습니다(-mt-16로 당기던 것을 대신함). 영문 워드마크는 칸보다 넓어 그대로 위에 둡니다. */}
+            {!sideBySide && heroHeading}
 
-            <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-6 lg:pt-1">
-                <p className={`break-keep ${HEADING} ${INK}`}>
+            <div className={`grid gap-8 lg:grid-cols-12 lg:gap-12 ${sideBySide ? "mt-0" : "mt-6 lg:mt-8"}`}>
+              <div className="lg:col-span-6">
+                {sideBySide && heroHeading}
+                <p className={`break-keep ${HEADING} ${INK} ${sideBySide ? "mt-6 lg:mt-8" : ""}`}>
                   <span className="block">{t(hero.catch)}</span>
                   <span className="block"><Lines text={t(C.catchAnswer)} /></span>
                 </p>
@@ -465,9 +475,7 @@ export default function CrossingSeoul() {
               </div>
 
               {photos.length > 0 && (
-                <figure className={`lg:col-span-6 ${locale === "en" ? "" : "lg:-mt-16"}`}>
-                  {/* 2026-12-10 (사용자: "overlap 된 부분들이 많음"): 사진을 위로 당기는 -mt-16은 한국어 워드마크 폭에서만 맞습니다.
-                      영문 "CROSSING SEOUL."은 오른쪽 칸까지 넘어가 사진이 글자를 덮었습니다. */}
+                <figure className="lg:col-span-6 lg:pt-1.5">
                   <button
                     type="button"
                     aria-haspopup="dialog"

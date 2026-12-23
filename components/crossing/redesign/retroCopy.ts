@@ -10,7 +10,7 @@ export const retro = {
   navLabel: p("회고", "Look back"),
   notice: p("크로싱 서울은 열지 않았어요. 아래는 계획했던 닷새예요.", "CROSSING SEOUL did not happen. Below is the programme as planned."),
   noticeCta: p("왜 열지 않았나 보기", "Why it did not happen"),
-  homeNote: p("열지 않았어요. 왜 그렇게 됐는지 적어 뒀어요.", "It did not happen. We wrote down why."),
+  // DECIDED 2026-12-23 (사용자: "열지 않았어요는 빼줘"): 홈 12월 줄은 회고 보기 버튼만. 열지 않았다는 말은 /crossing 맨 위 알림 한 자리.
   homeCta: p("회고 보기", "Read the look-back"),
 
   heading: p("왜 열지 않았나", "Why it did not happen"),
