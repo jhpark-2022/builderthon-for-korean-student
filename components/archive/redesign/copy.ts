@@ -138,6 +138,5 @@ export const aug = {
   ],
   thanksClose: p("이 이름들이 지금의 나루를 만들었어요.", "Those names are what NARU is made of."),
   // DECIDED 2026-12-23 (화면 점검 상 2): 12월은 열지 않았습니다. 홈의 다음 줄과 같은 말로, 버튼은 회고로.
-  next: p("12월 서울은 열지 않았어요. 왜 그렇게 됐는지 적어 뒀어요.", "December in Seoul did not happen. We wrote down why."),
   nextCta: p("회고 보기", "Read the look-back"),
 };

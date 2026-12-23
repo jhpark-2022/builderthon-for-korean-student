@@ -229,9 +229,9 @@ export default function Aug2026() {
             ))}
           </ul>
           <p className={`mt-6 break-keep ${HEADING} ${NAVY}`}>{t(C.thanksClose)}</p>
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#F0EEE8] px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-7">
-            <p className={`break-keep ${HEADING} ${INK}`}>{t(C.next)}</p>
-            <Link href="/crossing#retro" className={`${BTN_PRIMARY} shrink-0`}>{t(C.nextCta)}</Link>
+          {/* DECIDED 2026-12-23 (사용자, 폰 점검 뒤 "make those edits"): 홈과 같이 열지 않았다는 문장을 빼고 회고 보기 버튼만. */}
+          <div className="mt-10">
+            <Link href="/crossing#retro" className={`${BTN_PRIMARY} w-full sm:w-auto`}>{t(C.nextCta)}</Link>
           </div>
         </Chapter>
       </main>

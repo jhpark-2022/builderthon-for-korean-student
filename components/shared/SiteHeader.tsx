@@ -136,7 +136,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
           href={`#${a.id}`}
           onClick={(event) => jump(event, a.id)}
           aria-current={here ? "location" : undefined}
-          className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy ${size} underline-offset-[8px] ${here ? "text-naru-text underline decoration-naru-orange decoration-2" : "text-naru-muted hover:text-naru-text"}`}
+          className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy ${size} underline-offset-[8px] ${here ? "text-naru-text underline decoration-naru-orange decoration-2" : "text-naru-muted hover:text-naru-text"}`}
         >
           {t(a.label)}
         </a>
@@ -204,7 +204,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
               <SiteMenu page={page} sitemap={SITEMAP} />
             </div>
             <nav aria-label={t(dict.nav.sectionsAria)} className="min-w-0 flex-1">
-              <div ref={railRef} className={`flex min-h-[48px] items-center gap-4 overflow-x-auto pr-8 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
+              <div ref={railRef} className={`flex min-h-[48px] items-center gap-2 overflow-x-auto pr-8 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
                 {sectionLinks("text-[0.9375rem]")}
               </div>
             </nav>
