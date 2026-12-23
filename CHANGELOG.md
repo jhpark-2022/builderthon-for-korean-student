@@ -8,6 +8,8 @@
 
 ### 2026-12
 
+- [2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역](#2026-12-23-december-retro)
+- [2026-12-23 홈 정렬, 새 매니페스토, 함께한 사람들](#2026-12-23-home-manifesto-people)
 - [2026-12-10 겹침 점검](#2026-12-10-overlap-review)
 
 ### 2026-11
@@ -585,6 +587,29 @@
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
 
 ---
+
+<a id="2026-12-23-december-retro"></a>
+## 2026-12-23 열지 않은 12월의 회고, 함께한 곳의 소개와 지원 내역
+- 범위: components/crossing/redesign/(CrossingSeoul, RetroDecember, retroCopy), components/naru/redesign/NaruHome.tsx, components/archive/redesign/, components/shared/SiteHeader.tsx, SiteChrome.tsx, components/naru/ManifestoViewer.tsx, data/partnerInfo.ts, data/naru.ts, app/layout.tsx, app/crossing/page.tsx, docs/brand.md
+- 한 것: 사용자 요청("12월은 클릭하면 먼저 뜨는걸로", "회고를 아래로, 그리고 너무 양이 많음", "등록수까지 공개하지는 말고").
+  - /crossing: 맨 위에 열지 않았다는 한 줄, 맨 아래에 회고 한 장. 진행 중처럼 보이던 시간표와 투표 도구는 감췄다.
+  - 홈과 8월 기록: 다음 줄을 회고 링크로.
+  - 함께한 곳: "브랜드들은 클릭하면 거기 웹사이트로 이동, 회사 소개도", "내역까지". 회사 사이트 링크와 같은 길이 소개, 확인된 지원 내역(Dropbox, Gmail)을 넣었다.
+  - 화면 점검의 상과 중을 반영했다.
+- 근거: brand 5장(인용과 이름 규칙), 6장(크로싱 서울 줄), 9장(금액 예외 둘째), 10장(주황 예외).
+- 검증: tsc 통과. 1440과 390 가로 넘침 0, 헤더 버튼 44px, 로고 링크 23곳과 16곳.
+- 브리프: docs/december-retro-brief.md
+
+<a id="2026-12-23-home-manifesto-people"></a>
+## 2026-12-23 홈 정렬, 새 매니페스토, 함께한 사람들
+- 범위: components/naru/redesign/NaruHome.tsx, components/naru/ManifestoViewer.tsx, public/naru/manifesto/, docs/manifesto-web/en-2026-12.html, components/archive/redesign/, public/people/2026-08/, data/dictionary.ts
+- 한 것: 사용자 스크린숏("높이가 안맞음", "삐져나와 있음", "파일이 너무 옆에 가있음")과 요청을 반영했다.
+  - 홈: 제목과 인장을 lg부터 한 줄에 맞췄다. 매니페스토는 상자 안 가운데로.
+  - 매니페스토: 편지글 판(메니페스토.pdf)으로 바꾸고, 영어 번역판을 같은 Letter 6쪽으로 조판했다.
+  - 8월 함께한 사람들: 얼굴 사진, LinkedIn 기준 직함과 링크를 넣었다. 반복되는 사람은 소속만. 김종현 님은 직접 주신 사진.
+  - 이유택 님은 Google, 한장환 님은 AWS(사용자 결정)로 바꿨다.
+- 근거: brand 5장(연사, 멘토 이름 예외).
+- 검증: tsc 통과. 사진 22장 모두 뜸.
 
 <a id="2026-12-10-overlap-review"></a>
 ## 2026-12-10 겹침 점검
