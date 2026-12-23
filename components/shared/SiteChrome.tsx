@@ -143,9 +143,7 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
         className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-[0.9375rem] font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
       >
         {current?.label}
-        {/* DECIDED 2026-12-23 (사용자: "영상 멈추기 버튼이 왜 있지?"): 지금 /2026-08(Aug2026)에는 영상도 로고 띠도 없어 멈출 게 없습니다.
-            멈출 움직임을 넘겨주는 옛 8월 화면(Journey, onMotionToggle)에서만 섭니다. */}
-        {page === "aug" && onMotionToggle && (
+        {page === "aug" && (
           <Image src="/partners/zero100-wordmark.png" alt="" width={602} height={127} className="h-3 w-auto opacity-70 brightness-0" />
         )}
         <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
@@ -201,7 +199,9 @@ export function SiteFooter({ page, onMotionToggle }: { page: SitePage; onMotionT
       <div className={`mx-auto flex max-w-3xl flex-col items-center gap-5 text-center ${page === "naru" ? "mt-8" : ""}`}>
         <p className={`${META} text-caption`}>{t(dict.siteFooter.rights)}</p>
         {/* 2026-11-05 (사이트 점검): 배경 캔버스를 꺼 나루 홈과 크로싱 서울에는 멈출 움직임이 없습니다. 8월 기록(로고 흐름)에만 남깁니다. */}
-        {page === "aug" && (
+        {/* DECIDED 2026-12-23 (사용자: "영상 멈추기 버튼이 왜 있지?"): 지금 /2026-08(Aug2026)에는 영상도 로고 띠도 없어 멈출 게 없습니다.
+            멈출 움직임을 넘겨주는 옛 8월 화면(Journey, onMotionToggle)에서만 섭니다. */}
+        {page === "aug" && onMotionToggle && (
           <span className="inline-flex" onClick={onMotionToggle}>
             <MotionToggle className="min-h-[44px] !text-white/70" />
           </span>
