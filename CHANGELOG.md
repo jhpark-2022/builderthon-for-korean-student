@@ -595,7 +595,7 @@
 ## 2026-12-24 홈에 8월 사진과 숫자
 - 범위: components/naru/redesign/NaruHome.tsx, docs/home-proof-brief.md, docs/README.md
 - 한 것: 사용자("make every proposed edits", 외부 사이트 비교 리뷰 뒤). 홈 #record에 8월 사진과 숫자 넷, 히어로에 8월 기록 보기 버튼, 회사가 얻는 것 넷은 접기, 메일 주소는 메일 보내기 버튼으로.
-  근거: brand 3장 원칙 4(사람으로 전한다), 8장 숫자, 2장 판단 질문 둘. 브랜치 design/home-proof.
+  근거: brand 3장 원칙 4(사람으로 전한다), 8장 숫자, 2장 판단 질문 둘. 브랜치 design/home-proof에서 만들어 사용자 확인("yes") 뒤 main에 합침.
 - 검증: tsc 통과, 1512px과 405px 가로 넘침 0.
 - 브리프: docs/home-proof-brief.md
 
