@@ -8,7 +8,7 @@ export const SITE_NAME = "나루 NARU";
 export const HOME_TITLE = `${DECEMBER_EVENT_NAME?.ko ?? "크로싱 서울"} 2026 | ${SITE_NAME}`;
 // DECIDED 2026-12-25 (사용자: "make every proposed edits", docs/past-tense-brief.md): 12월은 열지 않아, 설명을 계획과 회고로 바꿨습니다. 그 전 문장은 git 588ada3.
 export const SITE_DESCRIPTION =
-  "2026년 12월 17~21일 서울에서 열려던 크로싱 서울의 닷새 계획과, 열지 않은 이유를 적은 회고입니다. 나루는 한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다.";
+  "2026년 12월 17~21일 서울에서 열려던 크로싱 서울입니다. 닷새를 어떻게 계획했고 왜 열지 않았는지 적었습니다. 나루는 한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다.";
 export const OG_TITLE = `${DECEMBER_EVENT_NAME?.ko ?? "크로싱 서울"}, 닷새의 계획과 회고`;
 // DECIDED 2026-11-15 (사용자: "https://naru.community/crossing 이거 대로 내 version update 해줘"): naru.community 판. 2026-11-11에 앞에 붙였던 캐치프레이즈 첫 줄을 뗌(영문도).
 export const OG_DESCRIPTION =
@@ -18,7 +18,7 @@ export const OG_DESCRIPTION =
 // /crossing/vote, /match의 영문 사본도 같은 값을 씁니다.
 export const EN_OG_TITLE = "CROSSING SEOUL, the plan and the look-back";
 export const EN_OG_DESCRIPTION =
-  "How we planned five days in Seoul for December 2026, and why they did not happen.";
+  "We planned five days in Seoul for December 2026 and did not run them. Here is the plan, and why.";
 // 사본이 openGraph를 직접 적으면 부모 폴더의 카드 그림을 물려받지 않아, 그림 주소도 같이 적습니다.
 export const EN_OG_IMAGE = {
   url: "/en/crossing/opengraph-image",
