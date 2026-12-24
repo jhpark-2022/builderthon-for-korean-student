@@ -28,7 +28,7 @@ const ZOOM = "relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden 
 // DECIDED 2026-11-15 (사용자: "https://naru.community/crossing 이거 대로 내 version update 해줘"): naru.community 판. 소제목은 HEADING,
 // 로고 칸은 흰 면 없이 선만, 로고 파일은 최적화 없이 그대로(unoptimized), 날짜는 08.22 꼴(copy.ts).
 const SUB = `${HEADING} ${INK}`;
-const CARD = "flex h-[5.5rem] items-center justify-center rounded-2xl px-4 ring-1 ring-[#E3E0D8] lg:h-24";
+const CARD = "flex h-[5.5rem] items-center justify-center rounded-card px-4 ring-1 ring-[#E3E0D8] lg:h-24";
 const LOGO = "block h-auto max-h-10 w-auto max-w-[8.5rem] object-contain brightness-0 opacity-75";
 
 type Logo = { name: string; src: string; w: number; h: number };
@@ -96,7 +96,7 @@ export default function Aug2026() {
                 <p className={`mt-5 max-w-[34rem] break-keep ${BODY} ${SOFT}`}>{t(C.host)}</p>
               </div>
               <figure className="lg:col-span-6">
-                <button type="button" aria-haspopup="dialog" onPointerEnter={() => warmPhoto(photos[0].src)} onClick={() => setOpen(0)} className={`${ZOOM} rounded-[18px]`}>
+                <button type="button" aria-haspopup="dialog" onPointerEnter={() => warmPhoto(photos[0].src)} onClick={() => setOpen(0)} className={`${ZOOM} rounded-card`}>
                   <Image src={photos[0].src} alt={t(photos[0].alt)} fill priority sizes="(max-width: 1023px) 100vw, 560px" className="object-cover" />
                 </button>
               </figure>
@@ -142,7 +142,7 @@ export default function Aug2026() {
           <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
             {photos.map((ph, i) => (
               <li key={ph.src}>
-                <button type="button" aria-haspopup="dialog" onPointerEnter={() => warmPhoto(ph.src)} onClick={() => setOpen(i)} className={`${ZOOM} rounded-xl`}>
+                <button type="button" aria-haspopup="dialog" onPointerEnter={() => warmPhoto(ph.src)} onClick={() => setOpen(i)} className={`${ZOOM} rounded-card`}>
                   <Image src={ph.src} alt={t(ph.alt)} fill sizes="(max-width: 1023px) 50vw, 380px" className="object-cover" />
                 </button>
               </li>
@@ -202,7 +202,7 @@ export default function Aug2026() {
           <div className="flex flex-col gap-8">
             <div>
               <h3 className={SUB}>{t(C.hostLabel)}</h3>
-              <div className="mt-3 flex items-center gap-5 rounded-2xl bg-[#F0EEE8] px-5 py-4 lg:px-7">
+              <div className="mt-3 flex items-center gap-5 rounded-card bg-[#F0EEE8] px-5 py-4 lg:px-7">
                 <Image src={C.hostMark.src} alt={C.hostMark.name} width={C.hostMark.w} height={C.hostMark.h} unoptimized className="block h-7 w-auto shrink-0" />
                 <span className={`min-w-0 break-keep ${META} ${SOFT}`}>{t(C.hostLine)}</span>
               </div>

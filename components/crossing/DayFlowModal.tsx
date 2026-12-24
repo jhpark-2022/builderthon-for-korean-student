@@ -99,7 +99,7 @@ export default function DayFlowModal({
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.985 }}
             transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl border border-white/15 bg-naru-surface shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-panel border border-white/15 bg-naru-surface shadow-2xl sm:rounded-panel"
           >
             <button
               ref={closeRef}
@@ -162,7 +162,7 @@ export default function DayFlowModal({
                       </p>
                       {detail && <p className={`mt-1 break-keep ${META} leading-[1.6] text-naru-muted`}>{detail}</p>}
                       {r.speaker && (
-                        <div className="mt-3 rounded-xl card-sunken p-3.5 sm:p-4">
+                        <div className="mt-3 rounded-card card-sunken p-3.5 sm:p-4">
                           <div className="flex items-center gap-3.5">
                             <Image src={r.speaker.photo} alt={r.speaker.name} width={130} height={130} className="h-16 w-16 shrink-0 rounded-full object-cover" />
                             <div className="min-w-0">

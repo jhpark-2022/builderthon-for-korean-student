@@ -116,7 +116,7 @@ export default function NaruPage() {
           <h2 id="events-title" className={`${SUBHEADING} text-center`}>{t(naru.events.label)}</h2>
           <ol className="mt-[20px] flex flex-col">
             {/* 1행: 지금 여는 자리 */}
-            <li className="card-tint flex flex-col gap-[14px] rounded-2xl p-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:p-[24px]">
+            <li className="card-tint flex flex-col gap-[14px] rounded-card p-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:p-[24px]">
               <div className="flex flex-col gap-[2px]">
                 <span className={`${BODY} font-bold text-white`}>{decemberEventLabel(locale)}</span>
                 <span className={`${META} tabular-nums text-naru-muted`}>{formatDecemberRange(locale)}, {DECEMBER_CITY[locale]}</span>
@@ -135,7 +135,7 @@ export default function NaruPage() {
               </div>
             </li>
             {/* 2행: 시작한 자리 */}
-            <li id="record" className="mt-[12px] flex flex-col gap-[10px] rounded-t-2xl border-b border-white/10 bg-naru-ink/80 px-[16px] py-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:px-[24px] sm:py-[24px]">
+            <li id="record" className="mt-[12px] flex flex-col gap-[10px] rounded-t-card border-b border-white/10 bg-naru-ink/80 px-[16px] py-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:px-[24px] sm:py-[24px]">
               <div className="flex flex-col gap-[2px]">
                 <span className={`${BODY} font-bold text-white`}>{t(naru.events.zero100Name)}</span>
                 <span className={`${META} tabular-nums text-naru-muted`}>{t(naru.events.zero100When)}</span>
@@ -148,7 +148,7 @@ export default function NaruPage() {
               </div>
             </li>
             {/* 3행: 다음. 날짜와 도시는 쓰지 않습니다(brand 6장: 다음 회차는 정해지지 않음). */}
-            <li className="flex flex-col gap-[10px] rounded-b-2xl bg-naru-ink/80 px-[16px] py-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:px-[24px] sm:py-[24px]">
+            <li className="flex flex-col gap-[10px] rounded-b-card bg-naru-ink/80 px-[16px] py-[20px] sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-[24px] sm:px-[24px] sm:py-[24px]">
               <span className={`${BODY} font-bold text-white`}>{t(naru.events.nextName)}</span>
               <p className={`break-keep ${BODY} leading-relaxed text-naru-muted`}>{t(naru.events.next)}</p>
             </li>
@@ -429,7 +429,7 @@ export default function NaruPage() {
             // 항목의 점이 위로 올라가 어긋났습니다. 줄 사이 간격은 부모의 gap이 아니라 문단의 위 여백입니다.
             <li
               key={need.place.en}
-              className="border-b border-white/10 py-[20px] last:border-b-0 sm:rounded-2xl sm:!border sm:card-base sm:p-5 lg:grid lg:grid-rows-subgrid lg:row-span-2 lg:gap-y-0 lg:p-6"
+              className="border-b border-white/10 py-[20px] last:border-b-0 sm:rounded-card sm:!border sm:card-base sm:p-5 lg:grid lg:grid-rows-subgrid lg:row-span-2 lg:gap-y-0 lg:p-6"
             >
               <h3 className={H3}>{t(need.place)}</h3>
               {/* DECIDED 2026-10-21 (사용자: 문장이 너무 많다, 더 과감하게): 칸마다 없는 것 한 줄만. opens는 그리지 않습니다. */}
@@ -579,7 +579,7 @@ function StatRow({
       {stats.map((stat, i) => (
         <div
           key={stat.label.en}
-          className={`rounded-2xl card-raised px-3 py-5 text-center sm:col-span-1 ${i < 3 ? "col-span-2" : "col-span-3"}`}
+          className={`rounded-card card-raised px-3 py-5 text-center sm:col-span-1 ${i < 3 ? "col-span-2" : "col-span-3"}`}
         >
           <dt className="sr-only">{t(stat.label)}</dt>
           <dd>
@@ -653,7 +653,7 @@ function PhotoWall({ photos, t }: { photos: RecordPhoto[]; t: (p: Phrase) => str
         <figure key={photo.src} className="text-left">
           {/* 칸이 4:3이고 원본도 4:3이라 fill + object-cover가 실제로는 아무것도
               자르지 않습니다. relative는 fill이 기준으로 삼을 상자입니다. */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card border border-white/10">
             <Image
               src={photo.src}
               alt={t(photo.alt)}
@@ -736,7 +736,7 @@ function LayerDiagram({ t }: { t: (p: { ko: string; en: string }) => string }) {
       // DECIDED 2026-10-08 (사용자: "세 층 상자 안 글이 폰에서 왼쪽 정렬입니다 - desktop 을 따라가"): 폰도 데스크톱과
       // 같이 가운데이고, 칩 아래에 이름이 쌓입니다. 위 10월 5일의 "폰은 그대로"를 이 결정이 대신합니다.
       // 내는 것 한 줄을 폰에서 숨기는 것(나루 챕터 길이 목표)은 그대로입니다.
-      className={`flex flex-1 flex-col justify-center rounded-2xl p-[20px] text-center md:justify-start md:p-[24px] lg:p-[32px] ${
+      className={`flex flex-1 flex-col justify-center rounded-card p-[20px] text-center md:justify-start md:p-[24px] lg:p-[32px] ${
         center
           ? "card-tint"
           : "card-base"
@@ -928,7 +928,7 @@ function Funnel({ stats, t, aria, className = "" }: { stats: Stat[]; t: (p: Phra
           <div key={r.label} className="flex flex-1 flex-col items-center">
             <span className={`${TITLE} font-black tabular-nums tracking-tight text-white`}>{shown(r.n)}{r.suffix}</span>
             <div className="mt-2 flex h-28 w-full items-end">
-              <div className={`w-full rounded-t-[4px] ${bar(r)} transition-[height] duration-100 ease-linear motion-reduce:transition-none`} style={{ height: `${Math.max(10, (shown(r.n) / max) * 100)}%` }} />
+              <div className={`w-full rounded-t-inner ${bar(r)} transition-[height] duration-fast ease-linear motion-reduce:transition-none`} style={{ height: `${Math.max(10, (shown(r.n) / max) * 100)}%` }} />
             </div>
             <span className={`mt-2 break-keep px-1 text-center ${META} leading-snug text-caption`}>{r.label}</span>
           </div>
@@ -940,7 +940,7 @@ function Funnel({ stats, t, aria, className = "" }: { stats: Stat[]; t: (p: Phra
           <li key={r.label} className="grid grid-cols-[4.5rem_1fr] items-center gap-3">
             <span className={`text-right ${BODY} font-black tabular-nums tracking-tight text-white`}>{shown(r.n)}{r.suffix}</span>
             <span className="flex items-center gap-3">
-              <span className={`h-5 rounded-r-[4px] ${bar(r)}`} style={{ width: `${Math.max(8, (shown(r.n) / max) * 100)}%` }} />
+              <span className={`h-5 rounded-r-inner ${bar(r)}`} style={{ width: `${Math.max(8, (shown(r.n) / max) * 100)}%` }} />
               <span className={`break-keep ${META} leading-snug text-caption`}>{r.label}</span>
             </span>
           </li>

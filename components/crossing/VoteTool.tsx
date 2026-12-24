@@ -171,13 +171,13 @@ export default function VoteTool() {
         </div>
 
         {/* 우리 팀. 네이티브 select입니다(8월과 같은 이유: 폰의 기본 피커가 가장 빠름). 트랙별로 묶습니다. */}
-        <div className="card-base rounded-2xl p-[20px] sm:p-[24px]">
+        <div className="card-base rounded-card p-[20px] sm:p-[24px]">
           <div className="flex flex-col gap-[6px]">
             <label htmlFor="vote-my-team" className={`${BODY} font-semibold text-white`}>{t(copy.myTeamLabel)}</label>
             <p className={`break-keep ${META} leading-relaxed text-naru-muted`}>{t(copy.myTeamHelp)}</p>
           </div>
           <select id="vote-my-team" value={voter} disabled={teamLocked} onChange={(e) => chooseMyTeam(e.target.value)}
-            className={`mt-[14px] min-h-[44px] w-full rounded-lg border border-white/10 bg-naru-surface-2 px-3 py-2 ${BODY} font-semibold text-white outline-none transition-colors focus-visible:border-accent/60 disabled:cursor-not-allowed disabled:opacity-60`}>
+            className={`mt-[14px] min-h-[44px] w-full rounded-control border border-white/10 bg-naru-surface-2 px-3 py-2 ${BODY} font-semibold text-white outline-none transition-colors focus-visible:border-accent/60 disabled:cursor-not-allowed disabled:opacity-60`}>
             <option value="" disabled>{t(copy.myTeamPlaceholder)}</option>
             <option value={NO_TEAM}>{t(copy.myTeamNone)}</option>
             {(tracks ?? []).map((tr) => (
@@ -189,7 +189,7 @@ export default function VoteTool() {
           {teamLocked && <p className={`mt-[12px] break-keep ${META} text-naru-muted`}>{t(copy.myTeamLocked)}</p>}
         </div>
 
-        {tracks && tracks.length === 0 && <p className={`card-sunken rounded-xl px-[16px] py-[14px] ${BODY} text-naru-muted`}>{t(copy.empty)}</p>}
+        {tracks && tracks.length === 0 && <p className={`card-sunken rounded-card px-[16px] py-[14px] ${BODY} text-naru-muted`}>{t(copy.empty)}</p>}
         {(tracks ?? []).map((tr) => (
           <VotePanel key={tr.id} track={tr} locale={locale} t={t} myTeam={voter} picked={picks[tr.id] ?? []} done={done[tr.id]}
             busy={busy === tr.id} error={error[tr.id]} needTeam={!!needTeam[tr.id]} onToggle={toggle} onSubmit={submit} />
@@ -224,9 +224,9 @@ function VotePanel({ track, locale, t, myTeam, picked, done, busy, error, needTe
     wasFull.current = full;
   }, [full, track.state]);
 
-  const box = "mt-[16px] rounded-xl px-[16px] py-[14px] sm:px-[20px] sm:py-[16px]";
+  const box = "mt-[16px] rounded-card px-[16px] py-[14px] sm:px-[20px] sm:py-[16px]";
   return (
-    <section className="card-base rounded-2xl p-[20px] sm:p-[24px]" aria-labelledby={`vote-${track.id}`}>
+    <section className="card-base rounded-card p-[20px] sm:p-[24px]" aria-labelledby={`vote-${track.id}`}>
       <h2 id={`vote-${track.id}`} className={`flex items-center gap-[9px] ${BODY} font-bold text-white`}>
         <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: tint }} />{t(track.label)}
       </h2>
@@ -275,8 +275,8 @@ function VotePanel({ track, locale, t, myTeam, picked, done, busy, error, needTe
               return (
                 <li key={team}>
                   <button type="button" onClick={() => onToggle(track.id, team)} disabled={disabled} aria-pressed={isPicked}
-                    className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors duration-150 ${isPicked ? "border-accent/60 bg-accent/10 text-white" : "border-white/5 bg-naru-surface-2/60 text-naru-text"} ${disabled ? "cursor-not-allowed opacity-45" : "hover:border-white/20 hover:text-white"}`}>
-                    <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${META} font-bold tabular-nums ${isPicked ? "bg-accent text-naru-ink" : "bg-white/[0.06] text-naru-muted"}`}>{i + 1}</span>
+                    className={`flex min-h-[48px] w-full items-center gap-3 rounded-card border px-3 py-2.5 text-left transition-colors duration-fast ${isPicked ? "border-accent/60 bg-accent/10 text-white" : "border-white/5 bg-naru-surface-2/60 text-naru-text"} ${disabled ? "cursor-not-allowed opacity-45" : "hover:border-white/20 hover:text-white"}`}>
+                    <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-control ${META} font-bold tabular-nums ${isPicked ? "bg-accent text-naru-ink" : "bg-white/[0.06] text-naru-muted"}`}>{i + 1}</span>
                     <span className={`break-keep break-words ${BODY} font-semibold leading-snug`}>{team}</span>
                     {isOwn && <span className={`ml-auto shrink-0 rounded-full bg-white/[0.06] px-2 py-0.5 ${META} font-semibold text-naru-muted`}>{t(copy.ownTeam)}</span>}
                   </button>

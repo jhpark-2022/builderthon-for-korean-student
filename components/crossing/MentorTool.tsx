@@ -50,16 +50,16 @@ export default function MentorTool() {
   const fileLabel = (d: number) => t(d === 1 ? c.file1 : d === 2 ? c.file2 : c.file3);
   const tile = (d: number, url: string | undefined, tint: string) => url ? (
     <a key={d} href={url} target="_blank" rel="noreferrer"
-      className="card-raised group flex min-h-[52px] items-center gap-[10px] rounded-xl px-[12px] py-[8px] transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-accent/40">
-      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+      className="card-raised group flex min-h-[52px] items-center gap-[10px] rounded-card px-[12px] py-[8px] transition-[transform,border-color] duration-fast hover:-translate-y-0.5 hover:border-accent/40">
+      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-accent/15 text-accent">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
       </span>
       <span className={`flex-1 ${META} font-semibold text-white`}>{fileLabel(d)}</span>
       <span aria-hidden className={`${META} text-naru-muted transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-accent`}>↗</span>
     </a>
   ) : (
-    <div key={d} className="card-sunken flex min-h-[52px] items-center gap-[10px] rounded-xl border-dashed px-[12px] py-[8px]">
-      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-white/25">
+    <div key={d} className="card-sunken flex min-h-[52px] items-center gap-[10px] rounded-card border-dashed px-[12px] py-[8px]">
+      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-white/[0.04] text-white/25">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
       </span>
       <span className={`flex-1 ${META} text-naru-muted`}>{fileLabel(d)}</span>
@@ -90,7 +90,7 @@ export default function MentorTool() {
             );
           })}
         </div>
-        {err === "bad" && <p role="alert" className={`card-sunken rounded-xl px-[16px] py-[14px] ${BODY} text-white`}>{t(c.badLink)}</p>}
+        {err === "bad" && <p role="alert" className={`card-sunken rounded-card px-[16px] py-[14px] ${BODY} text-white`}>{t(c.badLink)}</p>}
         {err === "generic" && <p role="alert" className={`${META} text-rose-300`}>{t(c.errGeneric)}</p>}
 
         {data && (
@@ -103,8 +103,8 @@ export default function MentorTool() {
                 <div className="grid gap-[8px] sm:grid-cols-2">
                   {data.briefs.map((b) => (
                     <a key={b.url} href={b.url} target="_blank" rel="noreferrer"
-                      className="card-raised group flex min-h-[52px] items-center gap-[10px] rounded-xl px-[12px] py-[8px] transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-accent/40">
-                      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                      className="card-raised group flex min-h-[52px] items-center gap-[10px] rounded-card px-[12px] py-[8px] transition-[transform,border-color] duration-fast hover:-translate-y-0.5 hover:border-accent/40">
+                      <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-accent/15 text-accent">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
                       </span>
                       <span className={`flex-1 ${META} font-semibold text-white`}>{t(b.title)}</span>
@@ -113,7 +113,7 @@ export default function MentorTool() {
                   ))}
                 </div>
               ) : (
-                <p className={`card-sunken rounded-xl border-dashed px-[14px] py-[12px] ${META} text-naru-muted`}>{t(c.briefsEmpty)}</p>
+                <p className={`card-sunken rounded-card border-dashed px-[14px] py-[12px] ${META} text-naru-muted`}>{t(c.briefsEmpty)}</p>
               )}
             </section>
             <p className={`${BODY} leading-relaxed text-naru-muted`}>{t(c.lead)} <span className={`${META} text-naru-muted/80`}>{t(c.refresh)}</span></p>
@@ -146,7 +146,7 @@ export default function MentorTool() {
                     const ME_TOP = "bg-accent/[0.06] shadow-[inset_2px_0_0_rgb(18,36,107),inset_-2px_0_0_rgb(18,36,107),inset_0_2px_0_rgb(18,36,107)]";
                     const ME_BOTTOM = "bg-accent/[0.06] shadow-[inset_2px_0_0_rgb(18,36,107),inset_-2px_0_0_rgb(18,36,107),inset_0_-2px_0_rgb(18,36,107)]";
                     return (
-                      <div className="card-base overflow-x-auto rounded-2xl max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]">
+                      <div className="card-base overflow-x-auto rounded-card max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]">
                         <table className="w-full min-w-max border-collapse">
                           <thead>
                             <tr className="bg-naru-surface-2">
@@ -172,7 +172,7 @@ export default function MentorTool() {
                                     const tint = trackTint(trackOf(b.track)?.color);
                                     return (
                                       <td key={i} className={`border-l border-white/5 p-[6px] ${me}`}>
-                                        <div className="flex min-h-[64px] flex-col justify-center gap-[2px] rounded-lg px-[12px] py-[8px]"
+                                        <div className="flex min-h-[64px] flex-col justify-center gap-[2px] rounded-control px-[12px] py-[8px]"
                                           style={{ background: `${tint}1F`, boxShadow: `inset 4px 0 0 ${tint}` }}>
                                           <span className={`truncate ${BODY} font-bold text-white`}>{b.team}</span>
                                           <span className={`${META} tabular-nums text-white/75`}>{fmtKst(b.startsAt)}~{fmtKst(b.endsAt)}</span>
@@ -183,7 +183,7 @@ export default function MentorTool() {
                                   if (!open) return <td key={i} className={`border-l border-white/5 bg-naru-ink/60 ${me}`} />;
                                   return (
                                     <td key={i} className={`border-l border-white/5 p-[6px] ${me}`}>
-                                      <div className={`flex min-h-[64px] items-center rounded-lg px-[12px] ${META} ${m.me ? "border border-dashed border-accent/35 text-naru-muted" : "border border-dashed border-white/[0.07] text-white/30"}`}>{t(c.openSlot)}</div>
+                                      <div className={`flex min-h-[64px] items-center rounded-control px-[12px] ${META} ${m.me ? "border border-dashed border-accent/35 text-naru-muted" : "border border-dashed border-white/[0.07] text-white/30"}`}>{t(c.openSlot)}</div>
                                     </td>
                                   );
                                 })}
@@ -199,9 +199,9 @@ export default function MentorTool() {
                     const tint = trackTint(trackOf(b.track)?.color);
                     const tr = trackOf(b.track);
                     return (
-                      <div key={b.id} className="card-base flex flex-col gap-[16px] rounded-2xl p-[20px] sm:flex-row sm:items-center sm:gap-[24px] sm:p-[24px]">
+                      <div key={b.id} className="card-base flex flex-col gap-[16px] rounded-card p-[20px] sm:flex-row sm:items-center sm:gap-[24px] sm:p-[24px]">
                         <div className="flex shrink-0 flex-col gap-[8px] sm:w-[11rem]">
-                          <span className={`w-fit rounded-md px-[8px] py-[3px] ${META} font-semibold tabular-nums text-white`} style={{ background: `${tint}2E` }}>
+                          <span className={`w-fit rounded-control px-[8px] py-[3px] ${META} font-semibold tabular-nums text-white`} style={{ background: `${tint}2E` }}>
                             {fmtKst(b.startsAt)}~{fmtKst(b.endsAt)}
                           </span>
                           <span className={`${BODY} font-bold text-white`}>{b.team}</span>
@@ -221,14 +221,14 @@ export default function MentorTool() {
             <section aria-labelledby="mentor-guide" className="flex flex-col gap-[14px] border-t border-white/10 pt-[32px]">
               <h2 id="mentor-guide" className={`${SUBTITLE} font-bold tracking-[-0.02em] text-white`}>{t(c.guideTitle)}</h2>
               <p className={`break-keep ${BODY} leading-relaxed text-white/85`}>{t(c.guideLead)}</p>
-              <div className="card-raised flex flex-col gap-[6px] rounded-xl px-[18px] py-[16px]">
+              <div className="card-raised flex flex-col gap-[6px] rounded-card px-[18px] py-[16px]">
                 <p className={`${META} font-bold text-accent`}>{t(c.senseLabel)}</p>
                 <p className={`break-keep ${META} leading-[1.7] text-white/85`}>{t(c.senseBody)}</p>
               </div>
               <p className={`mt-[6px] ${META} font-bold text-white/85`}>{t(c.guideCardsLabel)}</p>
               <ol className="grid gap-[10px] sm:grid-cols-2">
                 {c.guideCards.map((x, j) => (
-                  <li key={j} className="card-sunken flex flex-col gap-[6px] rounded-xl px-[16px] py-[14px]">
+                  <li key={j} className="card-sunken flex flex-col gap-[6px] rounded-card px-[16px] py-[14px]">
                     <p className={`flex items-baseline gap-[8px] ${BODY} font-bold leading-snug text-white`}>
                       <span className={`${META} font-bold tabular-nums text-accent`}>{j + 1}</span>{t(x.title)}
                     </p>

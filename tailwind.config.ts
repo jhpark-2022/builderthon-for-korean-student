@@ -12,6 +12,10 @@ const config: Config = {
   theme: {
     // DECIDED 2026-12-24 (사용자: "only three font sizes only for the whole website"): 크기는 셋뿐이고 기본 단계(text-xs, text-sm ...)는 없습니다.
     fontSize: { title: "var(--fs-title)", heading: "var(--fs-heading)", body: "var(--fs-body)" },
+    // DECIDED 2026-12-25 (docs/scale-tokens-brief.md): 모서리 넷, 시간 셋, 곡선 하나. 값은 globals.css에 있고 rounded-xl, duration-200 같은 기본 단계는 없습니다.
+    borderRadius: { none: "0px", inner: "var(--radius-inner)", control: "var(--radius-control)", card: "var(--radius-card)", panel: "var(--radius-panel)", full: "9999px" },
+    transitionDuration: { DEFAULT: "var(--duration-fast)", fast: "var(--duration-fast)", medium: "var(--duration-medium)", slow: "var(--duration-slow)" },
+    transitionTimingFunction: { DEFAULT: "var(--ease-standard)", standard: "var(--ease-standard)", linear: "linear" },
     extend: {
       fontFamily: {
         // DECIDED 2026-11-05 (사이트 점검, 실측: 불러온 웹 서체 0개): next/font가 만든 --font-pretendard를 먼저 읽습니다.

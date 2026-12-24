@@ -23,7 +23,7 @@ export default function MatchTeaser() {
   return (
     // 2026-11-05 (사이트 점검, 종이): 네 색 그라데이션 테두리와 보라 발광을 걷고 흰 카드 하나. 제목은 남색 단색.
     <div className="mx-auto mt-7 max-w-sm">
-      <div className="card-base rounded-2xl p-[20px] text-center sm:p-[24px]">
+      <div className="card-base rounded-card p-[20px] text-center sm:p-[24px]">
         <div aria-hidden className="flex items-center justify-center">
           {LOGOS.map((file, i) => (
             <span key={file} className={`flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-naru-surface-2 ${i ? "-ml-2" : ""}`}>

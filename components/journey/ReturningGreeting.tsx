@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from "react";
+import { MOTION_MEDIUM } from "@/lib/motion";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale } from "@/lib/LocaleContext";
 import { RESULTS } from "@/data/quiz";
@@ -91,7 +92,7 @@ export default function ReturningGreeting({ compact = false }: { compact?: boole
     <motion.div
       initial={reduce ? false : { opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={MOTION_MEDIUM}
       className="mb-6 flex justify-center lg:justify-start"
     >
       <a

@@ -1,6 +1,7 @@
 "use client";
 
 import { SITE_HOST } from "@/lib/siteUrl";
+import { MOTION_FAST, MOTION_MEDIUM } from "@/lib/motion";
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -491,7 +492,7 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
                   initial={reduce ? false : { opacity: 0, x: 24 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={reduce ? undefined : { opacity: 0, x: -24 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  transition={MOTION_FAST}
                 >
                   <p className={c("mb-4 text-body font-bold uppercase tracking-[0.2em] text-violet-300", `mb-4 ${META} font-semibold tabular-nums text-naru-muted`)}>
                     {current.id}
@@ -521,7 +522,7 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
                           aria-pressed={isSel}
                           onClick={() => handleAnswer(key)}
                           // 2026-10-20 (시각 브리프 3.6): 선택지 눌림 active:scale-[0.99]
-                          className={`flex items-center ${c("gap-4 p-5", "min-h-[48px] gap-[14px] p-[16px] sm:p-[20px]")} rounded-2xl border text-left transition active:scale-[0.99] ${
+                          className={`flex items-center ${c("gap-4 p-5", "min-h-[48px] gap-[14px] p-[16px] sm:p-[20px]")} rounded-card border text-left transition active:scale-[0.99] ${
                             isSel
                               ? c("-translate-y-0.5 border-violet-400/50 bg-white/[0.08]", "border-accent/60 bg-accent/10")
                               : c("border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.07]", "border-white/5 bg-naru-surface-2/60 hover:border-white/20")
@@ -646,7 +647,7 @@ function Landing({
       className="flex flex-1 flex-col items-center justify-center text-center"
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={MOTION_MEDIUM}
     >
       {/* DECIDED 2026-10-08 (브랜드 감사 2, 4, 9): 12월판은 나루의 Eyebrow, 그라데이션 글자, 버튼, 그리고 글자 크기 셋
           (TITLE/BODY/META)을 씁니다. 8월판의 클래스는 아래 삼항의 앞쪽에 그대로 있습니다. */}
@@ -669,7 +670,7 @@ function Landing({
       </p>
       {/* 받기 전의 안내(2026-10-22). 결과 화면의 같은 상자(MatchSave의 preview)와 같은 두 문장, 같은 색입니다. */}
       {preview && (
-        <div role="note" className={`card-sunken mx-auto mt-6 w-full max-w-md rounded-xl px-5 py-4 text-center`}>
+        <div role="note" className={`card-sunken mx-auto mt-6 w-full max-w-md rounded-card px-5 py-4 text-center`}>
           <p className={`${BODY} font-semibold text-white`}>{t(matchCopy.closed)}</p>
           <p className={`mt-1 break-keep ${META} text-white/70`}>{t(matchCopy.closedSub)}</p>
         </div>
@@ -680,7 +681,7 @@ function Landing({
       ) : (
       <div className="mx-auto mt-9 grid w-fit grid-cols-3 place-items-center gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
         {HERO_LOGOS.map((l) => (
-          <span key={l.file} className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05]">
+          <span key={l.file} className="flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05]">
             <HeroLogo file={l.file} alt={l.alt} emoji={l.emoji} />
           </span>
         ))}
@@ -698,7 +699,7 @@ function Landing({
         )}
       >
         {matchMode && onResume ? t(matchCopy.resume) : t(ed.ui.start)}
-        <span aria-hidden className={c("transition-transform duration-300 group-hover:translate-x-1", ARROW_CLASS)}>→</span>
+        <span aria-hidden className={c("transition-transform duration-fast group-hover:translate-x-1", ARROW_CLASS)}>→</span>
       </button>
       <p className={`mt-5 ${c("text-body", META)} font-medium ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.meta)}</p>
       {/* 2026-10-22 (UX 점검): 8월판(/quiz)에서 12월의 /match로 가는 글자 링크. 매칭판에는 없습니다. */}
@@ -716,7 +717,7 @@ function Landing({
           href={`${ed.path}?r=${ownResult.resultId}`}
           initial={reduce ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={MOTION_MEDIUM}
           className={`mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 ${c("text-body", META)} font-semibold text-white/70 transition hover:border-white/20 hover:bg-white/[0.09] hover:text-white`}
         >
           <span className="text-white/60">{t(quizLandingHint.lead)}</span>
@@ -771,7 +772,7 @@ function ResultView({
   // DECIDED 2026-11-05 (사이트 점검, 종이): 8월판(zero100)의 어두운 스킨이 크림 위에서 읽히지 않아 두 판 모두 나루 스킨을 씁니다. 글과 문항은 판마다 그대로.
   const naru = true || ed.tone === "naru";
   const c = (z: string, n: string) => (naru ? n : z);
-  // 12월판의 블록 버튼. 페이지의 CTA와 같은 알약 모양입니다(브랜드 감사 10). 8월판은 rounded-2xl 그대로.
+  // 12월판의 블록 버튼. 페이지의 CTA와 같은 알약 모양입니다(브랜드 감사 10). 8월판은 rounded-card 그대로.
   const NARU_PRIMARY = `${buttonClass("primary", "naru")} w-full justify-center`;
   const NARU_GHOST = `${buttonClass("secondary")} w-full justify-center`;
   const data = ed.results[result.mbti];
@@ -893,7 +894,7 @@ function ResultView({
       className="relative flex flex-col items-center pb-6 pt-2"
       initial={reduce ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={MOTION_MEDIUM}
     >
       {/* Only for someone who actually finished the quiz - a shared link is a
           stranger's result and gets no celebration. */}
@@ -916,7 +917,7 @@ function ResultView({
       <div className="flex w-full flex-col gap-6">
         {/* full-width shareable result card */}
         <div
-          className={`relative w-full overflow-hidden rounded-[28px] border border-white/[0.12] ${c("bg-[#0c0a18]", "bg-naru-surface")} ${c("p-7 text-left sm:p-9", "p-[31.5px] text-left sm:p-[40.5px]")}`}
+          className={`relative w-full overflow-hidden rounded-panel border border-white/[0.12] ${c("bg-[#0c0a18]", "bg-naru-surface")} ${c("p-7 text-left sm:p-9", "p-[31.5px] text-left sm:p-[40.5px]")}`}
           style={{ boxShadow: naru ? "0 30px 70px -28px rgba(0,0,0,0.7)" : "0 30px 70px -28px rgba(217,70,239,0.42)" }}
         >
           <div className={`pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b ${c("from-fuchsia-500/20", "from-white/[0.03]")} to-transparent`} />
@@ -929,7 +930,7 @@ function ResultView({
               <div aria-hidden className={`pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-gradient-to-br ${data.accent} opacity-[0.12] blur-3xl max-sm:hidden`} />
               <div
                 aria-hidden
-                className={`pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br ${data.accent} p-px opacity-60`}
+                className={`pointer-events-none absolute inset-0 rounded-panel bg-gradient-to-br ${data.accent} p-px opacity-60`}
                 style={{ WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude" }}
               />
               {data.logo && (
@@ -955,8 +956,8 @@ function ResultView({
               {/* 머리: 큰 로고 타일과 이름. 이름의 끝이 모델의 색으로 물듭니다. */}
               <div className="relative mt-6 flex flex-col gap-5 sm:mt-7 sm:flex-row sm:items-center sm:gap-8">
                 <div className="relative shrink-0 self-start sm:self-auto">
-                  <div aria-hidden className={`absolute inset-0 rounded-[2rem] bg-gradient-to-br ${data.accent} opacity-60 blur-2xl`} />
-                  <div className={`relative flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br ${data.accent} shadow-lg ring-1 ring-white/25 max-sm:h-20 max-sm:w-20 max-sm:rounded-3xl sm:h-32 sm:w-32`}>
+                  <div aria-hidden className={`absolute inset-0 rounded-panel bg-gradient-to-br ${data.accent} opacity-60 blur-2xl`} />
+                  <div className={`relative flex h-24 w-24 items-center justify-center rounded-panel bg-gradient-to-br ${data.accent} shadow-lg ring-1 ring-white/25 max-sm:h-20 max-sm:w-20 max-sm:rounded-panel sm:h-32 sm:w-32`}>
                     <ModelGlyph result={data} imgClass="h-12 w-12 object-contain sm:h-16 sm:w-16" emojiClass="text-heading leading-none" />
                   </div>
                 </div>
@@ -970,7 +971,7 @@ function ResultView({
               </div>
 
               {/* 대사: 카드 너비의 띠 */}
-              <p className={`relative mt-5 overflow-hidden pl-4 sm:mt-7 sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/[0.04] sm:py-[24px] sm:pl-[27px] sm:pr-[24px] ${BODY} font-semibold leading-relaxed text-white/85`}>
+              <p className={`relative mt-5 overflow-hidden pl-4 sm:mt-7 sm:rounded-card sm:border sm:border-white/10 sm:bg-white/[0.04] sm:py-[24px] sm:pl-[27px] sm:pr-[24px] ${BODY} font-semibold leading-relaxed text-white/85`}>
                 <span aria-hidden className={`absolute inset-y-0 left-0 w-1 rounded-full bg-gradient-to-b sm:w-1.5 sm:rounded-none ${data.accent}`} />
                 “{t(data.phrase)}”
               </p>
@@ -985,18 +986,18 @@ function ResultView({
                       ★ {t(data.role)}
                     </span>
                   </div>
-                  <div className={`mt-6 rounded-2xl border border-accent/20 bg-accent/[0.05] p-[20px] sm:p-[24px] ${moreOnly}`}>
+                  <div className={`mt-6 rounded-card border border-accent/20 bg-accent/[0.05] p-[20px] sm:p-[24px] ${moreOnly}`}>
                     <p className={`${META} font-bold uppercase tracking-wider text-accent`}>{t(ed.ui.whyModel)} {data.model}</p>
                     <p className={`mt-1 ${BODY} leading-relaxed text-white/70`}>{t(data.whyModel)}</p>
                   </div>
                 </div>
                 <div className="flex flex-col gap-5">
                   <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 sm:gap-2.5 sm:border-0 sm:pt-0">
-                    <div className="sm:rounded-2xl sm:border sm:border-emerald-300/20 sm:bg-emerald-300/[0.05] sm:p-[24px]">
+                    <div className="sm:rounded-card sm:border sm:border-emerald-300/20 sm:bg-emerald-300/[0.05] sm:p-[24px]">
                       <p className={`${META} font-bold uppercase tracking-wider text-emerald-300`}>{t(ed.ui.strengthsLabel)}</p>
                       <p className={`mt-1 ${BODY} leading-snug text-white/70`}>{t(data.strengths)}</p>
                     </div>
-                    <div className="sm:rounded-2xl sm:border sm:border-rose-300/20 sm:bg-rose-300/[0.05] sm:p-[24px]">
+                    <div className="sm:rounded-card sm:border sm:border-rose-300/20 sm:bg-rose-300/[0.05] sm:p-[24px]">
                       <p className={`${META} font-bold uppercase tracking-wider text-rose-300`}>{t(ed.ui.weaknessLabel)}</p>
                       <p className={`mt-1 ${BODY} leading-snug text-white/70`}>{t(data.weakness)}</p>
                     </div>
@@ -1023,7 +1024,7 @@ function ResultView({
           <div className="relative mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
             {/* identity + traits */}
             <div>
-              <div className={`flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${data.accent} shadow-lg`}>
+              <div className={`flex h-20 w-20 items-center justify-center rounded-panel bg-gradient-to-br ${data.accent} shadow-lg`}>
                 <ModelGlyph result={data} imgClass="h-10 w-10 object-contain" emojiClass="text-heading leading-none" />
               </div>
               <p className={`mt-6 ${c("text-body", BODY)} font-semibold ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.youAre)}</p>
@@ -1034,7 +1035,7 @@ function ResultView({
               <p className={`mt-3 ${c("text-body", BODY)} italic leading-relaxed ${c("text-white/55", "text-white/70")}`}>{t(variant.line)}</p>
 
               {/* Why this model - the research-backed reason the type maps here. */}
-              <div className={`mt-4 rounded-2xl border ${c("border-fuchsia-400/15 bg-fuchsia-500/[0.05]", "border-accent/20 bg-accent/[0.05]")} p-3.5`}>
+              <div className={`mt-4 rounded-card border ${c("border-fuchsia-400/15 bg-fuchsia-500/[0.05]", "border-accent/20 bg-accent/[0.05]")} p-3.5`}>
                 <p className={`${c("text-body", META)} font-bold uppercase tracking-wider ${c("text-fuchsia-200/70", "text-accent")}`}>{t(ed.ui.whyModel)} {data.model}</p>
                 <p className={`mt-1 ${c("text-body", BODY)} leading-relaxed text-white/75`}>{t(data.whyModel)}</p>
               </div>
@@ -1043,11 +1044,11 @@ function ResultView({
             {/* strengths / weakness / gauges / role / match */}
             <div className="flex flex-col gap-5">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="rounded-card border border-white/10 bg-white/[0.04] p-3.5">
                   <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-emerald-300`}>{t(ed.ui.strengthsLabel)}</p>
                   <p className={`mt-1 ${c("text-body", BODY)} leading-snug text-white/80`}>{t(data.strengths)}</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
+                <div className="rounded-card border border-white/10 bg-white/[0.04] p-3.5">
                   <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-rose-300`}>{t(ed.ui.weaknessLabel)}</p>
                   <p className={`mt-1 ${c("text-body", BODY)} leading-snug text-white/80`}>{t(data.weakness)}</p>
                 </div>
@@ -1083,11 +1084,11 @@ function ResultView({
             않습니다. 링크(/?register=1)는 홈의 12월 등록 공급자가 받아, 등록이 열려 있을 때 폼을 엽니다. 매칭 모드(/match)는
             신청의 일부가 아니라(사용자: "팀 - 전원 현장 편성") 여기서 등록으로 보내지 않습니다. */}
         {!matchMode && returnToRegister && result.axes && result.axes.length > 0 && (
-          <div className="mx-auto w-full max-w-xl rounded-[24px] border border-emerald-400/25 bg-emerald-400/[0.06] p-6 text-center">
+          <div className="mx-auto w-full max-w-xl rounded-panel border border-emerald-400/25 bg-emerald-400/[0.06] p-6 text-center">
             <p className="text-body font-bold leading-relaxed text-white/85">{t(ed.ui.ctaBackToRegisterNote)}</p>
             <a
               href="/crossing?register=1&ref=quiz-return"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(16,185,129,0.4)] transition hover:-translate-y-0.5"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-card bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(16,185,129,0.4)] transition hover:-translate-y-0.5"
             >
               {t(ed.ui.ctaBackToRegister)}
             </a>
@@ -1106,11 +1107,11 @@ function ResultView({
             위의 returnToRegister 배너는 등록 모달에서 건너온 왕복 경로라 이제
             켜지지 않지만, 모달 자체는 살아 있어서 그대로 둡니다. */}
         {/* 2026-10-10: 매칭 모드의 폰에서는 이 상자를 뺍니다. 현장에서 팀을 찾는 사람에게 프로그램 안내는 다음 걸음이 아닙니다. */}
-        <div className={`mx-auto w-full max-w-xl ${c("rounded-[24px] border border-white/10 bg-white/[0.04] p-6", "card-base rounded-2xl p-[20px] sm:p-[24px]")} text-center ${matchMode ? "max-sm:hidden" : ""}`}>
+        <div className={`mx-auto w-full max-w-xl ${c("rounded-panel border border-white/10 bg-white/[0.04] p-6", "card-base rounded-card p-[20px] sm:p-[24px]")} text-center ${matchMode ? "max-sm:hidden" : ""}`}>
           <p className={`${c("text-body", BODY)} font-bold leading-relaxed text-white/85`}>{ctaLead}</p>
           <a
             href="/crossing#december"
-            className={c("mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5", `mt-4 ${NARU_PRIMARY}`)}
+            className={c("mt-4 inline-flex w-full items-center justify-center gap-2 rounded-card bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5", `mt-4 ${NARU_PRIMARY}`)}
           >
             {t(ed.ui.ctaApply)} →
           </a>
@@ -1134,7 +1135,7 @@ function ResultView({
             onClick={saveImage}
             disabled={saving}
             aria-busy={saving}
-            className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-body font-bold text-white/90 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60", `${NARU_GHOST} disabled:cursor-not-allowed disabled:opacity-60`)}
+            className={c("inline-flex w-full items-center justify-center gap-2 rounded-card border border-white/15 bg-white/5 px-6 py-4 text-body font-bold text-white/90 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60", `${NARU_GHOST} disabled:cursor-not-allowed disabled:opacity-60`)}
           >
             {saving ? (
               <>
@@ -1154,7 +1155,7 @@ function ResultView({
             <button
               type="button"
               onClick={onRetake}
-              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-body font-bold text-white shadow-[0_8px_30px_rgba(124,58,237,0.45)] transition hover:-translate-y-0.5", NARU_PRIMARY)}
+              className={c("inline-flex w-full items-center justify-center gap-2 rounded-card bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-body font-bold text-white shadow-[0_8px_30px_rgba(124,58,237,0.45)] transition hover:-translate-y-0.5", NARU_PRIMARY)}
             >
               {naru ? "" : "✦ "}{t(ed.ui.retakeViral)}
             </button>
@@ -1162,7 +1163,7 @@ function ResultView({
             <button
               type="button"
               onClick={onRetake}
-              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-body font-bold text-white/90 transition hover:bg-white/10", NARU_GHOST)}
+              className={c("inline-flex w-full items-center justify-center gap-2 rounded-card border border-white/15 bg-white/5 px-6 py-3.5 text-body font-bold text-white/90 transition hover:bg-white/10", NARU_GHOST)}
             >
               ↻ {t(ed.ui.retake)}
             </button>
@@ -1195,13 +1196,13 @@ function ResultView({
             <img
               src={holdImage}
               alt={`${t(variant.name)}, ${result.resultId}`}
-              className="max-h-[70vh] w-auto max-w-full rounded-2xl border border-white/15 object-contain"
+              className="max-h-[70vh] w-auto max-w-full rounded-card border border-white/15 object-contain"
             />
             <button
               ref={holdCloseRef}
               type="button"
               onClick={closeHold}
-              className={c("rounded-2xl border border-white/20 bg-white/10 px-6 py-3 text-body font-bold text-white", `min-h-[44px] rounded-full border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
+              className={c("rounded-card border border-white/20 bg-white/10 px-6 py-3 text-body font-bold text-white", `min-h-[44px] rounded-full border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
             >
               {t(ed.ui.saveImageHoldClose)}
             </button>
@@ -1467,10 +1468,10 @@ function DreamTeammates({
           return (
             <div
               key={m}
-              className={`flex flex-col ${c("rounded-[24px] border border-white/[0.12] bg-[#0c0a18] p-6", "card-base rounded-2xl p-[20px] sm:p-[24px]")} text-left`}
+              className={`flex flex-col ${c("rounded-panel border border-white/[0.12] bg-[#0c0a18] p-6", "card-base rounded-card p-[20px] sm:p-[24px]")} text-left`}
             >
               <div className="flex items-center gap-3">
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${mate.accent} shadow-lg`}>
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-gradient-to-br ${mate.accent} shadow-lg`}>
                   <ModelGlyph result={mate} imgClass="h-6 w-6 object-contain" emojiClass="text-heading leading-none" />
                 </div>
                 <div className="min-w-0">
@@ -1583,7 +1584,7 @@ function AxisGaugeRow({
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className={`flex w-full items-center gap-2.5 rounded-lg ${naru ? "min-h-[44px] py-[8px]" : "py-1"} text-left transition hover:bg-white/[0.03]`}
+        className={`flex w-full items-center gap-2.5 rounded-control ${naru ? "min-h-[44px] py-[8px]" : "py-1"} text-left transition hover:bg-white/[0.03]`}
       >
         {bar}
         <motion.span
@@ -1645,7 +1646,7 @@ function Analyzing({ t, reduce, naru }: { t: (p: { ko: string; en: string }) => 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={MOTION_FAST}
             className={`${naru ? BODY : "text-body"} font-bold text-white`}
           >
             {t(messages[step])}

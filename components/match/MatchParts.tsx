@@ -136,7 +136,7 @@ export const matchSavedSig = (resultId: string, p: MatchProfile): string =>
 // 포커스는 전역 :focus-visible 링이 맡고, 테두리는 나루의 accent로 바뀝니다. 글자는 text-base(머리말).
 // DECIDED 2026-10-26 (사용자: "12월 이벤트의 모든 부분을 새 UI/UX로"): 입력칸은 등록 창과 같은 44px, 옅은 테두리, naru-surface-2, 블루 포커스.
 // 저장 상태는 초록과 호박 면 대신 블루 틴트(저장됨)와 가라앉은 면(그 밖). 그 전: 52px, 흰 45% 테두리.
-const INPUT = "min-h-[44px] w-full rounded-lg border border-white/10 bg-naru-surface-2 px-[14px] py-[10px] text-body text-white placeholder:text-naru-muted outline-none transition-colors focus:border-accent/60";
+const INPUT = "min-h-[44px] w-full rounded-control border border-white/10 bg-naru-surface-2 px-[14px] py-[10px] text-body text-white placeholder:text-naru-muted outline-none transition-colors focus:border-accent/60";
 
 export function MatchStartFields({ t, profile, onChange, error }: {
   t: T; profile: MatchProfile; onChange: (p: MatchProfile) => void; error: MatchProfileError | null;
@@ -204,7 +204,7 @@ export function MatchStartFields({ t, profile, onChange, error }: {
               return (
                 <button
                   key={tr.id} id={i === 0 ? "match-tracks" : undefined} type="button" aria-pressed={rank > 0} data-track={tr.id} onClick={() => toggleTrack(tr.id)}
-                  className={`flex min-h-[44px] items-center gap-3 rounded-lg border px-[14px] py-[10px] text-left transition-colors ${rank > 0 ? "border-accent/60 bg-accent/10" : "border-white/10 bg-naru-surface-2/70 hover:border-white/60"}`}
+                  className={`flex min-h-[44px] items-center gap-3 rounded-control border px-[14px] py-[10px] text-left transition-colors ${rank > 0 ? "border-accent/60 bg-accent/10" : "border-white/10 bg-naru-surface-2/70 hover:border-white/60"}`}
                 >
                   <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${META} font-bold ${rank > 0 ? "border-accent bg-accent text-naru-ink" : "border-white/20 text-naru-muted"}`}>{rank > 0 ? rank : ""}</span>
                   <span className="min-w-0">
@@ -331,7 +331,7 @@ export function MatchSave({ t, result, data, fromShare, onFixProfile }: {
   };
   const { title, sub } = copy[state];
   return (
-    <div role="status" aria-live="polite" data-match-save={state} className={`mb-5 w-full max-w-xl rounded-xl px-[18px] py-[16px] text-center sm:px-[24px] sm:py-[20px] ${tone}`}>
+    <div role="status" aria-live="polite" data-match-save={state} className={`mb-5 w-full max-w-xl rounded-card px-[18px] py-[16px] text-center sm:px-[24px] sm:py-[20px] ${tone}`}>
       <p className={`${BODY} font-bold text-white`}>{state === "saved" && <span aria-hidden className="mr-1.5 text-accent">✓</span>}{t(title)}</p>
       {sub && <p className={`mt-[8px] ${META} text-naru-muted`}>{t(sub)}</p>}
       {(state === "failed" || state === "failed_kept") && (

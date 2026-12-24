@@ -136,7 +136,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
           href={`#${a.id}`}
           onClick={(event) => jump(event, a.id)}
           aria-current={here ? "location" : undefined}
-          className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy ${size} underline-offset-[8px] ${here ? "text-naru-text underline decoration-naru-orange decoration-2" : "text-naru-muted hover:text-naru-text"}`}
+          className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy ${size} underline-offset-[8px] ${here ? "text-naru-text underline decoration-naru-navy decoration-2" : "text-naru-muted hover:text-naru-text"}`}
         >
           {t(a.label)}
         </a>
@@ -153,7 +153,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
       <header
         ref={headerRef}
         data-page={page}
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-[#FCFBF8]/90 backdrop-blur-md transition-colors duration-200 supports-[not(backdrop-filter:blur(1px))]:bg-[#FCFBF8] ${scrolled ? "border-[#E3E0D8]" : "border-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-[#FCFBF8]/90 backdrop-blur-md transition-colors duration-fast supports-[not(backdrop-filter:blur(1px))]:bg-[#FCFBF8] ${scrolled ? "border-[#E3E0D8]" : "border-transparent"}`}
       >
         <div className={`${FRAME} flex h-16 items-center gap-3 sm:gap-5 lg:h-[76px]`}>
           {/* 크로싱 서울은 글자 워드마크, 나루 홈과 8월 기록은 나루 가로 락업(brand 6장). 지금 페이지면 맨 위로, 8월 기록에서는 홈으로. */}
@@ -188,7 +188,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
                 rel="noopener noreferrer"
                 aria-label={t({ ko: "오픈채팅, 카카오톡 새 창", en: "Open chat, KakaoTalk, new window" })}
                 onClick={() => trackOpenChat("nav")}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[10px] bg-naru-navy px-4 text-body font-bold text-[#fff] transition-colors duration-150 hover:bg-[#1D338A] max-[419px]:w-11 max-[419px]:px-0"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-control bg-naru-navy px-4 text-body font-bold text-[#fff] transition-colors duration-fast hover:bg-[#1D338A] max-[419px]:w-11 max-[419px]:px-0"
               >
                 <ChatGlyph className="block h-4 w-4" />
                 <span className="max-[419px]:sr-only">{t(dict.nav.openChat)}</span>

@@ -51,7 +51,7 @@ import {
 } from "@/components/shared/redesign";
 
 /** 히어로와 등록 블록의 버튼은 한 단 큽니다(56px). */
-const BTN_BIG = "!min-h-[56px] !rounded-[12px] px-8 !text-body";
+const BTN_BIG = "!min-h-[56px] px-8 !text-body";
 const BTN_LOCKED = `${BTN} w-full cursor-not-allowed gap-2 border border-dashed ${RULE} bg-transparent ${SOFT}`;
 const SPONSOR_MAIL = naruLinks.contact;
 
@@ -71,7 +71,7 @@ function Stop({ arrive, passed = false, size = "md" }: { arrive: boolean; passed
   return (
     <span
       aria-hidden
-      className={`relative z-10 block shrink-0 rounded-full transition-colors duration-300 motion-reduce:transition-none motion-reduce:animate-none ${passed ? "animate-[naruStopPop_520ms_cubic-bezier(0.16,1,0.3,1)]" : ""} ${s} ${
+      className={`relative z-10 block shrink-0 rounded-full transition-colors duration-medium motion-reduce:transition-none motion-reduce:animate-none ${passed ? "animate-[naruStopPop_var(--duration-medium)_var(--ease-standard)]" : ""} ${s} ${
         arrive ? `bg-naru-orange ${passed ? "ring-4 ring-naru-orange/25" : ""}` : `border-[1.5px] border-naru-navy ${passed ? "bg-naru-navy" : "bg-[#FCFBF8]"}`
       }`}
     />
@@ -84,7 +84,7 @@ function Collapse({ id, open, className = "", children }: { id: string; open: bo
     <div
       id={id}
       inert={!open}
-      className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none [html[data-motion=off]_&]:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"} ${className}`}
+      className={`grid transition-[grid-template-rows] duration-fast ease-standard motion-reduce:transition-none [html[data-motion=off]_&]:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"} ${className}`}
     >
       <div className="min-h-0 overflow-hidden">{children}</div>
     </div>
@@ -99,10 +99,10 @@ function ToggleRow({ id, open, onToggle, title, lang }: { id: string; open: bool
       aria-expanded={open}
       aria-controls={id}
       onClick={onToggle}
-      className="-my-2 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-naru-navy"
+      className="-my-2 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-control py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-naru-navy"
     >
       <span lang={lang} className={`min-w-0 break-keep ${BODY} font-semibold ${INK}`}>{title}</span>
-      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${SOFT} transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
+      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${SOFT} transition-transform duration-fast motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
         <path d="m6 9 6 6 6-6" />
       </svg>
     </button>
@@ -156,9 +156,9 @@ function useReveal<T extends HTMLElement>() {
 // 바깥 줄은 opacity, transform, blur만 갖고, 위에서 아래로 열리는 clip-path는 안의 dt와 dd가 group-data-[shown=true]/row로 받습니다.
 // 시간과 곡선 값은 그 전과 같습니다.
 const ROW_REVEAL =
-  "origin-top transition-[opacity,transform,filter] duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 translate-y-6 scale-[0.985] blur-[2px] data-[shown=true]:translate-y-0 data-[shown=true]:scale-100 data-[shown=true]:blur-0 data-[shown=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:blur-0 motion-reduce:opacity-100 motion-reduce:transition-none [html[data-motion=off]_&]:translate-y-0 [html[data-motion=off]_&]:scale-100 [html[data-motion=off]_&]:blur-0 [html[data-motion=off]_&]:opacity-100 [html[data-motion=off]_&]:transition-none";
+  "origin-top transition-[opacity,transform,filter] duration-slow ease-standard opacity-0 translate-y-6 scale-[0.985] blur-[2px] data-[shown=true]:translate-y-0 data-[shown=true]:scale-100 data-[shown=true]:blur-0 data-[shown=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:blur-0 motion-reduce:opacity-100 motion-reduce:transition-none [html[data-motion=off]_&]:translate-y-0 [html[data-motion=off]_&]:scale-100 [html[data-motion=off]_&]:blur-0 [html[data-motion=off]_&]:opacity-100 [html[data-motion=off]_&]:transition-none";
 const ROW_CLIP =
-  "transition-[clip-path] duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] [clip-path:inset(0_0_100%_0)] group-data-[shown=true]/row:[clip-path:inset(0_0_0_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none [html[data-motion=off]_&]:[clip-path:none] [html[data-motion=off]_&]:transition-none";
+  "transition-[clip-path] duration-slow ease-standard [clip-path:inset(0_0_100%_0)] group-data-[shown=true]/row:[clip-path:inset(0_0_0_0)] motion-reduce:[clip-path:none] motion-reduce:transition-none [html[data-motion=off]_&]:[clip-path:none] [html[data-motion=off]_&]:transition-none";
 
 /** 닷새 카드 안의 한 줄(일정, 미션, 멘토). 왼쪽 이름, 오른쪽 내용. */
 function DetailRow({ label, first, children }: { label: string; first?: boolean; children: ReactNode }) {
@@ -178,7 +178,7 @@ function DetailList({ children }: { children: ReactNode }) {
     <dl
       ref={ref}
       data-shown={shown}
-      className={`relative mt-5 max-w-[42rem] border-b ${RULE} lg:max-w-none before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-[#E3E0D8] before:transition-transform before:duration-700 before:ease-out data-[shown=true]:before:scale-x-100 motion-reduce:before:scale-x-100 [html[data-motion=off]_&]:before:scale-x-100`}
+      className={`relative mt-5 max-w-[42rem] border-b ${RULE} lg:max-w-none before:absolute before:inset-x-0 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-[#E3E0D8] before:transition-transform before:duration-slow before:ease-standard data-[shown=true]:before:scale-x-100 motion-reduce:before:scale-x-100 [html[data-motion=off]_&]:before:scale-x-100`}
     >
       {children}
     </dl>
@@ -186,7 +186,7 @@ function DetailList({ children }: { children: ReactNode }) {
 }
 
 const ITEM_REVEAL =
-  "transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 translate-y-3 blur-[3px] data-[shown=true]:translate-y-0 data-[shown=true]:blur-0 data-[shown=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:opacity-100 motion-reduce:transition-none [html[data-motion=off]_&]:translate-y-0 [html[data-motion=off]_&]:blur-0 [html[data-motion=off]_&]:opacity-100 [html[data-motion=off]_&]:transition-none";
+  "transition-[opacity,transform,filter] duration-slow ease-standard opacity-0 translate-y-3 blur-[3px] data-[shown=true]:translate-y-0 data-[shown=true]:blur-0 data-[shown=true]:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-0 motion-reduce:opacity-100 motion-reduce:transition-none [html[data-motion=off]_&]:translate-y-0 [html[data-motion=off]_&]:blur-0 [html[data-motion=off]_&]:opacity-100 [html[data-motion=off]_&]:transition-none";
 
 /** 단계 이름. 화면에 들어오면 한 글자씩 쳐집니다. 읽는 사람에게는 aria-label로 한 번에. */
 function TypeHeading({ text, className = "" }: { text: string; className?: string }) {
@@ -283,11 +283,11 @@ function logoSize(l: { w: number; h: number; boost?: boolean }, area: number, ma
   return { width: Math.round(w), height: Math.round(h) };
 }
 
-const CARD = "flex h-[5.5rem] items-center justify-center rounded-2xl px-3 ring-1 ring-[#E3E0D8] lg:h-24";
+const CARD = "flex h-[5.5rem] items-center justify-center rounded-card px-3 ring-1 ring-[#E3E0D8] lg:h-24";
 const CARD_LINK = "transition-colors hover:bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
 // DECIDED 2026-11-15 (모바일 점검): 폰에서는 로고 아래에 설명을 둡니다. 옆에 두면 설명이 좁은 칸에서 "곳" 한 글자로 줄을 넘겼습니다.
 // 연사 사진도 폰에서는 4:5 한 장(글 높이만큼 늘어나 긴 띠가 되던 것).
-const BANNER = "flex min-h-[5rem] flex-col items-start gap-3 rounded-2xl sm:flex-row sm:items-center sm:gap-5 bg-[#F0EEE8] px-5 py-4 transition-colors hover:bg-[#E9E6DE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy lg:px-7";
+const BANNER = "flex min-h-[5rem] flex-col items-start gap-3 rounded-card sm:flex-row sm:items-center sm:gap-5 bg-[#F0EEE8] px-5 py-4 transition-colors hover:bg-[#E9E6DE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy lg:px-7";
 // DECIDED 2026-12-23 (화면 점검 중 8): 다 차지 않은 줄을 가운데로 모으던 칸을 걷고, 8월 기록과 같은 왼쪽부터 채우는 격자로. 제목의 왼쪽 축과 맞습니다.
 const GRID4 = "mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4";
 const GRID5 = "mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5";
@@ -418,7 +418,7 @@ export default function CrossingSeoul() {
           src={src}
           label={regState === "open" ? openChatLabels.join : openChatLabels.december}
           variant={regState === "open" ? "secondary" : "hero"}
-          className="!min-h-[56px] !rounded-[12px] !px-8 !text-body max-sm:w-full"
+          className="!min-h-[56px] !px-8 !text-body max-sm:w-full"
         />
       )}
       {regState === "not_open" && (
@@ -478,7 +478,7 @@ export default function CrossingSeoul() {
                     aria-haspopup="dialog"
                     onPointerEnter={() => warmPhoto(photos[0].src)}
                     onClick={() => setPhotoOpen(0)}
-                    className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[18px] bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy"
+                    className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-card bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy"
                   >
                     <Image src={photos[0].src} alt={t(photos[0].alt)} fill priority sizes="(max-width: 1023px) 100vw, 560px" className="object-cover" />
                   </button>
@@ -519,7 +519,7 @@ export default function CrossingSeoul() {
                 시간표와 미션 올리기 상자를 Day 3 칸 안에서 닷새 목록 위로. 글 기둥(데스크톱 날짜 칸 오른쪽)에 맞춥니다. */}
             {timetable && HELD && (
               <div className="mt-8 lg:mt-10 lg:pl-[16rem]">
-                <div className="max-w-[42rem] rounded-xl bg-[#F6F4EE] p-4 sm:p-5">
+                <div className="max-w-[42rem] rounded-card bg-[#F6F4EE] p-4 sm:p-5">
                   {TIMETABLE_OPEN ? (
                     <Link href="/crossing/team" className={`${BTN} w-full bg-naru-navy text-[#fff] hover:bg-[#1D338A]`}>{t(C.timetableLabel)}</Link>
                   ) : (
@@ -611,7 +611,7 @@ export default function CrossingSeoul() {
                                         {sp && (
                                           <div className="mt-2 flex gap-4">
                                             {sp.photo && (
-                                              <span className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-xl sm:aspect-auto sm:w-24 sm:self-stretch">
+                                              <span className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-card sm:aspect-auto sm:w-24 sm:self-stretch">
                                                 <Image src={sp.photo} alt="" fill sizes="96px" className="object-cover" />
                                               </span>
                                             )}
@@ -827,7 +827,7 @@ export default function CrossingSeoul() {
         {regState !== "closed" && (
           <section id="register" aria-labelledby="register-title" className="mt-14 pb-16 lg:mt-20 lg:pb-20">
             <div className={FRAME}>
-              <div className="rounded-[22px] px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+              <div className="rounded-panel px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 sm:py-10 lg:px-12 lg:py-12">
                 <h2 id="register-title" className={`break-keep ${TITLE} ${INK}`}>
                   {splitSentences(note).map((x, j) => <span key={j} className="block">{x}</span>)}
                 </h2>

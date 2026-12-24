@@ -139,7 +139,7 @@ export default function PhotoLightbox({ photos, index, onIndex, onClose, labels 
               loading="eager"
               decoding="async"
               style={photo.thumb ? { backgroundImage: `url("${photo.thumb}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-              className="pointer-events-auto h-auto w-full rounded-2xl border border-white/10 object-contain shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]"
+              className="pointer-events-auto h-auto w-full rounded-card border border-white/10 object-contain shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]"
             />
             <figcaption className={`mt-3 flex items-center gap-2.5 ${META} text-white/85`}>
               {photo.caption && <span className="font-bold text-white">{photo.caption}</span>}

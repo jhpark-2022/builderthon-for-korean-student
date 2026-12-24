@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 // 스크롤해서 아래로 내릴 때 애니메이션이 있으면 좋겠다, 8월 페이지와 같은 효과로").
 //
 // **효과는 components/journey/Chapter.tsx의 것을 그대로 씁니다.** 값 하나도
-// 바꾸지 마세요: opacity 0 → 1, translateY(40px) → 0, 700ms ease-out, 한 번만.
+// 바꾸지 마세요: opacity 0 → 1, translateY(40px) → 0, 700ms ease-standard, 한 번만.
 // 두 페이지가 한 사이트로 읽히려면 움직이는 방식이 같아야 합니다.
 //
 // 왜 Chapter로는 모자랐는가: 홈도 같은 Chapter를 쓰고 있었지만 챕터가 다섯이고

@@ -375,7 +375,7 @@ function StripLogoImg({ src, alt, w, h, mass, keepColor, box }: StripLogoSpec & 
       // they looked muddy exactly where they matter most (at rest, first view).
       // The scrim added behind the strip is what makes 80 safe on the bright
       // part of the video; the drop-shadow still carries the thin wordmarks.
-      className={`h-[var(--sl-h)] w-auto max-w-[var(--sl-w)] shrink-0 object-contain opacity-80 ${keepColor ? "" : "grayscale"} transition duration-300 group-hover:opacity-100 sm:h-[var(--sl-h-sm)] sm:max-w-[var(--sl-w-sm)]`}
+      className={`h-[var(--sl-h)] w-auto max-w-[var(--sl-w)] shrink-0 object-contain opacity-80 ${keepColor ? "" : "grayscale"} transition duration-medium group-hover:opacity-100 sm:h-[var(--sl-h-sm)] sm:max-w-[var(--sl-w-sm)]`}
     />
   );
 }
@@ -386,7 +386,7 @@ function StripLogo(props: StripLogoSpec & { box: StripBox }) {
   const url = props.url ?? partnerUrl(props.alt);
   if (!url) return <StripLogoImg {...props} />;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={props.alt} className="tap-44 inline-flex rounded">
+    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={props.alt} className="tap-44 inline-flex rounded-inner">
       <StripLogoImg {...props} />
     </a>
   );
@@ -465,7 +465,7 @@ export default function HeroPartnerStrip({
     // 밑동을 애매하게 물고 있었습니다. 버튼이 글로 안에 반쯤 잠긴 것처럼 보여서
     // 둘 사이를 벌립니다. sm 이상은 종전 값 그대로입니다 - 그 폭에서는 위에
     // 칩이 없습니다.
-    <div className={`group relative block w-full rounded-2xl py-1.5 ${className}`}>
+    <div className={`group relative block w-full rounded-card py-1.5 ${className}`}>
       {/* scrim(2026-11-04): 12월 페이지는 영상이 아니라 뉴트럴 바탕이라 이 그림자가 상자로 보여 끕니다. */}
       {scrim && <div
         aria-hidden
@@ -522,7 +522,7 @@ export default function HeroPartnerStrip({
                 <StripLogo {...tier.lead} box={tier.leadBox ?? LEAD_HEAD_BOX} />
                 {tier.leadNote && <p className={`mt-2 ${sizeClass} text-white/60`}>{t(tier.leadNote)}</p>}
                 <span aria-hidden className="h-4 w-px bg-white/25 sm:h-5" />
-                <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-white/15 px-4 py-3 sm:px-6 sm:py-4 ${tier.rowGap ?? "sm:gap-x-6"} ${tier.rowMax ?? ""}`}>
+                <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-card border border-white/15 px-4 py-3 sm:px-6 sm:py-4 ${tier.rowGap ?? "sm:gap-x-6"} ${tier.rowMax ?? ""}`}>
                   {tier.items.map((p) => (
                     <StripLogo key={p.alt} {...p} box={tier.box} />
                   ))}

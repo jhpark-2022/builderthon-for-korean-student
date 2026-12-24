@@ -33,7 +33,7 @@ function useItems(includeChat: boolean, long = false): Item[] {
   return items;
 }
 
-const LINK = "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap underline-offset-[6px] transition-colors duration-150 hover:text-white hover:underline";
+const LINK = "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap underline-offset-[6px] transition-colors duration-fast hover:text-white hover:underline";
 
 function MenuLink({ it, page, className, src }: { it: Item; page: SitePage; className: string; src: string }) {
   const here = it.page === page;
@@ -140,23 +140,23 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
           if (openRef.current) hold.current = mouse;
           setOpen((value) => !value);
         }}
-        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-body font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
+        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-control px-2 text-body font-semibold transition-colors duration-fast hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
       >
         {current?.label}
         {page === "aug" && (
           <Image src="/partners/zero100-wordmark.png" alt="" width={602} height={127} className="h-3 w-auto opacity-70 brightness-0" />
         )}
-        <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
+        <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={`transition-transform duration-fast motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
       {/* 패널 위의 pt-2는 단추와 패널 사이의 빈틈을 호버가 지나가도 닫히지 않게 하는 다리입니다. */}
       <div
-        className={`absolute -left-2 top-full z-50 pt-2 transition-[opacity,transform,visibility] duration-150 ease-out motion-reduce:transition-none ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+        className={`absolute -left-2 top-full z-50 pt-2 transition-[opacity,transform,visibility] duration-fast ease-standard motion-reduce:transition-none ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
       >
         {/* DECIDED 2026-11-06 (docs/first-click-brief.md F2, D2 라벨 그대로 안만 줄임): 링크 24개 중 처음 온 사람이 쓰는 것은 페이지 셋이라
             각 페이지의 장 목차를 뺐습니다. 목차는 그 페이지의 헤더 줄이 이미 그립니다. sitemap의 anchors는 받기만 하고 그리지 않습니다. */}
-        <nav id={id} aria-label={t(dict.siteMenu.aria)} className="card-raised w-[min(14rem,calc(100vw-40px))] rounded-xl py-2">
+        <nav id={id} aria-label={t(dict.siteMenu.aria)} className="card-raised w-[min(14rem,calc(100vw-40px))] rounded-card py-2">
           <ul role="list" className="flex flex-col" onClick={() => { hold.current = true; setOpen(false); }}>
             {sitemap.map((col) => {
               const item = items.find((it) => it.page === col.page);

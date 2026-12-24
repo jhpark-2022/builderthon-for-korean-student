@@ -124,7 +124,7 @@ export default function TeamTool() {
           <div title={trackOf(b.track) ? t(trackOf(b.track)!.label) : undefined}
             // 띠와 흰 테두리를 한 그림자에 둡니다(Tailwind ring도 그림자라 따로 쓰면 하나가 지워짐).
             // DECIDED 2026-10-21 (시각 통일): 예약 높이는 걸친 45px 시간표 줄 수입니다.
-            className="rounded-md"
+            className="rounded-control"
             style={{ minHeight: `${span.length * 45}px`, background: `${tint}${SLOT_ALPHA}`, boxShadow: `inset 4px 0 0 ${tint}${ours ? ", inset 0 0 0 2px #12246B" : ""}` }}>
             {/* 한 번 넣은 칸은 바꾸지 못합니다(2026-10-17). 우리 팀 칸도 이름만 보입니다. */}
             <span className={`block truncate py-1.5 pl-2.5 pr-1 ${META} font-bold ${ours ? "text-white" : "text-white/85"}`}>{b.team}</span>
@@ -159,7 +159,7 @@ export default function TeamTool() {
           style={asking ? { background: `${myTint}${SLOT_ALPHA}`, borderColor: myTint } : undefined}
           // 2026-11-06 (사용자, 스크린숏: "오전에 되는 분이 있고, 오후에 되는 분들이 나누어져있는데, 그 구분이 없는거 같음"): F6로 "+"를 지우자 받는 칸과
           // 받지 않는 시간이 똑같이 비어 보였습니다. 그 멘토가 받는 칸은 아직 못 눌러도 테두리 상자로 그립니다(멘토 페이지의 "빈 칸" 상자와 같은 모양).
-          className={`min-h-[44px] w-full rounded-md px-1 py-2 ${META} transition-colors duration-150 ${asking ? "border font-bold text-white" : ok ? "border border-white/10 bg-white/[0.02] text-naru-muted hover:border-accent/40 hover:bg-accent/10 hover:text-accent" : locked ? "cursor-default border border-white/10 bg-white/[0.02]" : "text-transparent"}`}>
+          className={`min-h-[44px] w-full rounded-control px-1 py-2 ${META} transition-colors duration-fast ${asking ? "border font-bold text-white" : ok ? "border border-white/10 bg-white/[0.02] text-naru-muted hover:border-accent/40 hover:bg-accent/10 hover:text-accent" : locked ? "cursor-default border border-white/10 bg-white/[0.02]" : "text-transparent"}`}>
           {/* DECIDED 2026-11-06 (docs/first-click-brief.md F6, D4 빈 칸): 누를 수 없는 칸에는 "+"를 그리지 않습니다. 열리는 시각은 위 안내 줄이 말합니다. */}
           {asking ? t(c.confirmPut) : ok ? "+" : ""}
         </button>
@@ -189,12 +189,12 @@ export default function TeamTool() {
         <div className="flex flex-col gap-[16px]">
           <h1 className={`${SUBTITLE} font-bold tracking-[-0.02em] text-white`}>{t(c.title)}</h1>
           {/* 팀과 날 고르기: 한 판 안에 셀렉트와 세그먼트 */}
-          <div className="card-base flex flex-col gap-[16px] rounded-2xl p-[20px] sm:flex-row sm:items-end sm:justify-between sm:p-[24px]">
+          <div className="card-base flex flex-col gap-[16px] rounded-card p-[20px] sm:flex-row sm:items-end sm:justify-between sm:p-[24px]">
             <div className="flex flex-col gap-[8px]">
               <label htmlFor="team" className={`${META} font-semibold text-naru-muted`}>{t(c.teamLabel)}</label>
               <div className="relative">
                 <select id="team" disabled={noTeams} aria-describedby={noTeams ? "team-later" : undefined} value={teams.includes(team) ? team : ""} onChange={(e) => { setTeam(e.target.value); save(TEAM_KEY, e.target.value); }}
-                  className={`min-h-[44px] w-full min-w-[14rem] appearance-none rounded-lg border border-white/10 bg-naru-surface-2 py-2 pl-3 pr-10 ${BODY} text-white transition-colors focus-visible:border-accent/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-60 sm:w-auto`}>
+                  className={`min-h-[44px] w-full min-w-[14rem] appearance-none rounded-control border border-white/10 bg-naru-surface-2 py-2 pl-3 pr-10 ${BODY} text-white transition-colors focus-visible:border-accent/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-60 sm:w-auto`}>
                   <option value="">{t(c.teamPick)}</option>
                   {teams.map((x) => <option key={x} value={x}>{trackOf(teamTracks[x]) ? `${x} (${t(trackOf(teamTracks[x])!.label)})` : x}</option>)}
                 </select>
@@ -206,7 +206,7 @@ export default function TeamTool() {
             <div role="tablist" aria-label="Day" className="card-sunken inline-flex w-full rounded-full p-1 sm:w-auto">
               {PROOF_DAYS.map((d) => (
                 <button key={d} role="tab" aria-selected={day === d} type="button" onClick={() => setDay(d)}
-                  className={`min-h-[44px] flex-1 rounded-full px-4 ${BODY} font-semibold transition-colors duration-150 sm:flex-none ${day === d ? "bg-naru-surface-2 text-white shadow-[0_1px_2px_rgb(0_0_0/0.4)]" : "text-naru-muted hover:text-white"}`}>
+                  className={`min-h-[44px] flex-1 rounded-full px-4 ${BODY} font-semibold transition-colors duration-fast sm:flex-none ${day === d ? "bg-naru-surface-2 text-white shadow-[0_1px_2px_rgb(0_0_0/0.4)]" : "text-naru-muted hover:text-white"}`}>
                   <span className={day === d ? "text-accent" : ""}>{t(c.dayTab)} {d}</span> <span className={`${META} font-normal text-naru-muted`}>{dayLabel(d)}</span>
                 </button>
               ))}
@@ -230,7 +230,7 @@ export default function TeamTool() {
           {/* DECIDED 2026-11-03 (사용자): 규칙 카드 여섯 장을 한 줄 안내로. 남긴 규칙은 한 번에 한 칸(40분), 12.18 12:00 열림, 넣으면 못 바꿈.
               두 번 눌러 넣기, 정각과 앞뒤 10분은 표가 보여 주므로 설명하지 않습니다. 이동 시간 한 줄을 더합니다(같은 날 사용자).
               2026-11-08 (docs/booking-cutoff-brief.md): 첫 줄을 마감과 2시간 간격으로(한 번에 한 칸은 없앰). */}
-          <div className="card-sunken flex flex-col gap-[8px] rounded-2xl px-[20px] py-[16px]">
+          <div className="card-sunken flex flex-col gap-[8px] rounded-card px-[20px] py-[16px]">
             <p className={`flex items-start gap-[10px] ${BODY} text-white`}>
               <span aria-hidden className="mt-[3px] shrink-0 text-naru-muted"><RuleIcon name="clock" size={18} /></span>{t(c.rulesLine)}
             </p>
@@ -247,7 +247,7 @@ export default function TeamTool() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {tracks.map((x) => (
                 <span key={x.id} className={`flex items-center gap-2 ${META} ${teamTracks[picked] === x.id ? "font-semibold text-white" : "text-naru-muted"}`}>
-                  <span aria-hidden className="h-3 w-5 rounded-sm" style={{ background: `${trackTint(x.color)}${SLOT_ALPHA}`, boxShadow: `inset 4px 0 0 ${trackTint(x.color)}` }} />
+                  <span aria-hidden className="h-3 w-5 rounded-inner" style={{ background: `${trackTint(x.color)}${SLOT_ALPHA}`, boxShadow: `inset 4px 0 0 ${trackTint(x.color)}` }} />
                   {t(x.label)}
                 </span>
               ))}
@@ -260,7 +260,7 @@ export default function TeamTool() {
           {/* 2026-10-23 (모바일 점검): 폰에서 표가 옆으로 굴러간다는 한 줄과 오른쪽 끝 페이드. */}
           {!!rows.length && <p className={`${META} text-naru-muted sm:hidden`}>{t(c.swipeHint)}</p>}
           {!!rows.length && (
-            <div className="card-base overflow-x-auto rounded-2xl max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]">
+            <div className="card-base overflow-x-auto rounded-card max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]">
               <table className="w-full min-w-max border-collapse">
                 <thead>
                   <tr className="bg-naru-surface-2">
@@ -302,7 +302,7 @@ export default function TeamTool() {
 /** 한 줄 안내. 기본은 캡션 톤, accent는 블루 점과 옅은 블루 면(상태 안내). 주황은 쓰지 않습니다(2026-10-26 뉴트럴 UI). */
 function Note({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "accent" }) {
   return (
-    <p className={`flex items-start gap-[10px] rounded-xl px-[14px] py-[10px] ${META} leading-relaxed ${tone === "accent" ? "card-tint text-white" : "card-sunken text-naru-text"}`}>
+    <p className={`flex items-start gap-[10px] rounded-card px-[14px] py-[10px] ${META} leading-relaxed ${tone === "accent" ? "card-tint text-white" : "card-sunken text-naru-text"}`}>
       <span aria-hidden className={`mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full ${tone === "accent" ? "bg-accent" : "bg-naru-muted"}`} />
       <span>{children}</span>
     </p>
@@ -418,7 +418,7 @@ function Proofs({ team, day, phone }: { team: string; day: ProofDay; phone: bool
       onDrop: (e: React.DragEvent) => { e.preventDefault(); setDragOver(null); if (off) return; const x = e.dataTransfer.files?.[0]; if (x) void choose(kind, x); },
     };
     return (
-      <div key={kind} className="card-base flex flex-col gap-[14px] rounded-2xl p-[20px] sm:p-[24px]">
+      <div key={kind} className="card-base flex flex-col gap-[14px] rounded-card p-[20px] sm:p-[24px]">
         <div className="flex items-start justify-between gap-[12px]">
           <h3 className={`${BODY} font-semibold leading-snug tracking-[-0.01em] text-white`}>{title}</h3>
           {latest
@@ -429,7 +429,7 @@ function Proofs({ team, day, phone }: { team: string; day: ProofDay; phone: bool
         {/* 2026-10-26: 낸 파일은 이 페이지에서 보이지 않습니다(사진 미리보기, 보기 링크 없음). 멘토 페이지에서만 열립니다. */}
         {latest ? (
           // DECIDED 2026-10-26 (사용자: "너무 상자가 비어있음"): 제출한 상자는 "제출 완료" 패널이 남은 자리를 채웁니다. 색은 블루(뉴트럴 UI의 강조 하나).
-          <div className="card-tint flex flex-1 items-center gap-[14px] rounded-xl p-[16px] sm:p-[18px]">
+          <div className="card-tint flex flex-1 items-center gap-[14px] rounded-card p-[16px] sm:p-[18px]">
             <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent"><RuleIcon name="check" size={22} /></span>
             <span className="flex flex-col gap-[3px]">
               <span className={`${BODY} font-semibold text-white`}>{t(c.proofDone)}</span>
@@ -441,9 +441,9 @@ function Proofs({ team, day, phone }: { team: string; day: ProofDay; phone: bool
           </div>
         ) : f ? (
           // 고른 파일: 이름과 크기를 보여 주고 한 번 더 묻습니다(한 번만 제출, 2026-10-26).
-          <div className="card-sunken flex flex-1 flex-col gap-[12px] rounded-xl p-[14px] sm:p-[16px]">
+          <div className="card-sunken flex flex-1 flex-col gap-[12px] rounded-card p-[14px] sm:p-[16px]">
             <div className="flex items-center gap-[10px]">
-              <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-naru-surface-2 text-naru-text"><RuleIcon name={kind === "photo" ? "image" : "doc"} size={18} /></span>
+              <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-naru-surface-2 text-naru-text"><RuleIcon name={kind === "photo" ? "image" : "doc"} size={18} /></span>
               <span className="min-w-0">
                 <span className={`block truncate ${META} font-semibold text-white`}>{f.name}</span>
                 <span className={`block ${META} tabular-nums text-naru-muted`}>{mb(f.blob.size)}</span>
@@ -462,7 +462,7 @@ function Proofs({ team, day, phone }: { team: string; day: ProofDay; phone: bool
           </div>
         ) : phone ? (
           // 폰: 끌어다 놓기가 없으므로 큰 고르기 버튼 하나.
-          <label aria-disabled={off} className={`card-sunken flex flex-1 flex-col items-center justify-center gap-[8px] rounded-xl border border-dashed border-white/15 px-[16px] py-[22px] text-center transition-colors ${off ? "pointer-events-none cursor-default" : "cursor-pointer active:bg-accent/10"}`}>
+          <label aria-disabled={off} className={`card-sunken flex flex-1 flex-col items-center justify-center gap-[8px] rounded-card border border-dashed border-white/15 px-[16px] py-[22px] text-center transition-colors ${off ? "pointer-events-none cursor-default" : "cursor-pointer active:bg-accent/10"}`}>
             <span aria-hidden className={noTeam ? "text-naru-muted opacity-50" : "text-accent"}><RuleIcon name={kind === "photo" ? "image" : "upload"} size={24} /></span>
             <span className={`${BODY} font-semibold ${noTeam ? "text-naru-muted" : "text-white"}`}>{noTeam ? t(c.proofNeedTeam) : pickLabel}</span>
             <span className={`${META} text-naru-muted`}>{limit}</span>
@@ -470,7 +470,7 @@ function Proofs({ team, day, phone }: { team: string; day: ProofDay; phone: bool
           </label>
         ) : (
           // 노트북: 상자 전체가 끌어다 놓는 자리. 안의 버튼으로 고를 수도 있습니다.
-          <div {...drop} className={`flex flex-1 flex-col items-center justify-center gap-[8px] rounded-xl border border-dashed px-[16px] py-[22px] text-center transition-colors duration-150 ${dragOver === kind ? "border-accent bg-accent/10" : "card-sunken border-white/15"}`}>
+          <div {...drop} className={`flex flex-1 flex-col items-center justify-center gap-[8px] rounded-card border border-dashed px-[16px] py-[22px] text-center transition-colors duration-fast ${dragOver === kind ? "border-accent bg-accent/10" : "card-sunken border-white/15"}`}>
             {/* 2026-11-05 (사이트 점검, 접근성 1.4.3): 팀을 고르기 전에는 고르기 줄만 흐리고, 형식과 용량 안내(아래 limit)는 그대로 읽히게 둡니다. */}
             <span aria-hidden className={`${dragOver === kind ? "text-accent" : "text-naru-muted"} ${off ? "opacity-50" : ""}`}><RuleIcon name="upload" size={24} /></span>
             <span className={`flex flex-wrap items-center justify-center gap-[8px] ${META} text-naru-text ${off ? "opacity-50" : ""}`}>

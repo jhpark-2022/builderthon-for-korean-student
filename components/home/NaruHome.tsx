@@ -284,7 +284,7 @@ function HeroPhotos({ photos, t, className = "", desktopOnly = false, single = f
         ref={single ? photoTrack : undefined}
         {...(single ? { "data-no-page-swipe": "" } : {})}
         onScroll={single ? (e) => { const el = e.currentTarget; const n = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); setCur((v) => (v === n ? v : n)); } : undefined}
-        className={single ? "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-2 gap-3 sm:gap-4"}
+        className={single ? "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "grid grid-cols-2 gap-3 sm:gap-4"}
       >
         {shown.map((photo, i) => (
           <button
@@ -306,13 +306,13 @@ function HeroPhotos({ photos, t, className = "", desktopOnly = false, single = f
             }}
             tabIndex={single && i !== cur ? -1 : undefined}
             aria-hidden={single && i !== cur ? true : undefined}
-            className={`group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden ${single ? "shrink-0 snap-center" : "rounded-2xl ring-1 ring-white/5 transition-shadow hover:ring-white/20"}`}
+            className={`group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden ${single ? "shrink-0 snap-center" : "rounded-card ring-1 ring-white/5 transition-shadow hover:ring-white/20"}`}
           >
             <Image src={photo.src} alt={t(photo.alt)} fill sizes={single ? "(max-width: 1023px) 100vw, 560px" : "(max-width: 1023px) 45vw, 280px"} priority={!desktopOnly && i < (single ? 1 : 2)} className="object-cover object-center" />
             {photo.day && (
               <span
                 aria-hidden
-                className={`pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full bg-black/70 px-3 py-2 ${META} font-bold text-[#fff] transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none lg:block`}
+                className={`pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full bg-black/70 px-3 py-2 ${META} font-bold text-[#fff] transition-transform duration-medium group-hover:translate-y-0 motion-reduce:transition-none lg:block`}
               >
                 {/* 2026-11-05 (사이트 점검, UX): 12월 일정(Day 0~4)과 섞이지 않게 8월임을 붙입니다. */}
                 {`${t({ ko: "8월", en: "Aug" })} ${t(photo.day)}`}
@@ -407,9 +407,9 @@ function MilestoneStrip({ id, label, title, detail, center = false, expanded = f
   // 안쪽 여백을 줄여 띠 높이를 약 절반으로. 다른 자리(폰 패널, 데스크톱 판)는 그대로입니다.
   if (compact) {
     return (
-      <div className={`flex w-full flex-col rounded-xl card-sunken ${fill ? "flex-1" : ""}`}>
+      <div className={`flex w-full flex-col rounded-card card-sunken ${fill ? "flex-1" : ""}`}>
         {detail ? (
-          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className="flex w-full flex-col items-start gap-1 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/[0.06]">
+          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className="flex w-full flex-col items-start gap-1 rounded-card px-3 py-2.5 text-left transition-colors hover:bg-white/[0.06]">
             <span className="flex w-full items-center justify-between gap-2">
               <span className={`inline-flex items-center gap-1 ${META} font-bold text-caption`}>{amber && <span aria-hidden>★</span>}{label}</span>
               <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-naru-muted transition-transform ${open ? "rotate-180" : ""}`}><path d="m6 9 6 6 6-6" /></svg>
@@ -442,11 +442,11 @@ function MilestoneStrip({ id, label, title, detail, center = false, expanded = f
   const row = `flex w-full items-center gap-x-2.5 gap-y-1 break-keep px-3 py-2 ${center ? "flex-col justify-center" : "flex-wrap text-left"}`;
   return (
     // fill(2026-10-19): 데스크톱 Day 1~3 격자의 띠는 행 높이를 채웁니다. 제목 길이 때문에 화살표가 한 줄에 들어가는 띠만 낮아지던 것.
-    <div className={`mt-auto flex w-full flex-col ${expanded ? "border-t border-white/15" : "rounded-xl card-sunken"} ${fill ? "md:mt-[16px]" : ""} ${narrow ? "md:mx-auto md:max-w-[17rem]" : ""}`}>
+    <div className={`mt-auto flex w-full flex-col ${expanded ? "border-t border-white/15" : "rounded-card card-sunken"} ${fill ? "md:mt-[16px]" : ""} ${narrow ? "md:mx-auto md:max-w-[17rem]" : ""}`}>
       {detail && !expanded ? (
         // DECIDED 2026-10-26 (사용자, 스크린숏: "상자 각 파트별로 사이즈가 다름. 통일해줘"): 열린 띠는 제목 칸이 늘어나지 않고 아래 목록 칸이 남는 높이를 받습니다.
         // 그 전에는 버튼이 늘 flex-1이라, 목록이 짧은 상자(Day 1)일수록 제목 칸이 커져 세 상자의 구분선 높이가 달랐습니다. 닫힌 띠는 전처럼 버튼이 채웁니다.
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className={`${row} min-h-[44px] ${open ? "" : "flex-1"} rounded-xl transition-colors hover:bg-white/[0.06]`}>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className={`${row} min-h-[44px] ${open ? "" : "flex-1"} rounded-card transition-colors hover:bg-white/[0.06]`}>
           {/* DECIDED 2026-10-26 (같은 날 왼쪽 정렬 뒤 다시 어긋남): 데스크톱 Day 1~3 격자(fill)에서는 라벨을 늘 제목 위 한 줄로 쌓습니다.
               한 줄에 서던 라벨과 제목이 Day 3의 긴 제목에서만 꺾여 세 머리의 높이가 달랐습니다. */}
           {fill && !center ? <span className="flex min-w-0 flex-col items-start gap-0.5 md:flex-nowrap">{head}</span> : head}
@@ -493,7 +493,7 @@ function partnerLogo(l: { name: string; src: string; w: number; h: number; url?:
     <Image src={l.src} alt={l.name} width={l.w} height={l.h} unoptimized className={`block w-auto ${h ?? partnerLogoHeight(l)} opacity-90`} />
   );
   return l.url ? (
-    <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.name} className="inline-flex min-h-[44px] items-center rounded-sm transition-opacity hover:opacity-100 [&>img]:hover:opacity-100">
+    <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.name} className="inline-flex min-h-[44px] items-center rounded-inner transition-opacity hover:opacity-100 [&>img]:hover:opacity-100">
       {img}
     </a>
   ) : (
@@ -904,7 +904,7 @@ export default function NaruHome() {
                     {partnerLogo(g.lead, "h-8 sm:h-10")}
                     <p className={`mt-3 ${META} text-caption`}>{t(g.lead.note)}</p>
                     <span aria-hidden className="h-6 w-px bg-white/25 max-sm:h-4" />
-                    <div className="flex flex-wrap items-center justify-center gap-x-[45px] gap-y-[22.5px] lg:gap-x-[48px] rounded-2xl card-sunken px-4 py-4 max-sm:gap-x-[28px] max-sm:gap-y-[16px] sm:px-6 sm:py-5">
+                    <div className="flex flex-wrap items-center justify-center gap-x-[45px] gap-y-[22.5px] lg:gap-x-[48px] rounded-card card-sunken px-4 py-4 max-sm:gap-x-[28px] max-sm:gap-y-[16px] sm:px-6 sm:py-5">
                       {g.logos.map((l) => partnerLogo(l))}
                     </div>
                   </div>
@@ -1015,7 +1015,7 @@ export default function NaruHome() {
               </div>
             );
             return (
-              <div data-schedule className="overflow-hidden rounded-2xl card-base text-left">
+              <div data-schedule className="overflow-hidden rounded-card card-base text-left">
                 {wide(0)}
                 <div className="px-4 py-6 sm:px-6">
                   {/* 2026-11-06 (사용자, 스크린숏: "이거 폭이 같은거 맞음?"): Day 2, 3만 왼쪽 선과 pl-6을 가져 Day 1이 24px 넓었음(1440에서 231 대 207px).
@@ -1076,7 +1076,7 @@ export default function NaruHome() {
                 {/* 2026-11-06 (사용자: "뭔가 내용이 아쉬움", 멘토 브리프 "현업의 감각을 들려주세요"): 멘토에게 부탁한 넷을 학생이 듣는 말로. */}
                 <ol className="grid gap-2.5 sm:grid-cols-2">
                   {naru.december.mentorsTalk.map((x, j) => (
-                    <li key={j} className="flex flex-col gap-1.5 rounded-xl card-sunken px-4 py-3.5">
+                    <li key={j} className="flex flex-col gap-1.5 rounded-card card-sunken px-4 py-3.5">
                       <p className={`flex items-baseline gap-2 ${BODY} font-bold leading-snug text-white`}>
                         <span className={`${META} font-bold tabular-nums text-accent`}>{j + 1}</span>{t(x.title)}
                       </p>
@@ -1174,7 +1174,7 @@ export default function NaruHome() {
             (같은 날 "뭐는 중간에, 뭐는 left에" 결정). 카드 본문은 불릿이 아니라 한 문장입니다(항목마다 문장이 하나뿐). */}
         <Reveal className={WIDE}>
           {/* DECIDED 2026-10-26: 핵심 문장은 모든 화면에서 보라색 채움 카드로 본문과 구분합니다. */}
-          <div className="mt-[32px] rounded-2xl card-tint px-5 py-5 text-center sm:mt-[40px] sm:px-6 sm:py-6">
+          <div className="mt-[32px] rounded-card card-tint px-5 py-5 text-center sm:mt-[40px] sm:px-6 sm:py-6">
             {/* 2026-11-05 (폰 점검: "남는 것"이 세 겹, 강조 색 둘): 상자 안 태그("이 닷새에 남는 것")를 빼고 문장은 잉크 한 색. 키(spine.tag, marks)는 남깁니다. */}
             <p className={`mx-auto max-w-[34rem] text-balance break-keep ${BODY} font-bold leading-[1.65] text-white`}>{t(naru.gains.spine.heading)}</p>
             {/* DECIDED 2026-10-20 (hwang 브리프 1.2, 2.6, 감사 W3, W4): ✓칩 셋(알약)을 걷고 한 문장으로. tangibles 키는 남깁니다. */}
@@ -1191,7 +1191,7 @@ export default function NaruHome() {
           {/* DECIDED 2026-10-26 (사용자: "오면 무엇이 남는가 섹션 개박살남. 선택적 좌측단락, 사이즈, 패딩, 간격, 여백"): 핵심 문장 판(가운데) 아래 다섯 행은 모든 폭에서 왼쪽 정렬
               (폰도. 그 전에는 폰만 가운데라 긴 본문이 가운데로 흘렀습니다). 판 안쪽 20/32/48px, 행 위아래 20/24/28px, 제목과 본문 사이 8/10px.
               날마다 옅게 칠하던 세로 띠는 걷었습니다(카드 면 위에서 줄무늬로 읽힘). 폰의 붙는 날 머리는 카드 면 색. */}
-          <div className="relative mt-[48px] rounded-2xl card-base px-4 py-1 sm:px-5 sm:py-2 lg:mt-12 lg:px-6 lg:py-2">
+          <div className="relative mt-[48px] rounded-card card-base px-4 py-1 sm:px-5 sm:py-2 lg:mt-12 lg:px-6 lg:py-2">
             <div className="relative">
               {/* 날마다의 옅은 세로 띠(Day 0, 2, 4). 가는 안내선 대신 칸이 보이게. 머리와 행과 같은 칸 틀입니다. */}
               {/* DECIDED 2026-10-25 (사용자, 폰 스크린숏: "스크롤할때 몇일인지가 모를거 같은데"): 폰에서는 Day 머리가 접힌 헤더(탭 줄 48px)

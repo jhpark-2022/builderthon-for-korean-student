@@ -62,7 +62,7 @@ const LARGE = "text-body";
 // DECIDED 2026-10-21: 신청 폼은 라벨-입력, 도움말-오류 8px, 필드 사이는 24px로 맞춥니다.
 // DECIDED 2026-10-26 (사용자: "12월 이벤트의 모든 부분을 새 UI/UX로"): kwan-design 문법. 입력칸은 44px, 옅은 테두리, 올라온 면(naru-surface-2),
 // 포커스는 블루 테두리. 그 전: 52px, 흰 45% 테두리, 흰 4% 면. 미리 보기 안내는 호박색 대신 블루 틴트 면(card-tint).
-const FIELD = `min-h-[44px] w-full rounded-lg border border-white/10 bg-naru-surface-2 px-[14px] py-[10px] ${LARGE} text-white placeholder:text-naru-muted transition-colors focus:border-accent/60 focus:outline-none`;
+const FIELD = `min-h-[44px] w-full rounded-control border border-white/10 bg-naru-surface-2 px-[14px] py-[10px] ${LARGE} text-white placeholder:text-naru-muted transition-colors focus:border-accent/60 focus:outline-none`;
 const PRIMARY = `${buttonClass("primary", "naru")} justify-center disabled:opacity-60 disabled:hover:translate-y-0`;
 // DECIDED 2026-11-02 (docs/register-ux-brief.md R2): 선택 칸(공부하는 나라)이 appearance-none이라 글 칸과 같은 모양이었고, 나라를 자판으로
 // 적으려는 사람이 있었습니다. 오른쪽에 ∨ 하나. 색은 naru-muted(#A3A3B0, docs/brand.md 10장 보조 글자)와 같습니다.
@@ -304,7 +304,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
       // 줄의 높이는 44px 이상입니다(누르는 자리). 상자를 키우지 않고 줄에 여백을 줍니다.
       return (
         <label key={f.key} className={`flex min-h-[44px] cursor-pointer items-start gap-3 py-2 ${BODY} text-white/85`}>
-          <input {...common} type="checkbox" checked={value === true} onChange={(e) => set(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 rounded border-white/20 bg-naru-surface-2 accent-accent" />
+          <input {...common} type="checkbox" checked={value === true} onChange={(e) => set(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 rounded-inner border-white/20 bg-naru-surface-2 accent-accent" />
           <span>
             <span className="font-semibold">{label}</span>{f.required && <span aria-hidden className="ml-1 text-rose-400">*</span>}
             {help && <span id={helpId} className={`mt-[8px] block ${META} leading-relaxed text-naru-muted`}>{help}</span>}
@@ -334,7 +334,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
                   aria-describedby={errorId}
                   className="peer sr-only"
                 />
-                <span className="flex min-h-[44px] items-start gap-3 rounded-lg border border-white/10 bg-naru-surface-2/70 px-[14px] py-[10px] transition-colors hover:border-white/25 peer-checked:border-accent peer-checked:bg-accent/[0.12] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-checked:[&>span:first-child]:border-accent peer-checked:[&>span:first-child]:bg-action peer-checked:[&>span:first-child]:text-naru-ink">
+                <span className="flex min-h-[44px] items-start gap-3 rounded-control border border-white/10 bg-naru-surface-2/70 px-[14px] py-[10px] transition-colors hover:border-white/25 peer-checked:border-accent peer-checked:bg-accent/[0.12] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-checked:[&>span:first-child]:border-accent peer-checked:[&>span:first-child]:bg-action peer-checked:[&>span:first-child]:text-naru-ink">
                   <span aria-hidden className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/45 ${META} font-bold text-white/85`}>{(f.firstStep ?? 1) + n}</span>
                   <span className="min-w-0">
                     <span className={`block break-keep ${BODY} font-bold leading-snug text-white`}>{t(o.label)}</span>
@@ -388,7 +388,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.985 }}
             transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-naru-surface shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-panel border border-white/10 bg-naru-surface shadow-2xl sm:rounded-panel"
           >
             <span aria-hidden className="h-[2px] w-full shrink-0 bg-accent" />
             {/* 제목 줄. 스크롤 영역 밖이라 늘 보이고, 닫기 버튼이 입력칸 위에 오지 않습니다(2026-10-12, 리뷰 S14).
@@ -411,7 +411,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
                   {/* DECIDED 2026-11-02 (브리프 O2): 보낸 이름, 카카오톡 ID, 이메일을 그대로 되비칩니다. 오타를 잡을 곳이 이 화면 하나입니다.
                       예전 done 값("1")으로 열려 되비칠 값이 없으면 그리지 않습니다. 아래 한 줄은 고치는 길과 다시 보냈을 때 일어나는 일(O1). */}
                   {echo?.email && (
-                    <dl id="crossing-register-echo" aria-label={t(copy.successEchoLabel)} className={`mx-auto mt-4 w-full max-w-sm divide-y divide-white/10 rounded-xl border border-white/10 text-left ${META}`}>
+                    <dl id="crossing-register-echo" aria-label={t(copy.successEchoLabel)} className={`mx-auto mt-4 w-full max-w-sm divide-y divide-white/10 rounded-card border border-white/10 text-left ${META}`}>
                       {([[copy.echoName, echo.name], [copy.echoContact, echo.contact], [copy.echoEmail, echo.email]] as const).map(([k, v]) => (
                         <div key={k.en} className="flex items-baseline justify-between gap-4 px-4 py-2.5">
                           <dt className="shrink-0 text-naru-muted">{t(k)}</dt>
@@ -445,7 +445,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
                       하고, 꺼진 버튼의 라벨이 11월을 말합니다. 마감 안내만 남깁니다. */}
                   {/* DECIDED 2026-11-02 (브리프 R1, D1 둠): 미리 보기에서도 적은 내용이 이 기기에 남으므로 같은 한 줄 자리에 previewNote. 마감 뒤에는 없음. */}
                   {closed && (
-                    <p id="crossing-register-preview" role="note" className={`mt-4 card-tint rounded-xl p-[16px] ${META} leading-relaxed text-white sm:p-[18px]`}>{t(copy.closed)}</p>
+                    <p id="crossing-register-preview" role="note" className={`mt-4 card-tint rounded-card p-[16px] ${META} leading-relaxed text-white sm:p-[18px]`}>{t(copy.closed)}</p>
                   )}
                   <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-[24px]" noValidate>
                     <p className={`${META} leading-relaxed text-naru-muted`}><span aria-hidden className="text-rose-400">*</span> {t(copy.requiredLegend)}</p>

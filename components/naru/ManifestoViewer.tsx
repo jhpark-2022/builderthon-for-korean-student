@@ -176,7 +176,7 @@ export default function ManifestoViewer({ locale, t }: Props) {
             type="button"
             onClick={(e) => openAt(i, e.currentTarget)}
             aria-label={`${alt(i)}, ${t({ ko: "크게 보기", en: "open full screen" })}`}
-            className="w-[min(78vw,420px)] shrink-0 snap-center overflow-hidden rounded-2xl border border-white/10 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="w-[min(78vw,420px)] shrink-0 snap-center overflow-hidden rounded-card border border-white/10 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             // 2026-10-26 (사용자: "그라디언트로 빠지는 페이지 너무 금방 사라져"): 양끝 흐림을 14% → 8%로 좁히고 끝도 35%까지만 흐립니다. 옆 쪽 불투명도 0.7 → 0.85.
             style={{ opacity: i === a.index ? 1 : 0.85 }}
           >
@@ -203,7 +203,7 @@ export default function ManifestoViewer({ locale, t }: Props) {
                 aria-current={here ? "true" : undefined}
                 className="group/dot flex h-11 min-w-[44px] items-center justify-center px-[4px]"
               >
-                <span className={`relative block h-[8px] overflow-hidden rounded-full transition-colors duration-300 motion-reduce:transition-none ${here ? "w-[36px] bg-white/20" : "w-[8px] bg-white/30 group-hover/dot:bg-white/60"}`}>
+                <span className={`relative block h-[8px] overflow-hidden rounded-full transition-colors duration-medium motion-reduce:transition-none ${here ? "w-[36px] bg-white/20" : "w-[8px] bg-white/30 group-hover/dot:bg-white/60"}`}>
                   {here && (
                     <span
                       key={`fill-${a.index}-${playing ? "p" : "s"}`}
@@ -251,7 +251,7 @@ export default function ManifestoViewer({ locale, t }: Props) {
           >
             {srcs.map((src, i) => (
               <div key={src} data-slide className="flex h-full w-full shrink-0 snap-center justify-center overflow-y-auto px-[8px] pb-[16px] sm:px-[24px]">
-                <Image src={src} alt={alt(i)} width={SIZES[locale].large.w} height={SIZES[locale].large.h} unoptimized loading={Math.abs(i - b.index) <= 1 ? "eager" : "lazy"} className="h-auto w-full max-w-[900px] self-start rounded-lg sm:h-full sm:w-auto sm:max-w-full sm:object-contain" />
+                <Image src={src} alt={alt(i)} width={SIZES[locale].large.w} height={SIZES[locale].large.h} unoptimized loading={Math.abs(i - b.index) <= 1 ? "eager" : "lazy"} className="h-auto w-full max-w-[900px] self-start rounded-control sm:h-full sm:w-auto sm:max-w-full sm:object-contain" />
               </div>
             ))}
           </div>

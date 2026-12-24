@@ -73,8 +73,18 @@
   --cyan-soft:   #A7B4E4;
   --green:       #10b981;
 
-  --radius-pill: 999px;
-  --radius-card: 16px;
+  /* DECIDED 2026-12-25 (사용자: "이 기준으로 나루 사이트도 고쳐줘", docs/scale-tokens-brief.md): 모서리 넷, 움직임 시간 셋, 곡선 하나.
+     Tailwind도 이 이름만 압니다(rounded-inner, duration-fast ...). 모서리는 크기가 아니라 역할로 고릅니다.
+     inner 작은 표식 / control 누르는 것과 입력칸 / card 카드, 사진, 안내 칸 / panel 모달과 큰 틀.
+     fast 색, 호버, 여닫기 / medium 자리 바꿈 / slow 스크롤 등장. */
+  --radius-inner: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 28px;
+  --duration-fast: 175ms;
+  --duration-medium: 410ms;
+  --duration-slow: 730ms;
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
 }
 
 /* Root font bumped 16px -> 18px so the whole site reads larger and fills the
@@ -229,7 +239,7 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #2B3360; border-radius: 999px; }
 
-:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
 
 /* 노선도 ★ 정거장이 현재 위치 점에 지나갈 때 한 번 밝아집니다(components/shared/RouteMap.tsx,
    2026-09-18). motion-safe에서만 붙는 클래스라 reduced-motion에서는 돌지 않습니다. */

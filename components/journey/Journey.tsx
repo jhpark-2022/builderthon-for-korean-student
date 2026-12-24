@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { MOTION_FAST } from "@/lib/motion";
 import { trackOpenChat } from "@/lib/openChatCount";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -230,7 +231,7 @@ function LogoTile({
   // 후원은 flex-col의 stretch) 결과가 같고, 다음에 타일을 또 감쌀 때 같은 일이
   // 반복되지 않습니다.
   const cls =
-    `group relative flex h-20 w-full items-center justify-center rounded-2xl card-raised ${mass ? "px-3" : "px-5"} transition duration-300 hover:border-white/20 hover:bg-white/[0.07]`;
+    `group relative flex h-20 w-full items-center justify-center rounded-card card-raised ${mass ? "px-3" : "px-5"} transition duration-medium hover:border-white/20 hover:bg-white/[0.07]`;
   if (onOpen) {
     return (
       <button
@@ -383,7 +384,7 @@ function MobileStickyBar({ t }: { t: Tfn }) {
         // focus-within overrides the hidden transform so tabbing into the bar
         // can never scroll it away from under the keyboard.
         // 2026-08-23: mx-3(풀폭) → justify-center. 알약은 자기 내용 폭만 씁니다.
-        className={`mx-3 flex items-center justify-center gap-2 transition duration-300 focus-within:translate-y-0 focus-within:opacity-100 ${
+        className={`mx-3 flex items-center justify-center gap-2 transition duration-medium focus-within:translate-y-0 focus-within:opacity-100 ${
           shown ? "translate-y-0 opacity-100" : "translate-y-24 opacity-0"
         }`}
       >
@@ -449,7 +450,7 @@ const dayIsSelfPaced = (dayNum: number) =>
 // nothing to attend.
 function SelfPacedNote({ t }: { t: Tfn }) {
   return (
-    <p className="flex items-start gap-2 rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-3.5 py-3 text-body leading-[1.65] text-caption">
+    <p className="flex items-start gap-2 rounded-card border border-dashed border-white/10 bg-white/[0.02] px-3.5 py-3 text-body leading-[1.65] text-caption">
       <span aria-hidden className="mt-[1px] text-white/25">◇</span>
       {t(dict.program.selfPacedNote)}
     </p>
@@ -471,7 +472,7 @@ function EventCard({ ev, t, onSelect }: { ev: BEvent; t: Tfn; onSelect: (e: BEve
     <button
       type="button"
       onClick={(e) => onSelect(ev, e.currentTarget)}
-      className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 text-left transition hover:border-white/25 hover:bg-white/[0.06] xl:min-h-[148px]"
+      className="group relative flex w-full flex-col overflow-hidden rounded-card border border-white/[0.07] bg-white/[0.03] p-4 text-left transition hover:border-white/25 hover:bg-white/[0.06] xl:min-h-[148px]"
     >
       <span aria-hidden className="absolute inset-y-0 left-0 w-[2px] opacity-70" style={{ backgroundColor: meta.dot }} />
       <div className="flex flex-wrap items-center gap-1.5 pl-2">
@@ -953,8 +954,8 @@ function BenefitCard({
   const listId = `benefit-${item.num}-points`;
   const hidden = item.points.length - 2;
   return (
-    <div className="relative rounded-2xl card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05]">
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.04] text-body font-black text-white/85">{item.num}</span>
+    <div className="relative rounded-card card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05]">
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-control bg-white/[0.04] text-body font-black text-white/85">{item.num}</span>
       <h3 className="mt-4 text-body font-bold text-white">{t(item.title)}</h3>
       <ul id={listId} className="mt-3 space-y-2">
         {item.points.map((p, i) => (
@@ -1015,7 +1016,7 @@ function BenefitCard({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={listId}
-            className="absolute inset-0 rounded-2xl sm:hidden"
+            className="absolute inset-0 rounded-card sm:hidden"
           >
             <span className="sr-only">
               {t(item.title)}, {t(open ? dict.benefits.collapse : dict.benefits.expand)}
@@ -1117,7 +1118,7 @@ function DayCard({ day, t, onOpen }: { day: DayMeta; t: Tfn; onOpen: (n: number)
       // 오늘 카드의 글로우: nav 등록 필이 쓰던 보라 글로우 어법 그대로입니다.
       //   상시 글로우이고 애니메이션은 걸지 않았습니다 - 움직임은 "● 오늘" 필의
       //   펄스 점 하나로 충분하고, 카드 전체가 숨쉬면 격자에서 혼자 튑니다.
-      className={`group relative flex h-full flex-col rounded-2xl border p-5 text-left transition duration-300  hover:border-white/25 hover:bg-white/[0.06] ${
+      className={`group relative flex h-full flex-col rounded-card border p-5 text-left transition duration-medium  hover:border-white/25 hover:bg-white/[0.06] ${
         emphasis === "must" ? "border-accent/25 bg-white/[0.055]" : "border-white/[0.08] bg-white/[0.03]"
       }`}
     >
@@ -1327,7 +1328,7 @@ function PreEventBand({
     <button
       type="button"
       onClick={(e) => onOpen(ev, e.currentTarget)}
-      className="group flex w-full flex-col gap-3 rounded-2xl card-raised p-4 text-left transition hover:border-white/25 hover:bg-white/[0.06] sm:flex-row sm:items-center sm:gap-5"
+      className="group flex w-full flex-col gap-3 rounded-card card-raised p-4 text-left transition hover:border-white/25 hover:bg-white/[0.06] sm:flex-row sm:items-center sm:gap-5"
     >
       {/* 칩과 연사 소속 로고를 한 묶음으로 둡니다. 모바일에서 밴드가 세로로
           쌓이는데(flex-col), 둘을 따로 두면 로고가 자기 줄을 차지하면서 제목보다
@@ -1490,7 +1491,7 @@ function DayModal({
             // dvh, NOT vh - iOS Safari에서 주소창이 펼쳐진 상태의 vh는 실제 보이는
             // 높이보다 커서 시트 위쪽(=닫기 버튼)이 화면 밖으로 밀려납니다.
             // 바텀시트 네 개가 같은 이유로 dvh입니다(RegisterModal 주석 참고).
-            className="relative z-10 flex max-h-[88dvh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-3xl border border-white/15 bg-naru-surface shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[88dvh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-panel border border-white/15 bg-naru-surface shadow-2xl sm:rounded-panel"
           >
             <span aria-hidden className="h-[2px] w-full shrink-0 bg-accent" />
             <button
@@ -1633,7 +1634,7 @@ function DayPhotos({ n, t }: { n: number; t: Tfn }) {
     // 한 장이어도 다른 날의 한 칸 크기(두 칸 격자의 왼쪽)로. 창 폭 전체를 채우면 사진이 일정보다 커집니다.
     <ul role="list" className="mt-5 grid grid-cols-2 gap-2">
       {ps.map((p) => (
-        <li key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-white/10">
+        <li key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-card ring-1 ring-white/10">
           <Image src={p.src} alt={t(p.alt)} fill sizes="(max-width: 720px) 45vw, 330px" className="object-cover" />
         </li>
       ))}
@@ -1655,7 +1656,7 @@ function RunOfShow({
     if (ev) onSelectEvent(ev, el);
   };
   return (
-    <div className="mt-6 rounded-2xl card-base p-4 sm:p-5">
+    <div className="mt-6 rounded-card card-base p-4 sm:p-5">
       <p className="text-body font-bold text-accent/80">
         {t(dict.program.runOfShowTitle)}
       </p>
@@ -1715,7 +1716,7 @@ function RunOfShow({
                 <button
                   type="button"
                   onClick={(e) => open(row.eventId!, e.currentTarget)}
-                  className="group flex w-full flex-col gap-1 rounded-lg px-1.5 py-2.5 text-left sm:flex-row sm:gap-3 transition hover:bg-white/[0.04]"
+                  className="group flex w-full flex-col gap-1 rounded-control px-1.5 py-2.5 text-left sm:flex-row sm:gap-3 transition hover:bg-white/[0.04]"
                 >
                   {body}
                   <span className="sr-only">{t(dict.program.runOfShowOpen)}</span>
@@ -1726,7 +1727,7 @@ function RunOfShow({
                 <a
                   href={row.href}
                   onClick={() => track("quiz_click", { src: "run_of_show" })}
-                  className="group flex w-full flex-col gap-1 rounded-lg px-1.5 py-2.5 text-left sm:flex-row sm:gap-3 transition hover:bg-white/[0.04]"
+                  className="group flex w-full flex-col gap-1 rounded-control px-1.5 py-2.5 text-left sm:flex-row sm:gap-3 transition hover:bg-white/[0.04]"
                 >
                   {body}
                 </a>
@@ -1758,7 +1759,7 @@ function RunOfShow({
 function EntryNoticeBox({ t }: { t: Tfn }) {
   const e = dict.program.entryNotice;
   return (
-    <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/[0.09] px-5 py-4">
+    <div className="mt-5 rounded-card border border-accent/30 bg-accent/[0.09] px-5 py-4">
       <p className="flex flex-wrap items-center gap-1.5 text-body font-bold leading-snug text-white">
         <span aria-hidden>★</span>
         {t(e.label)}
@@ -1778,7 +1779,7 @@ function EntryNoticeBox({ t }: { t: Tfn }) {
 function SubmissionBox({ t }: { t: Tfn }) {
   const s = dict.program.submission;
   return (
-    <div className="mt-5 rounded-2xl border border-accent/25 bg-accent/[0.07] px-5 py-4">
+    <div className="mt-5 rounded-card border border-accent/25 bg-accent/[0.07] px-5 py-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-body font-bold text-white">
           <span aria-hidden>★</span>{t(s.mustBadge)}
@@ -1832,7 +1833,7 @@ function SubmissionBox({ t }: { t: Tfn }) {
 function AwardsBox({ t }: { t: Tfn }) {
   const a = dict.program.awards;
   return (
-    <div className="mt-5 rounded-2xl card-raised p-4">
+    <div className="mt-5 rounded-card card-raised p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-body font-bold text-white/85">
           <span aria-hidden>★</span>{t(a.countBadge)}
@@ -1873,7 +1874,7 @@ function AwardsBox({ t }: { t: Tfn }) {
           카피는 dict.program.awards의 next/openToAll이 정본입니다. */}
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {[a.next, a.openToAll].map((b, i) => (
-          <div key={i} className="rounded-xl card-raised px-3.5 py-3">
+          <div key={i} className="rounded-card card-raised px-3.5 py-3">
             <p className="break-keep text-body font-bold text-white/85">{t(b.label)}</p>
             <p className="mt-1.5 break-keep text-body leading-[1.65] text-white/85">{t(b.body)}</p>
           </div>
@@ -2017,7 +2018,7 @@ function ScrollToTop() {
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          transition={MOTION_FAST}
           // Below lg the register rail owns the bottom edge, so this sits above it
           // (rail height + safe area). The rail got shorter, but the offset stays
           // generous on purpose: it also has to clear the phone-width pill bar,
@@ -2044,7 +2045,7 @@ function ScrollToTop() {
           // responding to taps. `!important` is the one thing that outranks an
           // inline style, and it is why this is the only `!` in the file.
           // DECIDED 2026-10-23 (모바일 점검): 폰(sm 아래)에서는 두지 않습니다. 카드 본문, FAQ의 펼침 단추와 거의 모든 화면에서 겹쳤고, 홈과 /naru에는 없는 단추입니다.
-          className={`${chromeHidden ? "max-lg:pointer-events-none max-lg:!opacity-0" : ""} group fixed bottom-[calc(env(safe-area-inset-bottom,0px)+5.25rem)] right-6 z-50 hidden h-11 w-11 items-center justify-center transition-opacity duration-200 sm:right-8 sm:flex lg:bottom-8 lg:h-12 lg:w-12`}
+          className={`${chromeHidden ? "max-lg:pointer-events-none max-lg:!opacity-0" : ""} group fixed bottom-[calc(env(safe-area-inset-bottom,0px)+5.25rem)] right-6 z-50 hidden h-11 w-11 items-center justify-center transition-opacity duration-fast sm:right-8 sm:flex lg:bottom-8 lg:h-12 lg:w-12`}
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.07] text-white/65 transition group-hover:border-white/35 group-hover:text-white lg:h-12 lg:w-12 lg:border-white/15 lg:bg-naru-surface lg:text-white lg:group-hover:border-accent/60 lg:group-hover:bg-naru-surface-2 lg:group-hover:text-white">
             {/* upward chevron */}
@@ -2311,7 +2312,7 @@ export default function Journey() {
         {/* the problem, in numbers - faint violet weight so it reads as "the
             gap" distinct from the lighter "shift" belief cards below */}
         {/* 2026-10-26 (anti-slop nested-cards): 카드 안의 카드를 걷었습니다. 소개 상자 안 보도 줄, 대상 상자 안 준비물, 멘토 그룹 틀, 파트너 큰 틀은 면 없이 선으로 나눕니다. */}
-        <div className="mt-12 rounded-3xl card-base p-5 sm:p-6 lg:mt-16">
+        <div className="mt-12 rounded-panel card-base p-5 sm:p-6 lg:mt-16">
           <p className="text-center text-body font-bold text-accent">
             {t(dict.about.gapTag)}
           </p>
@@ -2471,7 +2472,7 @@ export default function Journey() {
             been named. Tinted panel + three tangible chips - deliberately the
             most emphatic block in the section, because it is the section's
             answer; the cards are the footnotes to it. */}
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl card-tint p-5 sm:p-6">
+        <div className="mx-auto mt-10 max-w-3xl rounded-card card-tint p-5 sm:p-6">
           <p className="text-body font-bold text-white/85">{t(dict.benefits.spine.tag)}</p>
           <p className="mx-auto mt-2.5 max-w-2xl break-keep text-heading font-bold leading-[1.3] tracking-[-0.02em] text-accent">
             {t(dict.benefits.spine.heading)}
@@ -2544,7 +2545,7 @@ export default function Journey() {
                 className="mt-5 text-left"
                 items={dict.program.outputSteps}
                 render={(st, i) => (
-                  <div className="flex h-full w-full flex-col rounded-xl card-raised p-4">
+                  <div className="flex h-full w-full flex-col rounded-card card-raised p-4">
                     <div className="flex items-center gap-2">
                       {/* 2026-11-04 (site-tells A5): 번호의 원 테두리와 면을 걷고 글자만. 순서라 번호는 남깁니다. */}
                       <span aria-hidden className="shrink-0 text-body font-black tabular-nums text-accent">
@@ -2564,7 +2565,7 @@ export default function Journey() {
                 the three answers line up under each other and can be compared in
                 one downward glance. Left-aligned inside a centred section for the
                 same reason. */}
-            <div className="mx-auto mt-8 max-w-2xl rounded-2xl card-sunken p-5 text-left sm:p-6">
+            <div className="mx-auto mt-8 max-w-2xl rounded-card card-sunken p-5 text-left sm:p-6">
               <p className="text-body font-bold leading-[1.65] text-white/85">
                 {t(dict.program.modeNote.lead)}
               </p>
@@ -2630,7 +2631,7 @@ export default function Journey() {
               className="mt-5 text-left"
               items={dict.program.checkins.forms}
               render={(f) => (
-                <div className="flex h-full w-full flex-col rounded-xl card-raised p-4">
+                <div className="flex h-full w-full flex-col rounded-card card-raised p-4">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-body font-bold text-accent">
                       {t(f.when)}
@@ -2644,7 +2645,7 @@ export default function Journey() {
             />
             {/* Emerald, not violet: this is the one line here that is an upside
                 rather than an instruction, and it should not read as a fourth box. */}
-            <div className="mx-auto mt-4 max-w-3xl rounded-xl card-tint px-4 py-3 text-left">
+            <div className="mx-auto mt-4 max-w-3xl rounded-card card-tint px-4 py-3 text-left">
               <p className="break-keep text-body leading-[1.65] text-white/85">
                 <span className="font-bold text-white/85">{t(dict.program.checkins.bonusLabel)}</span>
                 {": "}
@@ -2701,7 +2702,7 @@ export default function Journey() {
           {/* keyed by index, not `img` - one speaker can hold two sessions
               (박희덕: Day 7 조언 세션 + Day 8 간담회) and so reuse the same photo */}
           {dict.speakers.people.map((s, si) => (
-            <div key={si} className="row-span-2 grid grid-rows-subgrid gap-y-4 rounded-2xl card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05]">
+            <div key={si} className="row-span-2 grid grid-rows-subgrid gap-y-4 rounded-card card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05]">
               {/* 라벨과 제목이 한 행입니다 - 줄 세워야 하는 것은 제목의 시작이
                   아니라 끝(=첫 불릿이 앉는 자리)이라, 둘을 묶어야 그 끝이 하나의
                   행 경계가 됩니다. */}
@@ -2734,7 +2735,7 @@ export default function Journey() {
             자리에서 이 밴드는 border-white/15에 배경을 한 단계 올립니다.
             새 유채색을 쓰지 마세요 - 이 섹션은 violet 하나로 도는 자리이고,
             여기에 색을 더하면 밴드가 섹션 밖에서 온 것처럼 보입니다. */}
-        <div className="mt-8 rounded-2xl card-raised p-5 text-left sm:p-6">
+        <div className="mt-8 rounded-card card-raised p-5 text-left sm:p-6">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-body font-bold text-accent/80">{t(dict.speakers.panel.label)}</span>
             <p className="break-keep text-body font-semibold text-white">{t(dict.speakers.panel.title)}</p>
@@ -2800,7 +2801,7 @@ export default function Journey() {
               somebody actually has no stage, so it disappears on its own if that
               stops being true. */}
           {warmupMentors.length > 0 && (
-            <div className="mt-4 rounded-xl card-base px-4 py-3 text-center">
+            <div className="mt-4 rounded-card card-base px-4 py-3 text-center">
               {/* Centred like the partner panel below it: this strip spans the full
                   width and two names pinned left left the row looking unfinished. */}
               <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
@@ -2876,7 +2877,7 @@ export default function Journey() {
                       which repeated what the box heading and the programme already
                       say and turned a two-logo credit into a third schedule. */}
                   {g.partners.length > 0 && (
-                    <div className="mt-4 rounded-xl card-base p-3.5">
+                    <div className="mt-4 rounded-card card-base p-3.5">
                       {/* Centred, not left-aligned. This panel spans the full box,
                           so two marks pinned to the left edge left a wide empty
                           field to their right and read as an unfinished row rather
@@ -2938,7 +2939,7 @@ export default function Journey() {
                       const name = t(m.name);
                       const role = t(m.role);
                       return (
-                        <div key={i} className="flex w-[75vw] shrink-0 snap-start flex-col rounded-2xl card-base p-4 transition hover:border-white/25 hover:bg-white/[0.05] sm:w-[calc((100%-0.75rem)/2)] sm:shrink lg:w-[calc((100%-1.5rem)/3)]">
+                        <div key={i} className="flex w-[75vw] shrink-0 snap-start flex-col rounded-card card-base p-4 transition hover:border-white/25 hover:bg-white/[0.05] sm:w-[calc((100%-0.75rem)/2)] sm:shrink lg:w-[calc((100%-1.5rem)/3)]">
                           <div className="flex items-start justify-between gap-2">
                             {/* break-keep - Korean breaks between syllables by
                                 default, which shreds a 3-syllable name into a
@@ -2990,7 +2991,7 @@ export default function Journey() {
             them breaks the connection - and "can I pick one?" is a question the
             cards provoke, not one a reader arrives with. Answering it directly
             under the faces is answering it where it is asked. */}
-        <div className="mt-10 rounded-2xl card-tint p-5 text-left sm:p-6">
+        <div className="mt-10 rounded-card card-tint p-5 text-left sm:p-6">
           <p className="flex items-center gap-2 text-body font-bold text-white/85">
             <span aria-hidden className="text-white/70">◇</span>
             {t(dict.mentoring.matchNote.title)}
@@ -3029,7 +3030,7 @@ export default function Journey() {
             {dict.judges.people.map((j, i) => {
               const name = t(j.name);
               return (
-                <div key={i} className="flex w-[75vw] shrink-0 snap-start flex-col rounded-2xl card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05] sm:w-[calc((100%-1rem)/2)] sm:shrink lg:w-[calc((100%-2rem)/3)]">
+                <div key={i} className="flex w-[75vw] shrink-0 snap-start flex-col rounded-card card-base p-5 transition hover:border-white/25 hover:bg-white/[0.05] sm:w-[calc((100%-1rem)/2)] sm:shrink lg:w-[calc((100%-2rem)/3)]">
                   <div className="flex items-center gap-3">
                     {/* Face photo when on hand, else initial avatar. */}
                     {j.img ? (
@@ -3442,7 +3443,7 @@ function FAQList() {
                     {"aGroups" in item && item.aGroups && (
                       <div className={`mt-4 grid items-start gap-4 ${item.aGroups.length > 1 ? "sm:grid-cols-2" : ""}`}>
                         {item.aGroups.map((g, gi) => (
-                          <div key={gi} className="rounded-xl card-base px-5 py-4">
+                          <div key={gi} className="rounded-card card-base px-5 py-4">
                             <p className="text-body font-bold text-accent/90">
                               {t(g.label)}
                             </p>

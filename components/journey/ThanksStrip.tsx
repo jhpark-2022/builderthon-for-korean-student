@@ -75,7 +75,7 @@ export default function ThanksStrip({ t }: { t: Tfn }) {
                   <a
                     href={p.linkedin || ROLE[role].href}
                     {...(p.linkedin ? { target: "_blank", rel: "noopener noreferrer", title: "LinkedIn" } : {})}
-                    className="group flex flex-col items-center gap-[6px] rounded-xl px-[2px] py-[6px] sm:px-[4px] text-center transition-colors hover:bg-white/[0.04]"
+                    className="group flex flex-col items-center gap-[6px] rounded-card px-[2px] py-[6px] sm:px-[4px] text-center transition-colors hover:bg-white/[0.04]"
                   >
                     {p.img ? (
                       <Image src={p.img} alt="" width={112} height={112} className="h-12 w-12 rounded-full sm:h-14 sm:w-14 object-cover ring-1 ring-white/15 transition group-hover:ring-white/40" />

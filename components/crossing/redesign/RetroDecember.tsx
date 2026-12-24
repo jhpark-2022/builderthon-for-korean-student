@@ -11,7 +11,7 @@ import { retro as R } from "./retroCopy";
 export function RetroNotice() {
   const { t } = useLocale();
   return (
-    <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-[14px] border ${RULE} bg-[#FFFFFF] px-5 py-3`}>
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-card border ${RULE} bg-[#FFFFFF] px-5 py-3`}>
       <p className={`break-keep ${BODY} font-semibold ${INK}`}>{t(R.notice)}</p>
       <a href="#retro" className={LINK}>{t(R.noticeCta)}</a>
     </div>
@@ -22,9 +22,9 @@ export default function RetroDecember() {
   const { t } = useLocale();
 
   return (
-    <section id="retro" aria-labelledby="retro-title" className="mt-14 lg:mt-20">
+    <section id="retro" aria-labelledby="retro-title" className="mt-14 last:pb-16 lg:mt-20 lg:last:pb-20">
       <div className={FRAME}>
-        <div className={`rounded-[22px] px-4 py-8 ring-1 ring-[#E3E0D8] sm:px-10 sm:py-10 lg:px-12 lg:py-12`}>
+        <div className={`rounded-panel px-4 py-8 ring-1 ring-[#E3E0D8] sm:px-10 sm:py-10 lg:px-12 lg:py-12`}>
           <h2 id="retro-title" className={`break-keep ${TITLE} ${NAVY}`}>{t(R.heading)}</h2>
           <p className={`mt-4 max-w-[48rem] break-keep ${HEADING} ${INK}`}>
             <Lines text={t(R.lead)} />
@@ -39,11 +39,11 @@ export default function RetroDecember() {
                   {w.body && <p className={`mt-1 max-w-[48rem] break-keep ${BODY} ${SOFT}`}>{t(w.body)}</p>}
                   {w.believed && w.said && (
                     <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-                      <div className={`rounded-[12px] border ${RULE} px-4 py-3`}>
+                      <div className={`rounded-card border ${RULE} px-4 py-3`}>
                         <dt className={`${META} font-semibold ${SOFT}`}>{t(R.believedLabel)}</dt>
                         <dd className={`mt-1 break-keep ${BODY} ${INK}`}>{t(w.believed)}</dd>
                       </div>
-                      <div className={`rounded-[12px] border ${RULE} px-4 py-3`}>
+                      <div className={`rounded-card border ${RULE} px-4 py-3`}>
                         <dt className={`${META} font-semibold ${NAVY}`}>{t(R.saidLabel)}</dt>
                         <dd className={`mt-1 break-keep ${BODY} ${INK}`}>{t(w.said)}</dd>
                       </div>

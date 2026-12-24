@@ -156,7 +156,7 @@ export default function EventModal({
             // dvh, NOT vh - iOS Safari에서 주소창이 펼쳐진 상태의 vh는 실제 보이는
             // 높이보다 커서 시트 위쪽(=닫기 버튼)이 화면 밖으로 밀려납니다.
             // 바텀시트 네 개가 같은 이유로 dvh입니다(RegisterModal 주석 참고).
-            className="relative z-10 flex max-h-[88dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-t-3xl border border-white/15 bg-naru-surface shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[88dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-t-panel border border-white/15 bg-naru-surface shadow-2xl sm:rounded-panel"
           >
             {/* Neon header strip */}
             <span
@@ -263,7 +263,7 @@ export default function EventModal({
                   the Crash Course the person is the reassurance, and "which firm
                   runs it" answers a question nobody nervous about coding asked. */}
               {event.speakerProfile && (
-                <div className="mt-7 rounded-2xl border border-accent/20 bg-accent/[0.05] p-6">
+                <div className="mt-7 rounded-card border border-accent/20 bg-accent/[0.05] p-6">
                   <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.runBy)}
                   </p>
@@ -301,7 +301,7 @@ export default function EventModal({
               )}
 
               {event.org && (
-                <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                <div className="mt-7 rounded-card border border-white/10 bg-white/[0.03] p-6">
                   <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.about)}
                   </p>
@@ -374,7 +374,7 @@ export default function EventModal({
               )}
 
               {/* Detail rows */}
-              <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-body sm:grid-cols-2">
+              <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-card border border-white/10 bg-white/[0.03] p-6 text-body sm:grid-cols-2">
                 <div className="flex flex-col gap-1">
                   <dt className="text-body font-semibold text-white/70">
                     {t(dict.modal.category)}

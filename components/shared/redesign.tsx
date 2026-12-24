@@ -17,7 +17,7 @@ export const NAVY = "text-naru-navy";
 export const RULE = "border-[#E3E0D8]";
 export const FRAME = "mx-auto w-full max-w-[75rem] px-5 sm:px-8 lg:px-10";
 
-export const BTN = "inline-flex min-h-[48px] items-center justify-center rounded-[10px] px-6 text-body font-bold transition-[background-color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
+export const BTN = "inline-flex min-h-[48px] items-center justify-center rounded-control px-6 text-body font-bold transition-[background-color,border-color] duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
 export const BTN_PRIMARY = `${BTN} bg-naru-navy text-[#fff] hover:bg-[#1D338A]`;
 // DECIDED 2026-11-15 (naru.community 판): 고스트 버튼은 흰 면 없이 바탕 그대로.
 export const BTN_GHOST = `${BTN} border ${RULE} bg-transparent ${INK} hover:border-naru-navy/40`;

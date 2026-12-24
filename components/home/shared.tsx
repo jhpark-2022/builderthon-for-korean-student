@@ -57,7 +57,7 @@ export function PhoneFold({ id, more, less, children }: { id: string; more: stri
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${BODY} font-bold ${open ? "border-accent/50 bg-accent/15 text-white" : "border-white/20 text-accent"}`}
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 transition-[background-color,border-color,transform] duration-fast active:scale-[0.98] ${BODY} font-bold ${open ? "border-accent/50 bg-accent/15 text-white" : "border-white/20 text-accent"}`}
         >
           {open ? less : more}
           {chevron(open)}
@@ -85,7 +85,7 @@ export function PhoneFold({ id, more, less, children }: { id: string; more: stri
 
 export function Card({ children, className = "", id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <div id={id} className={`rounded-2xl card-base p-5 sm:p-6 ${className}`}>
+    <div id={id} className={`rounded-card card-base p-5 sm:p-6 ${className}`}>
       {children}
     </div>
   );

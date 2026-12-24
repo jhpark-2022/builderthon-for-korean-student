@@ -66,7 +66,7 @@ export default function QuizIntroShell() {
               <span
                 key={i}
                 aria-hidden
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-heading"
+                className="flex h-12 w-12 items-center justify-center rounded-card border border-white/10 bg-white/[0.05] text-heading"
               >
                 {e}
               </span>

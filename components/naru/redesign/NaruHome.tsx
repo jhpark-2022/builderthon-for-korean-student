@@ -110,7 +110,7 @@ export default function NaruHome() {
                       9팀 줄 아래 "아무도 시키지 않았어요"가 사람 이야기를 받습니다(brand 3장 원칙 4). 숫자와 글은 8월 기록(components/archive/redesign/copy.ts)과 같은 값. */}
                   <div className="mt-5 grid gap-6 sm:grid-cols-2 sm:items-start lg:gap-8">
                     {photo && (
-                      <Link href={naruLinks.archive} className="relative block aspect-[4/3] overflow-hidden rounded-[18px] bg-[#F6F4EE]">
+                      <Link href={naruLinks.archive} className="relative block aspect-[4/3] overflow-hidden rounded-card bg-[#F6F4EE]">
                         <Image src={photo.src} alt={t(photo.alt)} fill sizes="(max-width: 639px) 100vw, 420px" className="object-cover" />
                       </Link>
                     )}
@@ -148,7 +148,7 @@ export default function NaruHome() {
                     <h3 className={`break-keep ${LEAD} ${INK}`}>{t(C.coreTitles[i])}</h3>
                     <p className={`mt-3 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.coreLines[i])} /></p>
                   </div>
-                  <dl className="rounded-xl bg-[#F6F4EE] px-5 py-4 lg:self-start">
+                  <dl className="rounded-card bg-[#F6F4EE] px-5 py-4 lg:self-start">
                     <dt className={`${META} font-bold text-[#845185]`}>{t(naru.why.keepsLabel)}</dt>
                     <dd className={`mt-1 break-keep ${BODY} ${INK}`}><Lines text={t(C.coreKeeps[i])} /></dd>
                   </dl>
@@ -207,7 +207,7 @@ export default function NaruHome() {
                 <span className={`inline-flex items-center gap-1 ${META} font-semibold ${NAVY}`}>
                   <span className="group-open:hidden">{t({ ko: "펼쳐 보기", en: "Show" })}</span>
                   <span className="hidden group-open:inline">{t({ ko: "접기", en: "Hide" })}</span>
-                  <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"><path d="m6 9 6 6 6-6" /></svg>
+                  <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="transition-transform duration-fast group-open:rotate-180 motion-reduce:transition-none"><path d="m6 9 6 6 6-6" /></svg>
                 </span>
               </summary>
             <dl>
@@ -267,7 +267,7 @@ export default function NaruHome() {
           <div className={FRAME}>
             {/* DECIDED 2026-12-23 (사용자, 스크린숏: "파일이 너무 옆에 가있음"): 왼쪽 5칸 글, 오른쪽 7칸 넘기는 줄로 나눠 쪽이 상자 오른쪽 끝에 붙었습니다.
                 글을 위에 두고 넘기는 줄은 상자 폭 전체에서 가운데에 섭니다. */}
-            <div className="rounded-[22px] px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 lg:px-12 lg:py-12">
+            <div className="rounded-panel px-6 py-10 ring-1 ring-[#E3E0D8] sm:px-10 lg:px-12 lg:py-12">
               <div>
                 <h2 id="manifesto-title" className={`${TITLE} ${INK}`}>{t(naru.join.manifesto.label)}</h2>
                 <p className={`mt-3 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.manifestoBody)} /></p>
