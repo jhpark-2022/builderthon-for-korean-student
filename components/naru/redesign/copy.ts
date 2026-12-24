@@ -13,8 +13,12 @@ const kos = (texts: string[], from: readonly Phrase[]): Phrase[] =>
 const [naruLayer, school, company] = naru.how.layers;
 
 export const copy = {
-  groupName: ko("나루는 한국에 뿌리를 둔 학생 그룹이에요. 학생이 직접 꾸리고, 돈을 벌려는 곳이 아니죠.\n이벤트로 학생을 모으는 데서 끝내지 않고, 모인 사람들이 그 뒤로도 이어지게 하는 게 나루의 일이에요.", naru.group.name),
-  groupConcrete: ko("건너는 건 각자의 몫이에요. 나루는 그 전에 연습할 자리를 열 뿐이죠.\n먼저 건넌 사람이 돌아와, 다음 사람에게 노 젓는 법을 알려 주는 곳.", naru.group.concrete),
+  // DECIDED 2026-12-24 (사용자, 스크린숏: "너무 좀 이상한데, 하나의 chunk 로, 2줄"): 굵은 두 줄과 회색 두 줄을 한 덩어리 두 줄로.
+  // 첫 줄은 나루가 무엇인지(brand 1장 정의문), 둘째 줄은 무엇을 하는지(brand 6장 연습).
+  groupIntro: {
+    ko: "나루는 한국에 뿌리를 두고 학생이 직접 꾸리는, 영리를 목적으로 하지 않는 그룹이에요.\n건너기 전에 연습할 자리를 열고, 먼저 건넌 사람이 다음 사람에게 노 젓는 법을 알려 줘요.",
+    en: "NARU is a Korea-rooted, student-run, not-for-profit group.\nPractice here before you cross, and learn to row from those who went first.",
+  } as Phrase,
 
   eventsHeading: ko("함께한 곳, 함께할 곳", naru.events.label),
   decemberLine: ko("어느 나라에 있든, 한인 학생이 모여 먼저 생각해 보는 닷새예요.", naru.december.heading),

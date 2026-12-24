@@ -69,11 +69,10 @@ export default function NaruHome() {
                 <span className="block text-[#845185]">{t(naru.hero.titleLine2)}</span>
               </h1>
             </div>
-            <div className="relative z-10 mt-12 grid gap-4 lg:mt-[60px] lg:grid-cols-12 lg:gap-12">
-              <p className={`break-keep ${HEADING} ${INK} lg:col-span-8`}><Lines text={t(C.groupConcrete)} /></p>
-              <p className={`break-keep ${BODY} ${SOFT} lg:col-span-8`}><Lines text={t(C.groupName)} /></p>
+            <div className="relative z-10 mt-12 lg:mt-[60px]">
+              <p className={`break-keep ${HEADING} ${INK}`}><Lines text={t(C.groupIntro)} /></p>
               {/* DECIDED 2026-12-24 (사용자: "make every proposed edits", docs/home-proof-brief.md B): 첫 화면에 행동 하나. 12월이 끝나 나루가 보여 줄 첫 무대는 8월 기록입니다. */}
-              <div className="mt-4 lg:col-span-8">
+              <div className="mt-8">
                 <Link href={naruLinks.archive} onClick={() => track("naru_cta", { src: "home-hero", to: "archive" })} className={`${BTN_PRIMARY} w-full sm:w-auto`}>{t(C.recordCta)}</Link>
               </div>
             </div>
