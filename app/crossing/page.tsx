@@ -32,7 +32,7 @@ const HOME_LD = {
       image: `${SITE_URL}/crossing/opengraph-image`,
       url: `${SITE_URL}/crossing`,
       inLanguage: "ko",
-      description: "한국의 대학생과 해외에서 공부하는 한인 학생이 기업의 이슈에서 문제를 찾아 그 기업 앞에서 발표하는 닷새입니다.",
+      description: "한국의 대학생과 해외에서 공부하는 한인 학생이 기업의 이슈에서 문제를 찾아 그 기업 앞에서 발표하려던 닷새입니다. 열지 않았습니다.",
     },
   ],
 };

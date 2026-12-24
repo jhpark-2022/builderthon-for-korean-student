@@ -92,7 +92,7 @@ function Collapse({ id, open, className = "", children }: { id: string; open: bo
 }
 
 /** 접는 줄의 머리. 제목과 오른쪽 ∨. */
-function ToggleRow({ id, open, onToggle, title, lang }: { id: string; open: boolean; onToggle: () => void; title: string; lang?: string }) {
+function ToggleRow({ id, open, onToggle, title, lang, prefix }: { id: string; open: boolean; onToggle: () => void; title: string; lang?: string; /** 읽는 사람에게만: 같은 이름의 줄이 날마다 있어 어느 날인지 앞에 붙입니다. */ prefix?: string }) {
   return (
     <button
       type="button"
@@ -101,11 +101,26 @@ function ToggleRow({ id, open, onToggle, title, lang }: { id: string; open: bool
       onClick={onToggle}
       className="-my-2 flex min-h-[44px] w-full items-center justify-between gap-3 rounded-control py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-naru-navy"
     >
-      <span lang={lang} className={`min-w-0 break-keep ${BODY} font-semibold ${INK}`}>{title}</span>
+      <span lang={lang} className={`min-w-0 break-keep ${BODY} font-semibold ${INK}`}>{prefix && <span className="sr-only">{prefix} </span>}{title}</span>
       <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${SOFT} transition-transform duration-fast motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
         <path d="m6 9 6 6 6-6" />
       </svg>
     </button>
+  );
+}
+
+/**
+ * 하루의 일정, 미션, 멘토를 접어 둡니다.
+ * DECIDED 2026-12-25 (사용자: "make every proposed edits", docs/past-tense-brief.md): 폰에서 이 페이지가 화면 16개 길이였고 회고가 맨 끝이라, 날마다의 자세한 계획은 눌러서 봅니다.
+ * 접혀 있어도 글은 서버 HTML에 그대로 있습니다.
+ */
+function DayDetail({ id, title, day, children }: { id: string; title: string; day: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-3 max-w-[42rem] lg:max-w-none">
+      <ToggleRow id={id} open={open} onToggle={() => setOpen((v) => !v)} title={title} prefix={day} />
+      <Collapse id={id} open={open}>{children}</Collapse>
+    </div>
   );
 }
 
@@ -574,6 +589,7 @@ export default function CrossingSeoul() {
                       <TypeHeading text={t(s.title)} className={`break-keep ${LEAD} ${INK}`} />
                       <p className={`mt-2 max-w-[42rem] break-keep ${BODY} ${SOFT} lg:max-w-none`}><Lines text={t(C.line[s.dayOffset] ?? s.line)} /></p>
                       {hasDetail && (
+                        <DayDetail id={`day-detail-${s.dayOffset}`} title={t(C.dayFlowLabel)} day={`Day ${s.dayOffset}`}>
                         <DetailList>
                           {flow.length > 0 && (
                             <DetailRow label={t({ ko: "일정", en: "Schedule" })} first>
@@ -674,8 +690,9 @@ export default function CrossingSeoul() {
                             </DetailRow>
                           )}
                         </DetailList>
+                        </DayDetail>
                       )}
-                      {s.matchCta && (
+                      {s.matchCta && HELD && (
                         <div className="mt-2 flex flex-wrap gap-x-6">
                           <Link href={s.matchCta.href} onClick={() => track("naru_cta", { src: "day1", to: "match" })} className={LINK}>{t(C.matchLabel)}</Link>
                         </div>
@@ -745,7 +762,7 @@ export default function CrossingSeoul() {
                       <Banner
                         href={naru.teaser.cta.href}
                         onClick={() => track("naru_cta", { src: "partners", to: "naru-page" })}
-                        note={t({ ko: "학생들이 직접 꾸리는 그룹이에요. 이번 닷새를 기획하고 운영해요.", en: "A student-run group. Plans and runs the five days." })}
+                        note={t({ ko: "학생들이 직접 꾸리는 그룹이에요. 이 닷새를 기획했어요.", en: "A student-run group. It planned the five days." })}
                         logo={
                           <Image
                             src={locale === "en" ? "/naru/naru-name-en-paper.svg" : "/naru/naru-name-paper.png"}

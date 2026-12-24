@@ -58,6 +58,9 @@ export const matchCopy = {
   // 받는 기간 밖(지금은 행사 전의 미리 해 보기). 결과, 이미지 저장, 공유는 그대로 되고 매칭판에만 올라가지 않습니다.
   closed: { ko: "지금은 미리 해 보기입니다", en: "This is a preview run" },
   closedSub: { ko: "결과는 저장되지 않습니다. 팀 매칭은 Day 1 현장에서 엽니다.", en: "Your result is not saved. Team matching opens on site on Day 1." },
+  // 시작 화면에서 받는 기간이 끝난 뒤(2026-12-25, 12월을 열지 않음).
+  over: { ko: "크로싱 서울을 열지 않아 팀 매칭도 받지 않아요.", en: "CROSSING SEOUL did not happen, so team matching is closed." },
+  overCta: { ko: "8월 AI 성격 테스트 해 보기", en: "Try the August AI personality test" },
   // 받는 기간이 끝난 뒤.
   ended: { ko: "팀 매칭 접수가 끝났습니다", en: "Team matching is closed" },
   endedSub: { ko: "결과는 볼 수 있지만 매칭판에는 올라가지 않습니다.", en: "You can still see your result, but it is no longer added to the board." },

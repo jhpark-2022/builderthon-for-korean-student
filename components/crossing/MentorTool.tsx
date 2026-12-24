@@ -74,7 +74,8 @@ export default function MentorTool() {
       {/* DECIDED 2026-11-03 (사용자: "너무 비쥬얼적으로 뭐가 없다. 좀 더 크게크게"): 이름은 TITLE, 맡은 시간은 BODY로 크게. 표가 넓어 폭을 5xl로. */}
       <div className="mx-auto flex max-w-5xl flex-col gap-[40px]">
         <div className="flex flex-col gap-[10px]">
-          <p className={`${META} font-semibold text-naru-muted`}>{t(c.title)}</p>
+          {/* 2026-12-25: 멘토 이름이 제목일 때만 위에 페이지 이름을. 링크가 맞지 않으면 같은 제목이 두 번 나왔습니다. */}
+          {data && <p className={`${META} font-semibold text-naru-muted`}>{t(c.title)}</p>}
           <h1 className={`${TITLE} font-bold leading-[1.1] tracking-[-0.03em] text-white`}>{data ? mentorTitle(data.mentor.name, locale, data.mentor.nameEn) : t(c.title)}</h1>
           {data?.mentor.field && <p className={`${BODY} text-naru-muted`}>{data.mentor.field}</p>}
           {data && OPS_DAYS.map((d) => {

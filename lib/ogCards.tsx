@@ -99,7 +99,7 @@ export async function renderHomeCard(locale: Locale) {
 
         <FootLine
           left={CATCH[locale]}
-          right={locale === "en" ? "Wherever you study, the same team" : "한국의 대학생과 해외의 한인 학생이 한 팀으로"}
+          right={locale === "en" ? "The plan and the look-back" : "닷새의 계획과 회고"}
         />
       </div>
     ),
@@ -143,7 +143,7 @@ export async function renderNaruCard(locale: Locale) {
 
         <FootLine
           left={TAGLINE[locale]}
-          right={locale === "en" ? "Opening CROSSING SEOUL, December 2026" : "2026년 12월, 크로싱 서울을 엽니다"}
+          right={locale === "en" ? "Started in Singapore, August 2026" : "2026년 8월, 싱가포르에서 시작"}
         />
       </div>
     ),

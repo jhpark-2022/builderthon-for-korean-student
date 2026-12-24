@@ -4,7 +4,7 @@
 // 크로싱 서울 등록 상태 (2026-09-18, Supabase 등록 브리프 2.5). 8월 lib/RegisterContext와
 // 별개이고 인터페이스는 같은 꼴입니다. 홈(app/page.tsx)에 마운트합니다.
 //
-// state는 서버 첫 그림에서 "not_open"으로 시작해 마운트 뒤 registrationState()로 맞춥니다.
+// state는 서버 첫 그림에서 "not_open"(마감 뒤에는 "closed")으로 시작해 마운트 뒤 registrationState()로 맞춥니다.
 // 창이 닫혀 있는 동안(지금) 화면은 그 전과 같습니다. 창이 열리면 CTA 셋(히어로, #december,
 // #join 참가자 카드)이 "등록하기"로 바뀝니다. ?register=1은 마감 전이면 모달을 엽니다(창이 열리기 전에는 미리 보기).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -40,11 +40,15 @@ export function useCrossingRegisterOptional(): Value | null {
   return useContext(Ctx);
 }
 
+// DECIDED 2026-12-25 (docs/past-tense-brief.md): 이미 마감됐으면 서버 첫 그림부터 closed입니다. 그 전에는 not_open으로 시작해
+// 검색 엔진과 느린 폰이 "등록 폼 먼저 보기"와 여는 날짜를 읽었습니다. 마감은 되돌아가지 않으므로 서버와 첫 렌더가 어긋나지 않습니다.
+const firstState = (): RegistrationState => (registrationState(CURRENT_EVENT) === "closed" ? "closed" : "not_open");
+
 export function CrossingRegisterProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [registered, setRegistered] = useState(false);
   const [echo, setEcho] = useState<RegisteredEcho | null>(null);
-  const [state, setState] = useState<RegistrationState>("not_open");
+  const [state, setState] = useState<RegistrationState>(firstState);
   const [ref, setRef] = useState<string | null>(null);
 
   useEffect(() => {

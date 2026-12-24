@@ -21,7 +21,7 @@ const PRIMARY: Record<ButtonTone, string> = {
   // 2026-10-26: 나루 주요 버튼은 블루 면에 흰 글자. 8월 버튼(zero100)은 뉴트럴 밝은 면.
   // DECIDED 2026-11-04 (site-tells A4): 7:3 그라데이션과 호버 shimmer를 걷고 #4F68F5 단색(globals.css .bg-cta).
   naru:
-    "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-cta hover:brightness-110 px-5 py-2 sm:min-h-10 text-center text-body font-bold leading-snug text-[#fff] transition-[background-color,transform] duration-fast active:scale-[0.98] max-sm:w-full sm:px-6",
+    "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control bg-cta hover:brightness-110 px-5 py-2 sm:min-h-10 text-center text-body font-bold leading-snug text-[#fff] transition-[background-color,transform] duration-fast active:scale-[0.98] max-sm:w-full sm:px-6",
 };
 
 // Journey.tsx 히어로 보조 CTA의 문자열 그대로. 톤이 없습니다(무채색).
@@ -34,8 +34,9 @@ const SECONDARY =
 // DECIDED 2026-10-21: 나루 버튼 높이는 실제 px 기준으로 맞추고 8월 팔레트와 기하는 보존합니다.
 // DECIDED 2026-10-26 (사용자: "버튼들 세로가 너무 긴 경우"): 나루 버튼 56/52px → 44px(위아래 10px), 8월 버튼 위아래 12/16 → 10/12px.
 // 같은 날 뒤(압축안, 루트 16px): 버튼 40px(sm부터), 폰은 터치 영역 44px. 좌우 20/24px.
+// DECIDED 2026-12-25 (사용자: "make every proposed edits"): 나루 버튼의 모서리는 알약이 아니라 다른 버튼과 같은 8px(rounded-control, brand 10장).
 const NARU_SECONDARY =
-  "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-naru-surface px-5 py-2 sm:min-h-10 text-center text-body font-semibold leading-snug text-naru-text transition-[background-color,transform] duration-fast active:scale-[0.98] hover:bg-naru-surface-2 sm:px-6";
+  "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border border-white/20 bg-naru-surface px-5 py-2 sm:min-h-10 text-center text-body font-semibold leading-snug text-naru-text transition-[background-color,transform] duration-fast active:scale-[0.98] hover:bg-naru-surface-2 sm:px-6";
 
 const TEXT =
   "inline-flex min-h-[44px] items-center gap-1.5 text-body font-medium text-naru-text underline-offset-4 transition-colors duration-fast active:text-white hover:text-white hover:underline";

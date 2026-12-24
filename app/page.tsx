@@ -23,7 +23,7 @@ import HashForward from "@/components/naru/HashForward";
 // 설명은 이 페이지 머리의 한 줄(이름 풀이, naru.group.name) 그대로입니다. 새 문장을 쓰지 않습니다.
 // title은 absolute입니다. 레이아웃의 template("%s | 나루 NARU")을 타면 이름이 두 번 붙습니다.
 const NARU_OG_DESCRIPTION =
-  "한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다. 크로싱 서울은 나루가 직접 여는 첫 자리입니다.";
+  "한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다. 2026년 8월 싱가포르의 제로백 빌더톤에서 시작했습니다.";
 
 export const metadata: Metadata = {
   title: { absolute: "나루 NARU" },

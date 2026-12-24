@@ -600,6 +600,9 @@ function Landing({
   // 마운트 뒤에 정합니다(시각을 읽는 값이라 서버와 첫 렌더가 같아야 합니다).
   const [preview, setPreview] = useState(false);
   useEffect(() => { setPreview(matchMode && matchWindowState() === "before"); }, [matchMode]);
+  // DECIDED 2026-12-25 (사용자: "make every proposed edits", docs/past-tense-brief.md): 받는 기간이 끝난 /match는 이름과 나라를 묻지 않습니다.
+  // 안내와 8월판(/quiz) 링크만 둡니다. 이미 만든 결과 링크(?r=)는 그대로 열립니다.
+  const ended = matchMode && matchWindowState() === "after";
   const cleanProfile = (p: MatchProfile): MatchProfile => ({
     name: p.name.trim(), country: p.country.trim().toUpperCase(), tracks: p.tracks, ...(p.code ? { code: p.code } : {}),
   });
@@ -654,7 +657,7 @@ function Landing({
       {/* DECIDED 2026-10-26 (사용자: "12월 이벤트의 모든 부분을 새 UI/UX로"): 12월판은 kwan-design 문법. ✦ 알약 라벨과 그라데이션 제목을
           빼고(UI Craft: 제목 위 장식 라벨, 그라데이션 제목) 블루 캡션 한 줄과 흰 제목. 결과 카드의 모델 색(2026-10-09 사용자 결정)은 그대로입니다. */}
       {naru ? (
-        <p className={`mb-3 ${META} font-semibold text-accent`}>{t(ed.ui.eyebrow)}</p>
+        ended ? null : <p className={`mb-3 ${META} font-semibold text-accent`}>{t(ed.ui.eyebrow)}</p>
       ) : (
       <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-1.5 text-body font-semibold uppercase tracking-[0.18em] text-violet-200">
         ✦ {t(ed.ui.eyebrow)}
@@ -666,7 +669,7 @@ function Landing({
         </span>
       </h1>
       <p className={`mx-auto mt-5 max-w-md ${c("text-body", BODY)} leading-relaxed text-white/70`}>
-        {t(ed.ui.subtitle)}
+        {t(ended ? matchCopy.over : ed.ui.subtitle)}
       </p>
       {/* 받기 전의 안내(2026-10-22). 결과 화면의 같은 상자(MatchSave의 preview)와 같은 두 문장, 같은 색입니다. */}
       {preview && (
@@ -676,7 +679,7 @@ function Landing({
         </div>
       )}
       {/* 매칭 모드에서는 8월 로고 줄 자리에 이름과 나라 입력이 섭니다. */}
-      {matchMode ? (
+      {ended ? null : matchMode ? (
         <MatchStartFields t={t} profile={profile} onChange={changeProfile} error={profileError} />
       ) : (
       <div className="mx-auto mt-9 grid w-fit grid-cols-3 place-items-center gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
@@ -690,6 +693,9 @@ function Landing({
       {/* Full-width and 56px tall on a phone, sitting low enough to fall in the
           thumb zone. It was a centred inline pill - reachable on a desktop, a
           stretch on a 6" screen where this is the only thing to press. */}
+      {ended ? (
+        <a href="/quiz" className={`${buttonClass("primary", "naru")} mt-10 w-full max-w-sm justify-center sm:w-auto`}>{t(matchCopy.overCta)}</a>
+      ) : (<>
       <button
         type="button"
         onClick={start}
@@ -702,8 +708,9 @@ function Landing({
         <span aria-hidden className={c("transition-transform duration-fast group-hover:translate-x-1", ARROW_CLASS)}>→</span>
       </button>
       <p className={`mt-5 ${c("text-body", META)} font-medium ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.meta)}</p>
+      </>)}
       {/* 2026-10-22 (UX 점검): 8월판(/quiz)에서 12월의 /match로 가는 글자 링크. 매칭판에는 없습니다. */}
-      {!matchMode && (
+      {!matchMode && matchWindowState() !== "after" && (
         <a href="/match" className={`mt-3 inline-flex min-h-[44px] items-center ${c("text-body", META)} font-semibold text-violet-200 underline decoration-violet-200/40 underline-offset-4 transition hover:text-white`}>
           {t(ed.ui.matchLink)} <span aria-hidden>→</span>
         </a>
@@ -1202,7 +1209,7 @@ function ResultView({
               ref={holdCloseRef}
               type="button"
               onClick={closeHold}
-              className={c("rounded-card border border-white/20 bg-white/10 px-6 py-3 text-body font-bold text-white", `min-h-[44px] rounded-full border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
+              className={c("rounded-card border border-white/20 bg-white/10 px-6 py-3 text-body font-bold text-white", `min-h-[44px] rounded-control border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
             >
               {t(ed.ui.saveImageHoldClose)}
             </button>

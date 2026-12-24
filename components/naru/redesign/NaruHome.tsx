@@ -2,7 +2,7 @@
 
 // DECIDED 2026-11-07 (redesign/crossing 브랜치): 나루 홈(/)의 새 화면. 크로싱 서울(components/crossing/redesign)과 같은 체계입니다.
 // 종이 바탕, 글자 다섯 단(components/shared/redesign.tsx), 본문과 같은 왼쪽 선, 데스크톱에서 문장 단위로 줄 나눔.
-// 데이터와 링크는 data/naru.ts 그대로이고, 한국어 문구만 ./copy.ts에서 덮어씁니다. 그 전 화면은 components/naru/NaruPage.tsx에 그대로 있습니다.
+// 데이터와 링크는 data/naru.ts 그대로이고, 한국어 문구만 ./copy.ts에서 덮어씁니다. 그 전 화면은 git 588ada3의 components/naru/NaruPage.tsx에 있습니다.
 //
 //   #top        인장, 태그라인, 나루 소개
 //   #events     함께한 곳, 함께할 곳(크로싱 서울, #record 8월, 다음)
@@ -15,7 +15,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useLocale } from "@/lib/LocaleContext";
-import { naru, naruLinks } from "@/data/naru";
+import { links } from "@/data/dictionaryCore";
+import { naru, naruLinks, openChatLabels } from "@/data/naru";
+import { trackOpenChat } from "@/lib/openChatCount";
 import { decemberEventLabel, formatDecemberRange, DECEMBER_CITY } from "@/lib/naruDates";
 import MobileChatBar from "@/components/shared/MobileChatBar";
 import ManifestoViewer from "@/components/naru/ManifestoViewer";
@@ -131,7 +133,13 @@ export default function NaruHome() {
               </li>
               <li className={ROW}>
                 <span className={`${BODY} font-bold ${INK}`}>{t(naru.events.nextName)}</span>
-                <p className={`break-keep ${BODY} ${SOFT}`}>{t(C.next)}</p>
+                {/* DECIDED 2026-12-25 (사용자: "make every proposed edits"): 다음 자리를 기다리는 사람이 누를 것 하나. */}
+                <div>
+                  <p className={`break-keep ${BODY} ${SOFT}`}>{t(C.next)}</p>
+                  <a href={links.openChat} target="_blank" rel="noopener noreferrer" onClick={() => trackOpenChat("naru-join")} className={`mt-1 ${LINK}`}>
+                    {t(openChatLabels.december)}<span className="sr-only">{t({ ko: ", 새 창", en: ", opens in a new tab" })}</span>
+                  </a>
+                </div>
               </li>
             </ol>
           </div>
