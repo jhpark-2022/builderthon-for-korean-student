@@ -602,6 +602,7 @@
   나루 버튼의 모서리를 8px로. 어느 페이지에서도 쓰지 않는 컴포넌트 22개를 지움. 근거: brand 5장, 6장, 10장.
 - 검증: tsc, build 통과. 폰(390px)에서 /crossing 길이 약 12,560px에서 9,590px. 360, 390, 1200px 가로 넘침 0.
   같은 날 뒤 사용자("humanizer 활용해줘"): 새로 쓴 문구에서 날마다 되풀이되던 끝맺음과 영어의 같은 첫머리를 풂. 사실은 그대로.
+  배포 뒤: 사이트 대표 주소(NEXT_PUBLIC_SITE_URL)를 naru-crossing-seoul.vercel.app으로(사용자). 공유 카드 그림을 이 배포에서 가져오게. /match에서 빠졌던 카드 그림은 크로싱 서울 카드로.
 - 브리프: docs/past-tense-brief.md
 
 <a id="2026-12-25-scale-tokens"></a>

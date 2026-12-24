@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   other: { "naru:title-en": "CROSSING SEOUL team matching | NARU" },
   // DECIDED 2026-12-25 (docs/past-tense-brief.md): 12월을 열지 않아 매칭도 받지 않습니다. 공유 카드 문구를 물려받지 않고 여기 적습니다.
   description: MATCH_DESCRIPTION,
-  openGraph: { title: "크로싱 서울 팀 매칭", description: MATCH_DESCRIPTION, url: "/match", siteName: "나루 NARU", type: "website", locale: "ko_KR" },
-  twitter: { card: "summary_large_image", title: "크로싱 서울 팀 매칭", description: MATCH_DESCRIPTION },
+  openGraph: { images: ["/crossing/opengraph-image"], title: "크로싱 서울 팀 매칭", description: MATCH_DESCRIPTION, url: "/match", siteName: "나루 NARU", type: "website", locale: "ko_KR" },
+  twitter: { images: ["/crossing/opengraph-image"], card: "summary_large_image", title: "크로싱 서울 팀 매칭", description: MATCH_DESCRIPTION },
   robots: { index: false, follow: false },
 };
 
