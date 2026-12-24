@@ -117,6 +117,7 @@
 | --- | --- | --- | --- |
 | 11-09 | `readme-brief.md` | README를 읽는 사람 셋으로 | 적용 (dc4af93) |
 | 11-23 | `registration-close-brief.md` | 크로싱 서울 등록을 DB와 main에서 닫음 | 적용 |
+| 12-24 | `three-sizes-brief.md` | 사이트 전체 글자 크기 셋, 중요도로 배정, 영어와 한국어 같은 배치 | 적용 |
 | 12-24 | `home-proof-brief.md` | 홈에 8월 사진과 숫자, 첫 화면 버튼, 회사용 목록 접기, 메일 버튼 | 적용 |
 | 12-23 | `december-retro-brief.md` | 열지 않은 12월의 회고, 함께한 곳의 링크와 소개, 지원 내역 | 적용 |
 

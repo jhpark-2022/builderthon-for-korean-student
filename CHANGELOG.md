@@ -8,6 +8,7 @@
 
 ### 2026-12
 
+- [2026-12-24 글자 크기 셋, 로고 링의 점 뺌](#2026-12-24-three-sizes)
 - [2026-12-24 홈에 8월 사진과 숫자](#2026-12-24-home-proof)
 - [2026-12-23 크로싱 히어로 사진 높이, 홈 12월 줄, 폰 점검](#2026-12-23-hero-align)
 - [2026-12-23 Brand Boost, 한인회, KOMOS, 웨이브 링크](#2026-12-23-brandboost)
@@ -590,6 +591,15 @@
 - [2026-06-15 Design-revamp polish cycle](#changelog-june-15-2026)
 
 ---
+
+<a id="2026-12-24-three-sizes"></a>
+## 2026-12-24 글자 크기 셋, 로고 링의 점 뺌
+- 범위: app/globals.css, tailwind.config.ts, components 전체의 크기 클래스, public/naru, brand 10장, CLAUDE.md
+- 한 것: 사용자("only three font sizes only for the whole website", "중요성을 판단하고 그걸 바탕으로"). 1등급 로고 글자와 페이지 이름 62px(폰 36), 2등급 장 제목과 핵심 30px(폰 22), 3등급 나머지 16px.
+  사용자("영어랑 한국어 그 크기와 사이즈들이 바뀌어짐 ... 싫음"): 영문만 제목을 사진 위로 빼던 분기와 영문 전용 크기를 없앰.
+  사용자("양 옆에 점 두개를 빼줘"): 인장 링 양옆의 주황 점 둘을 뺌(화면과 공유 카드). 근거: brand 10장.
+- 검증: 열 페이지 여섯 폭에서 크기 셋 이하, 가로 넘침 0. 데스크톱 제목 위치와 높이가 두 언어에서 같음. tsc, build 통과.
+- 브리프: docs/three-sizes-brief.md
 
 <a id="2026-12-24-home-proof"></a>
 ## 2026-12-24 홈에 8월 사진과 숫자

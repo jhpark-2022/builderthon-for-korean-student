@@ -105,3 +105,4 @@ PNG는 투명 여백을 잘라내고 긴 변을 900px로 맞췄습니다. 마스
 `naru-master-en-v3.svg`는 영문 매니페스토 표지(docs/manifesto-web/en.html)가 씁니다(사용자: "로고도 한국어, 영어마다 달라야지").
 원본 `SVG/naru_01_마스터.svg`에서 한글 "나루"와 그 아래 "N A R U" 두 줄만 `naru-master-en-v3-rev.svg`의
 아웃라인 NARU(남색 #12246B)로 바꿨습니다. 테, 섬, 점, 그라데이션은 원본 그대로입니다.
+- 2026-12-24 (사용자: "양 옆에 점 두개를 빼줘"): 링 양옆의 주황 점 둘을 뺀 정판을 `naru-master-v4-paper.png`, `naru-master-en-v4-paper.svg`로. 화면과 공유 카드가 씁니다. 반전판 `-v3-rev`는 화면에서 쓰지 않아 그대로입니다.

@@ -56,7 +56,7 @@ export default function NaruHome() {
                 인장 크기는 그대로(lg 200px, xl 280px)이고, 1024px 근처에서 둘째 줄이 모자라면 제목 글자만 폭에 맞춰 100px 아래로 줄어듭니다. */}
             <div className="relative lg:flex lg:items-center lg:justify-between lg:gap-8 xl:gap-10">
               <Image
-                src={locale === "en" ? "/naru/naru-master-en-v3-paper.svg" : "/naru/naru-master-v3-paper.png"}
+                src={locale === "en" ? "/naru/naru-master-en-v4-paper.svg" : "/naru/naru-master-v4-paper.png"}
                 alt={t(naru.hero.logoAlt)}
                 width={900}
                 height={900}

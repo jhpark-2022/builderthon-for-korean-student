@@ -112,7 +112,7 @@ export async function renderHomeCard(locale: Locale) {
 // 오른쪽에 마스터 로고(v2). 카드가 폭 500px로 줄어도 약 150px이라 최소 가로 120px를 지킵니다(brand 10장).
 // 가운데 문장은 정의 짧은 판(brand 1장), 영어는 EN 부제입니다. 바닥 오른쪽은 관계 한 문장(brand 6장)의 뒤 절.
 export async function renderNaruCard(locale: Locale) {
-  const [masterSrc, fonts] = await Promise.all([publicPngDataUri("naru/naru-master-v3-paper.png"), loadOgFonts()]);
+  const [masterSrc, fonts] = await Promise.all([publicPngDataUri("naru/naru-master-v4-paper.png"), loadOgFonts()]);
 
   return new ImageResponse(
     (

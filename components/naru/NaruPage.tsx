@@ -78,7 +78,7 @@ export default function NaruPage() {
         <Image
           // 2026-09-29: v2 파일명. 같은 이름으로 덮으면 1년짜리 immutable 캐시에 옛 링이 남습니다(public/naru/README.md).
           // 2026-09-30: v3(링 COLLECTIVE, 아랫줄 of 뺌).
-          src={locale === "en" ? "/naru/naru-master-en-v3-paper.svg" : "/naru/naru-master-v3-paper.png"}
+          src={locale === "en" ? "/naru/naru-master-en-v4-paper.svg" : "/naru/naru-master-v4-paper.png"}
           alt={t(naru.hero.logoAlt)}
           width={900}
           height={900}
