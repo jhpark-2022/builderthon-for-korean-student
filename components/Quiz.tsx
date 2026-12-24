@@ -125,7 +125,7 @@ function markBrokenImage(node: HTMLImageElement | null, fail: () => void) {
 function HeroLogo({ file, alt, emoji }: { file: string; alt: string; emoji: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
-    return <span className="text-2xl leading-none" aria-hidden>{emoji}</span>;
+    return <span className="text-heading leading-none" aria-hidden>{emoji}</span>;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -430,7 +430,7 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
         {/* -my-3 py-3: 터치 면적을 44px로 키우면서 글자 위치는 그대로 둡니다
             (2026-08-17). 그전에는 두 링크 다 높이가 23px이라 손가락으로는
             빗나가기 쉬웠습니다. 아래 '이전' 버튼도 같은 처리입니다. */}
-        <a href={ed.backHref} className={`-my-3 inline-flex min-h-[44px] items-center py-3 ${c("text-sm", BODY)} font-semibold ${c("text-white/60", "text-white/70")} transition hover:text-white`}>
+        <a href={ed.backHref} className={`-my-3 inline-flex min-h-[44px] items-center py-3 ${c("text-body", BODY)} font-semibold ${c("text-white/60", "text-white/70")} transition hover:text-white`}>
           ← {t(ed.ui.back)}
         </a>
         <LocaleToggle />
@@ -450,10 +450,10 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
           <div className="flex flex-1 flex-col pt-4">
             {/* progress */}
             <div className="mb-3 flex items-center justify-between">
-              <button type="button" onClick={goBack} className={`-my-3 inline-flex min-h-[44px] items-center gap-1 py-3 pr-3 ${c("text-sm", BODY)} font-semibold ${c("text-white/50", "text-white/70")} transition hover:text-white/90`}>
+              <button type="button" onClick={goBack} className={`-my-3 inline-flex min-h-[44px] items-center gap-1 py-3 pr-3 ${c("text-body", BODY)} font-semibold ${c("text-white/50", "text-white/70")} transition hover:text-white/90`}>
                 ← {t(ed.ui.prev)}
               </button>
-              <span className={`font-mono ${c("text-sm", BODY)} font-bold text-white`}>
+              <span className={`font-mono ${c("text-body", BODY)} font-bold text-white`}>
                 {index + 1}
                 {/* white/35는 3.14:1이었습니다(접근성 감사 9). */}
                 <span className={c("text-white/55", "text-white/70")}> / {questions.length}</span>
@@ -493,7 +493,7 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
                   exit={reduce ? undefined : { opacity: 0, x: -24 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className={c("mb-4 text-xs font-bold uppercase tracking-[0.2em] text-violet-300", `mb-4 ${META} font-semibold tabular-nums text-naru-muted`)}>
+                  <p className={c("mb-4 text-body font-bold uppercase tracking-[0.2em] text-violet-300", `mb-4 ${META} font-semibold tabular-nums text-naru-muted`)}>
                     {current.id}
                   </p>
                   {/* Focused on every step: the question swaps in place, so a
@@ -504,7 +504,7 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
                   <h2
                     ref={questionRef}
                     tabIndex={-1}
-                    className={c("text-[1.6rem] font-bold leading-snug tracking-tight outline-none sm:text-[1.8rem]", `break-keep ${BODY} font-bold leading-snug tracking-[-0.01em] text-white outline-none`)}
+                    className={c("text-heading font-bold leading-snug tracking-tight outline-none", `break-keep ${BODY} font-bold leading-snug tracking-[-0.01em] text-white outline-none`)}
                   >
                     {t(current.text)}
                   </h2>
@@ -527,12 +527,12 @@ export default function Quiz({ edition = "2026-08", matchMode = false }: { editi
                               : c("border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.07]", "border-white/5 bg-naru-surface-2/60 hover:border-white/20")
                           }`}
                         >
-                          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${c("text-sm", BODY)} font-bold transition ${
+                          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${c("text-body", BODY)} font-bold transition ${
                             isSel ? c("border-violet-400/50 bg-violet-500/20 text-violet-100", "border-accent bg-accent text-naru-ink") : c("border-white/15 bg-white/[0.04] text-white/60", "border-white/10 bg-white/[0.04] text-naru-muted")
                           }`}>
                             {key.toUpperCase()}
                           </span>
-                          <span className={`${c("text-base", BODY)} font-semibold leading-snug ${c("text-white/90", "text-white")}`}>
+                          <span className={`${c("text-body", BODY)} font-semibold leading-snug ${c("text-white/90", "text-white")}`}>
                             {t(opt.label)}
                           </span>
                         </button>
@@ -655,16 +655,16 @@ function Landing({
       {naru ? (
         <p className={`mb-3 ${META} font-semibold text-accent`}>{t(ed.ui.eyebrow)}</p>
       ) : (
-      <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-violet-200">
+      <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-1.5 text-body font-semibold uppercase tracking-[0.18em] text-violet-200">
         ✦ {t(ed.ui.eyebrow)}
       </span>
       )}
-      <h1 className={c("text-[2.6rem] font-black leading-[1.05] tracking-tight sm:text-[3rem]", `break-keep ${TITLE} font-bold leading-[1.15] tracking-[-0.03em] text-white`)}>
+      <h1 className={c("text-title font-black leading-[1.05] tracking-tight", `break-keep text-title font-bold leading-[1.15] tracking-[-0.03em] text-white`)}>
         <span className={c("gradient-text gradient-text--zero100 bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text pb-[0.12em] text-transparent", "")}>
           {t(ed.ui.title)}
         </span>
       </h1>
-      <p className={`mx-auto mt-5 max-w-md ${c("text-base", BODY)} leading-relaxed text-white/70`}>
+      <p className={`mx-auto mt-5 max-w-md ${c("text-body", BODY)} leading-relaxed text-white/70`}>
         {t(ed.ui.subtitle)}
       </p>
       {/* 받기 전의 안내(2026-10-22). 결과 화면의 같은 상자(MatchSave의 preview)와 같은 두 문장, 같은 색입니다. */}
@@ -693,17 +693,17 @@ function Landing({
         type="button"
         onClick={start}
         className={c(
-          "group mt-10 inline-flex min-h-[56px] w-full max-w-sm items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-9 py-4 text-base font-bold text-white shadow-[0_8px_40px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5 sm:w-auto",
+          "group mt-10 inline-flex min-h-[56px] w-full max-w-sm items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-9 py-4 text-body font-bold text-white shadow-[0_8px_40px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5 sm:w-auto",
           `${buttonClass("primary", "naru")} mt-10 w-full max-w-sm justify-center sm:w-auto`,
         )}
       >
         {matchMode && onResume ? t(matchCopy.resume) : t(ed.ui.start)}
         <span aria-hidden className={c("transition-transform duration-300 group-hover:translate-x-1", ARROW_CLASS)}>→</span>
       </button>
-      <p className={`mt-5 ${c("text-xs", META)} font-medium ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.meta)}</p>
+      <p className={`mt-5 ${c("text-body", META)} font-medium ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.meta)}</p>
       {/* 2026-10-22 (UX 점검): 8월판(/quiz)에서 12월의 /match로 가는 글자 링크. 매칭판에는 없습니다. */}
       {!matchMode && (
-        <a href="/match" className={`mt-3 inline-flex min-h-[44px] items-center ${c("text-xs", META)} font-semibold text-violet-200 underline decoration-violet-200/40 underline-offset-4 transition hover:text-white`}>
+        <a href="/match" className={`mt-3 inline-flex min-h-[44px] items-center ${c("text-body", META)} font-semibold text-violet-200 underline decoration-violet-200/40 underline-offset-4 transition hover:text-white`}>
           {t(ed.ui.matchLink)} <span aria-hidden>→</span>
         </a>
       )}
@@ -717,7 +717,7 @@ function Landing({
           initial={reduce ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 ${c("text-xs", META)} font-semibold text-white/70 transition hover:border-white/20 hover:bg-white/[0.09] hover:text-white`}
+          className={`mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 ${c("text-body", META)} font-semibold text-white/70 transition hover:border-white/20 hover:bg-white/[0.09] hover:text-white`}
         >
           <span className="text-white/60">{t(quizLandingHint.lead)}</span>
           <span className={`font-bold ${c("text-violet-200", "text-white")}`}>{t(ownVariantName)}</span>
@@ -901,7 +901,7 @@ function ResultView({
       {naru ? (
         <p className={`mb-4 ${META} font-semibold text-accent`}>{t(ed.ui.resultEyebrow)}</p>
       ) : (
-      <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+      <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-body font-semibold uppercase tracking-[0.18em] text-white/60">
         ✦ {t(ed.ui.resultEyebrow)}
       </span>
       )}
@@ -944,8 +944,8 @@ function ResultView({
               viewport (capped at the original 0.7rem from ~430px up) and the
               tracking only opens up from `sm`, where the card can carry it. */}
           <div className="relative flex items-center justify-between gap-3">
-            <span className={`whitespace-nowrap font-mono ${c("text-[clamp(0.52rem,2.6vw,0.7rem)]", META)} font-bold uppercase tracking-[0.08em] ${c("text-white/60", "text-white/70")} sm:tracking-[0.15em]`}>{t(ed.cardStamp)}</span>
-            <span className={`whitespace-nowrap font-mono ${c("text-[clamp(0.52rem,2.6vw,0.7rem)]", META)} font-bold tracking-wider ${c("text-white/60", "text-white/70")}`}>{result.resultId}</span>
+            <span className={`whitespace-nowrap font-mono ${c("text-body", META)} font-bold uppercase tracking-[0.08em] ${c("text-white/60", "text-white/70")} sm:tracking-[0.15em]`}>{t(ed.cardStamp)}</span>
+            <span className={`whitespace-nowrap font-mono ${c("text-body", META)} font-bold tracking-wider ${c("text-white/60", "text-white/70")}`}>{result.resultId}</span>
           </div>
 
           {/* two columns fill the wide card: identity + gauges on the left,
@@ -957,12 +957,12 @@ function ResultView({
                 <div className="relative shrink-0 self-start sm:self-auto">
                   <div aria-hidden className={`absolute inset-0 rounded-[2rem] bg-gradient-to-br ${data.accent} opacity-60 blur-2xl`} />
                   <div className={`relative flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br ${data.accent} shadow-lg ring-1 ring-white/25 max-sm:h-20 max-sm:w-20 max-sm:rounded-3xl sm:h-32 sm:w-32`}>
-                    <ModelGlyph result={data} imgClass="h-12 w-12 object-contain sm:h-16 sm:w-16" emojiClass="text-4xl leading-none" />
+                    <ModelGlyph result={data} imgClass="h-12 w-12 object-contain sm:h-16 sm:w-16" emojiClass="text-heading leading-none" />
                   </div>
                 </div>
                 <div className="min-w-0">
                   <p className={`${BODY} font-semibold text-white/70`}>{t(ed.ui.youAre)}</p>
-                  <h2 className={`mt-1 break-keep ${TITLE} font-black leading-[1.12] tracking-tight`}>
+                  <h2 className={`mt-1 break-keep text-title font-black leading-[1.12] tracking-tight`}>
                     <span className={`bg-gradient-to-r from-white via-white ${data.accent.split(" ").find((x) => x.startsWith("to-")) ?? "to-white"} bg-clip-text text-transparent`}>{t(variant.name)}</span>
                   </h2>
                   <p className={`mt-2 ${BODY} font-bold text-accent`}>{data.model} {result.resultId}</p>
@@ -1024,19 +1024,19 @@ function ResultView({
             {/* identity + traits */}
             <div>
               <div className={`flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${data.accent} shadow-lg`}>
-                <ModelGlyph result={data} imgClass="h-10 w-10 object-contain" emojiClass="text-4xl leading-none" />
+                <ModelGlyph result={data} imgClass="h-10 w-10 object-contain" emojiClass="text-heading leading-none" />
               </div>
-              <p className={`mt-6 ${c("text-sm", BODY)} font-semibold ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.youAre)}</p>
-              <h2 className={c("mt-1 text-[1.7rem] font-black leading-tight tracking-tight sm:text-[2rem]", `mt-1 break-keep ${TITLE} font-black leading-tight tracking-tight`)}>{t(variant.name)}</h2>
-              <p className={`mt-1 ${c("text-sm", BODY)} font-bold ${c("text-fuchsia-200", "text-accent")}`}>{data.model} {result.resultId}</p>
-              <p className={`mt-4 ${c("text-[15px]", BODY)} font-semibold leading-relaxed text-white/90`}>“{t(data.phrase)}”</p>
-              <p className={`mt-3 ${c("text-sm", BODY)} leading-relaxed ${c("text-white/65", "text-white/75")}`}>{t(data.desc)}</p>
-              <p className={`mt-3 ${c("text-sm", BODY)} italic leading-relaxed ${c("text-white/55", "text-white/70")}`}>{t(variant.line)}</p>
+              <p className={`mt-6 ${c("text-body", BODY)} font-semibold ${c("text-white/55", "text-white/70")}`}>{t(ed.ui.youAre)}</p>
+              <h2 className={c("mt-1 text-title font-black leading-tight tracking-tight", `mt-1 break-keep text-title font-black leading-tight tracking-tight`)}>{t(variant.name)}</h2>
+              <p className={`mt-1 ${c("text-body", BODY)} font-bold ${c("text-fuchsia-200", "text-accent")}`}>{data.model} {result.resultId}</p>
+              <p className={`mt-4 ${c("text-body", BODY)} font-semibold leading-relaxed text-white/90`}>“{t(data.phrase)}”</p>
+              <p className={`mt-3 ${c("text-body", BODY)} leading-relaxed ${c("text-white/65", "text-white/75")}`}>{t(data.desc)}</p>
+              <p className={`mt-3 ${c("text-body", BODY)} italic leading-relaxed ${c("text-white/55", "text-white/70")}`}>{t(variant.line)}</p>
 
               {/* Why this model - the research-backed reason the type maps here. */}
               <div className={`mt-4 rounded-2xl border ${c("border-fuchsia-400/15 bg-fuchsia-500/[0.05]", "border-accent/20 bg-accent/[0.05]")} p-3.5`}>
-                <p className={`${c("text-[0.7rem]", META)} font-bold uppercase tracking-wider ${c("text-fuchsia-200/70", "text-accent")}`}>{t(ed.ui.whyModel)} {data.model}</p>
-                <p className={`mt-1 ${c("text-sm", BODY)} leading-relaxed text-white/75`}>{t(data.whyModel)}</p>
+                <p className={`${c("text-body", META)} font-bold uppercase tracking-wider ${c("text-fuchsia-200/70", "text-accent")}`}>{t(ed.ui.whyModel)} {data.model}</p>
+                <p className={`mt-1 ${c("text-body", BODY)} leading-relaxed text-white/75`}>{t(data.whyModel)}</p>
               </div>
             </div>
 
@@ -1044,12 +1044,12 @@ function ResultView({
             <div className="flex flex-col gap-5">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                  <p className={`${c("text-[0.7rem]", META)} font-bold uppercase tracking-wider text-emerald-300`}>{t(ed.ui.strengthsLabel)}</p>
-                  <p className={`mt-1 ${c("text-sm", BODY)} leading-snug text-white/80`}>{t(data.strengths)}</p>
+                  <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-emerald-300`}>{t(ed.ui.strengthsLabel)}</p>
+                  <p className={`mt-1 ${c("text-body", BODY)} leading-snug text-white/80`}>{t(data.strengths)}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                  <p className={`${c("text-[0.7rem]", META)} font-bold uppercase tracking-wider text-rose-300`}>{t(ed.ui.weaknessLabel)}</p>
-                  <p className={`mt-1 ${c("text-sm", BODY)} leading-snug text-white/80`}>{t(data.weakness)}</p>
+                  <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-rose-300`}>{t(ed.ui.weaknessLabel)}</p>
+                  <p className={`mt-1 ${c("text-body", BODY)} leading-snug text-white/80`}>{t(data.weakness)}</p>
                 </div>
               </div>
 
@@ -1059,14 +1059,14 @@ function ResultView({
                   the taker's own answers. */}
               {result.axes && result.axes.length > 0 && (
                 <div>
-                  <p className={`${c("text-[0.7rem]", META)} font-bold uppercase tracking-wider text-white/60`}>{t(ed.ui.axesLabel)}</p>
+                  <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-white/60`}>{t(ed.ui.axesLabel)}</p>
                   <AxisGauges ed={ed} axes={result.axes} accent={data.accent} t={t} reduce={reduce} />
                 </div>
               )}
 
               <div>
-                <p className={`${c("text-[0.7rem]", META)} font-bold uppercase tracking-wider text-white/60`}>{t(ed.ui.roleLabel)}</p>
-                <span className={`mt-2 inline-flex items-center gap-2 rounded-full border ${c("border-fuchsia-400/30 bg-fuchsia-400/10", "border-accent/40 bg-accent/10")} px-4 py-2 ${c("text-sm", BODY)} font-bold ${c("text-fuchsia-200", "text-accent")}`}>
+                <p className={`${c("text-body", META)} font-bold uppercase tracking-wider text-white/60`}>{t(ed.ui.roleLabel)}</p>
+                <span className={`mt-2 inline-flex items-center gap-2 rounded-full border ${c("border-fuchsia-400/30 bg-fuchsia-400/10", "border-accent/40 bg-accent/10")} px-4 py-2 ${c("text-body", BODY)} font-bold ${c("text-fuchsia-200", "text-accent")}`}>
                   ★ {t(data.role)}
                 </span>
               </div>
@@ -1084,10 +1084,10 @@ function ResultView({
             신청의 일부가 아니라(사용자: "팀 - 전원 현장 편성") 여기서 등록으로 보내지 않습니다. */}
         {!matchMode && returnToRegister && result.axes && result.axes.length > 0 && (
           <div className="mx-auto w-full max-w-xl rounded-[24px] border border-emerald-400/25 bg-emerald-400/[0.06] p-6 text-center">
-            <p className="text-[15px] font-bold leading-relaxed text-white/85">{t(ed.ui.ctaBackToRegisterNote)}</p>
+            <p className="text-body font-bold leading-relaxed text-white/85">{t(ed.ui.ctaBackToRegisterNote)}</p>
             <a
               href="/crossing?register=1&ref=quiz-return"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 text-base font-bold text-white shadow-[0_8px_36px_rgba(16,185,129,0.4)] transition hover:-translate-y-0.5"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(16,185,129,0.4)] transition hover:-translate-y-0.5"
             >
               {t(ed.ui.ctaBackToRegister)}
             </a>
@@ -1107,10 +1107,10 @@ function ResultView({
             켜지지 않지만, 모달 자체는 살아 있어서 그대로 둡니다. */}
         {/* 2026-10-10: 매칭 모드의 폰에서는 이 상자를 뺍니다. 현장에서 팀을 찾는 사람에게 프로그램 안내는 다음 걸음이 아닙니다. */}
         <div className={`mx-auto w-full max-w-xl ${c("rounded-[24px] border border-white/10 bg-white/[0.04] p-6", "card-base rounded-2xl p-[20px] sm:p-[24px]")} text-center ${matchMode ? "max-sm:hidden" : ""}`}>
-          <p className={`${c("text-[15px]", BODY)} font-bold leading-relaxed text-white/85`}>{ctaLead}</p>
+          <p className={`${c("text-body", BODY)} font-bold leading-relaxed text-white/85`}>{ctaLead}</p>
           <a
             href="/crossing#december"
-            className={c("mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-4 text-base font-bold text-white shadow-[0_8px_36px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5", `mt-4 ${NARU_PRIMARY}`)}
+            className={c("mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-4 text-body font-bold text-white shadow-[0_8px_36px_rgba(124,58,237,0.5)] transition hover:-translate-y-0.5", `mt-4 ${NARU_PRIMARY}`)}
           >
             {t(ed.ui.ctaApply)} →
           </a>
@@ -1124,7 +1124,7 @@ function ResultView({
           {/* Why the save matters - the image is the Day 1 matching ticket, not
               just a share graphic. Above the button so it's read before the tap,
               not after. */}
-          <p className={`text-center ${c("text-xs", META)} leading-relaxed ${c("text-violet-100/70", "text-white/70")}`}>
+          <p className={`text-center ${c("text-body", META)} leading-relaxed ${c("text-violet-100/70", "text-white/70")}`}>
             {t(ed.ui.saveImageTicket)}
           </p>
           {/* Save as a 9:16 story image (native share sheet on mobile). */}
@@ -1134,7 +1134,7 @@ function ResultView({
             onClick={saveImage}
             disabled={saving}
             aria-busy={saving}
-            className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-sm font-bold text-white/90 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60", `${NARU_GHOST} disabled:cursor-not-allowed disabled:opacity-60`)}
+            className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-body font-bold text-white/90 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60", `${NARU_GHOST} disabled:cursor-not-allowed disabled:opacity-60`)}
           >
             {saving ? (
               <>
@@ -1154,7 +1154,7 @@ function ResultView({
             <button
               type="button"
               onClick={onRetake}
-              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_30px_rgba(124,58,237,0.45)] transition hover:-translate-y-0.5", NARU_PRIMARY)}
+              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-body font-bold text-white shadow-[0_8px_30px_rgba(124,58,237,0.45)] transition hover:-translate-y-0.5", NARU_PRIMARY)}
             >
               {naru ? "" : "✦ "}{t(ed.ui.retakeViral)}
             </button>
@@ -1162,7 +1162,7 @@ function ResultView({
             <button
               type="button"
               onClick={onRetake}
-              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white/90 transition hover:bg-white/10", NARU_GHOST)}
+              className={c("inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-body font-bold text-white/90 transition hover:bg-white/10", NARU_GHOST)}
             >
               ↻ {t(ed.ui.retake)}
             </button>
@@ -1188,7 +1188,7 @@ function ResultView({
             transition={{ duration: reduce ? 0 : 0.2 }}
             className="ink-scope fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-black/90 px-6 py-8"
           >
-            <p className={`text-center ${c("text-sm", BODY)} font-semibold text-white/90`}>
+            <p className={`text-center ${c("text-body", BODY)} font-semibold text-white/90`}>
               {t(ed.ui.saveImageHold)}
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1201,7 +1201,7 @@ function ResultView({
               ref={holdCloseRef}
               type="button"
               onClick={closeHold}
-              className={c("rounded-2xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white", `min-h-[44px] rounded-full border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
+              className={c("rounded-2xl border border-white/20 bg-white/10 px-6 py-3 text-body font-bold text-white", `min-h-[44px] rounded-full border border-white/20 bg-white/10 px-6 py-3 ${BODY} font-bold text-white`)}
             >
               {t(ed.ui.saveImageHoldClose)}
             </button>
@@ -1220,7 +1220,7 @@ function ResultView({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className={`fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-naru-surface px-5 py-3 ${c("text-sm", BODY)} font-semibold text-white shadow-xl`}
+            className={`fixed bottom-8 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-naru-surface px-5 py-3 ${c("text-body", BODY)} font-semibold text-white shadow-xl`}
           >
             {toast}
           </motion.div>
@@ -1454,10 +1454,10 @@ function DreamTeammates({
       aria-label={t(ed.ui.matchTitle)}
     >
       <div className="mb-4 text-center">
-        <p className={c("text-[0.7rem] font-bold uppercase tracking-[0.18em] text-fuchsia-200", `${META} font-semibold text-accent`)}>
+        <p className={c("text-body font-bold uppercase tracking-[0.18em] text-fuchsia-200", `${META} font-semibold text-accent`)}>
           {naru ? "" : "✦ "}{t(ed.ui.matchTitle)}
         </p>
-        <p className={`mx-auto mt-1.5 max-w-md ${c("text-sm", BODY)} leading-relaxed ${c("text-white/60", "text-white/70")}`}>{t(ed.ui.matchSub)}</p>
+        <p className={`mx-auto mt-1.5 max-w-md ${c("text-body", BODY)} leading-relaxed ${c("text-white/60", "text-white/70")}`}>{t(ed.ui.matchSub)}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -1471,20 +1471,20 @@ function DreamTeammates({
             >
               <div className="flex items-center gap-3">
                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${mate.accent} shadow-lg`}>
-                  <ModelGlyph result={mate} imgClass="h-6 w-6 object-contain" emojiClass="text-2xl leading-none" />
+                  <ModelGlyph result={mate} imgClass="h-6 w-6 object-contain" emojiClass="text-heading leading-none" />
                 </div>
                 <div className="min-w-0">
-                  <p className={`truncate ${c("text-base", BODY)} font-black leading-tight`}>{mate.model}</p>
-                  <p className={`${c("text-xs", META)} font-bold ${c("text-fuchsia-200/80", "text-accent")}`}>{mate.mbti}</p>
+                  <p className={`truncate ${c("text-body", BODY)} font-black leading-tight`}>{mate.model}</p>
+                  <p className={`${c("text-body", META)} font-bold ${c("text-fuchsia-200/80", "text-accent")}`}>{mate.mbti}</p>
                 </div>
               </div>
 
-              <p className={`mt-4 ${c("text-[15px]", BODY)} font-semibold leading-relaxed ${c("text-white/90", "text-white/85")} ${c("", "max-sm:hidden")}`}>“{t(mate.phrase)}”</p>
-              <p className={`${c("mt-2.5", "mt-3 sm:mt-2.5")} ${c("text-sm", BODY)} leading-relaxed text-white/70`}>{t(why)}</p>
+              <p className={`mt-4 ${c("text-body", BODY)} font-semibold leading-relaxed ${c("text-white/90", "text-white/85")} ${c("", "max-sm:hidden")}`}>“{t(mate.phrase)}”</p>
+              <p className={`${c("mt-2.5", "mt-3 sm:mt-2.5")} ${c("text-body", BODY)} leading-relaxed text-white/70`}>{t(why)}</p>
 
               <div className="mt-auto pt-4">
-                <p className={`${c("text-[0.65rem]", META)} font-bold uppercase tracking-wider ${c("text-white/55", "text-white/70 max-sm:hidden")}`}>{t(ed.ui.matchRoleLabel)}</p>
-                <span className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full border ${c("border-fuchsia-400/25 bg-fuchsia-400/[0.08]", "border-accent/40 bg-accent/10")} px-3 py-1.5 ${c("text-xs", META)} font-bold ${c("text-fuchsia-100", "text-accent")}`}>
+                <p className={`${c("text-body", META)} font-bold uppercase tracking-wider ${c("text-white/55", "text-white/70 max-sm:hidden")}`}>{t(ed.ui.matchRoleLabel)}</p>
+                <span className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full border ${c("border-fuchsia-400/25 bg-fuchsia-400/[0.08]", "border-accent/40 bg-accent/10")} px-3 py-1.5 ${c("text-body", META)} font-bold ${c("text-fuchsia-100", "text-accent")}`}>
                   ★ {t(mate.role)}
                 </span>
               </div>
@@ -1557,7 +1557,7 @@ function AxisGaugeRow({
   const naru = true || ed.tone === "naru";
   const bar = (
     <>
-      <span className="w-11 shrink-0 text-right text-xs font-bold text-white/85">{t(axisMeta[axis.winner])}</span>
+      <span className="w-11 shrink-0 text-right text-body font-bold text-white/85">{t(axisMeta[axis.winner])}</span>
       <div className={`relative ${naru ? "h-2.5" : "h-2"} flex-1 overflow-hidden rounded-full bg-white/10`}>
         <motion.div
           className={`h-full rounded-full bg-gradient-to-r ${accent}`}
@@ -1566,9 +1566,9 @@ function AxisGaugeRow({
           transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1], delay: reduce ? 0 : 0.15 + order * 0.08 }}
         />
       </div>
-      <span className="w-9 shrink-0 text-right font-mono text-xs font-bold tabular-nums text-white/85">{axis.pct}%</span>
+      <span className="w-9 shrink-0 text-right font-mono text-body font-bold tabular-nums text-white/85">{axis.pct}%</span>
       {/* DECIDED 2026-10-21: 진 쪽 이름은 8월판 white/55, 나루 META white/70으로 읽습니다. */}
-      <span className={`w-11 shrink-0 text-xs font-medium ${naru ? "text-white/70" : "text-white/55"}`}>{t(axisMeta[axis.loser])}</span>
+      <span className={`w-11 shrink-0 text-body font-medium ${naru ? "text-white/70" : "text-white/55"}`}>{t(axisMeta[axis.loser])}</span>
     </>
   );
 
@@ -1605,7 +1605,7 @@ function AxisGaugeRow({
             transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className={`${naru ? "mb-[9px] mt-[8px] border-l border-white/15 pl-3 sm:ml-[3.375rem]" : "px-1 pb-2 pt-0.5"} ${naru ? META : "text-[13px]"} leading-relaxed ${naru ? "text-white/70" : "text-white/65"}`}>{t(explanation)}</p>
+            <p className={`${naru ? "mb-[9px] mt-[8px] border-l border-white/15 pl-3 sm:ml-[3.375rem]" : "px-1 pb-2 pt-0.5"} ${naru ? META : "text-body"} leading-relaxed ${naru ? "text-white/70" : "text-white/65"}`}>{t(explanation)}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -1646,7 +1646,7 @@ function Analyzing({ t, reduce, naru }: { t: (p: { ko: string; en: string }) => 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className={`${naru ? BODY : "text-lg"} font-bold text-white`}
+            className={`${naru ? BODY : "text-body"} font-bold text-white`}
           >
             {t(messages[step])}
           </motion.p>

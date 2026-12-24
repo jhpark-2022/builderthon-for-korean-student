@@ -10,6 +10,8 @@ const config: Config = {
   // DECIDED 2026-10-20 (hwang 브리프 3.3, 시각 브리프 3.5): hover: 변형을 (hover: hover) 미디어 안에서만 만듭니다. 폰에서 누른 뒤 호버 모양이 남지 않게.
   future: { hoverOnlyWhenSupported: true },
   theme: {
+    // DECIDED 2026-12-24 (사용자: "only three font sizes only for the whole website"): 크기는 셋뿐이고 기본 단계(text-xs, text-sm ...)는 없습니다.
+    fontSize: { title: "var(--fs-title)", heading: "var(--fs-heading)", body: "var(--fs-body)" },
     extend: {
       fontFamily: {
         // DECIDED 2026-11-05 (사이트 점검, 실측: 불러온 웹 서체 0개): next/font가 만든 --font-pretendard를 먼저 읽습니다.

@@ -167,20 +167,20 @@ export default function PartnerModal({
             {/* overscroll-contain: a flick that hits either end stays here
                 instead of scrolling the page behind the modal. */}
             <div className="overflow-y-auto overscroll-contain px-7 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-10 sm:py-9">
-              <p className="pr-12 text-xs font-semibold text-white/60">
+              <p className="pr-12 text-body font-semibold text-white/60">
                 {t(dict.modal.companyAbout)}
               </p>
 
               <div className="mt-3 flex flex-wrap items-center gap-3 pr-12">
                 <h3
                   id="partner-modal-title"
-                  className="text-[26px] font-bold leading-tight text-white sm:text-[30px]"
+                  className="text-heading font-bold leading-tight text-white"
                 >
                   {partner.name}
                 </h3>
               </div>
 
-              <p className="mt-6 text-[15px] leading-7 text-white/75 sm:text-base sm:leading-8">
+              <p className="mt-6 text-body leading-7 text-white/75 sm:leading-8">
                 {t(partner.desc)}
               </p>
 
@@ -189,7 +189,7 @@ export default function PartnerModal({
                   href={partner.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+                  className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-body font-semibold text-white/80 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
                 >
                   {t(dict.modal.companySite)} <span aria-hidden>↗</span>
                 </a>
@@ -197,7 +197,7 @@ export default function PartnerModal({
 
               {partner.articles && partner.articles.length > 0 && (
                 <div className="mt-7 border-t border-white/10 pt-5">
-                  <p className="text-xs font-semibold text-white/50">
+                  <p className="text-body font-semibold text-white/50">
                     {t(dict.modal.inTheNews)}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export default function PartnerModal({
                         href={a.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-[13px] font-medium text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-body font-medium text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
                       >
                         {t(a.label)} <span aria-hidden className="text-white/55">↗</span>
                       </a>

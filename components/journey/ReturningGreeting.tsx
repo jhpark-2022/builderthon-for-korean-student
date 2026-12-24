@@ -28,7 +28,7 @@ import { loadOwnResult, type OwnResult } from "@/lib/quizResult";
 function GreetingGlyph({ logo, emoji, model }: { logo: string; emoji: string; model: string }) {
   const [failed, setFailed] = useState(false);
   if (!logo || failed) {
-    return <span className="text-base leading-none" aria-hidden>{emoji}</span>;
+    return <span className="text-body leading-none" aria-hidden>{emoji}</span>;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -80,7 +80,7 @@ export default function ReturningGreeting({ compact = false }: { compact?: boole
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06]">
           <GreetingGlyph logo={data.logo} emoji={data.emoji} model={data.model} />
         </span>
-        <span className="whitespace-nowrap text-sm font-semibold text-white">
+        <span className="whitespace-nowrap text-body font-semibold text-white">
           {nameOnly} <span aria-hidden className="text-violet-200/80 transition group-hover:text-violet-100">👋</span>
         </span>
       </a>
@@ -102,8 +102,8 @@ export default function ReturningGreeting({ compact = false }: { compact?: boole
           <GreetingGlyph logo={data.logo} emoji={data.emoji} model={data.model} />
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="text-sm font-bold text-white">{lead}</span>
-          <span className="text-xs font-semibold text-violet-200/80 transition group-hover:text-violet-100">
+          <span className="text-body font-bold text-white">{lead}</span>
+          <span className="text-body font-semibold text-violet-200/80 transition group-hover:text-violet-100">
             {sub}
           </span>
         </span>

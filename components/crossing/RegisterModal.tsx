@@ -57,7 +57,7 @@ const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]):not([t
 // 2026-10-08: 입력칸과 제목의 크기. BODY의 sm 값(18px)을 폰에서도 그대로 씁니다. iOS Safari와 카카오톡 인앱 브라우저는
 // 16px보다 작은 입력칸에 포커스가 가면 화면을 확대하는데, BODY는 폰에서 15.75px입니다. 새 크기가 아니고(BODY가 이미
 // 쓰는 값), 이 폼은 TITLE을 쓰지 않으므로 한 화면의 크기는 폰에서 셋(18, 15.75, 13.5), 데스크톱에서 둘(18, 13.5)입니다.
-const LARGE = "text-base";
+const LARGE = "text-body";
 // 테두리 white/45는 면 위에서 3:1을 넘고(1.4.11), 자리표시 글자 white/55는 6:1입니다(1.4.3). 그 전의 /12와 /35는 못 넘었습니다.
 // DECIDED 2026-10-21: 신청 폼은 라벨-입력, 도움말-오류 8px, 필드 사이는 24px로 맞춥니다.
 // DECIDED 2026-10-26 (사용자: "12월 이벤트의 모든 부분을 새 UI/UX로"): kwan-design 문법. 입력칸은 44px, 옅은 테두리, 올라온 면(naru-surface-2),
@@ -395,7 +395,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
                 완료 화면에서는 제목이 본문 안에 있어 이 줄에는 닫기 버튼만 남습니다. */}
             <div className="flex shrink-0 items-center justify-between gap-3 px-[27px] pb-[13.5px] pt-[18px] sm:px-[40.5px] sm:pt-[27px]">
               {status === "success" ? <span /> : (
-                <h3 id="crossing-register-title" className="break-keep text-[1.5rem] font-bold leading-tight text-white sm:text-[1.75rem]">{t(preview && !closed ? copy.previewTitle : copy.title)}</h3>
+                <h3 id="crossing-register-title" className="break-keep text-heading font-bold leading-tight text-white">{t(preview && !closed ? copy.previewTitle : copy.title)}</h3>
               )}
               <button ref={closeRef} type="button" onClick={onClose} aria-label={t(copy.close)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-naru-surface text-white/85 transition hover:border-white/45 hover:text-white active:scale-95">
                 <svg aria-hidden width="16" height="16" viewBox="0 0 15 15" fill="none"><path d="M1 1l13 13M14 1L1 14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
@@ -407,7 +407,7 @@ export default function RegisterModal({ open, onClose, onRegistered, refSource, 
                   <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-accent/40 bg-accent/10">
                     <svg aria-hidden width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><path d="M4 12.5l5 5L20 6.5" /></svg>
                   </span>
-                  <h3 ref={successRef} tabIndex={-1} id="crossing-register-title" className="mt-6 text-[1.5rem] font-bold leading-tight text-white focus:outline-none sm:text-[1.75rem]">{t(copy.successTitle)}</h3>
+                  <h3 ref={successRef} tabIndex={-1} id="crossing-register-title" className="mt-6 text-heading font-bold leading-tight text-white focus:outline-none">{t(copy.successTitle)}</h3>
                   {/* DECIDED 2026-11-02 (브리프 O2): 보낸 이름, 카카오톡 ID, 이메일을 그대로 되비칩니다. 오타를 잡을 곳이 이 화면 하나입니다.
                       예전 done 값("1")으로 열려 되비칠 값이 없으면 그리지 않습니다. 아래 한 줄은 고치는 길과 다시 보냈을 때 일어나는 일(O1). */}
                   {echo?.email && (

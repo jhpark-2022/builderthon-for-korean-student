@@ -47,7 +47,7 @@ export function AugustEyebrow({ children, color = "violet", className = "" }: { 
   return (
     // DECIDED 2026-10-22 (사용자: 10/19 피드백을 8월 페이지에도): 홈의 Eyebrow와 같은 모양입니다. 알약, 대문자, 넓은 자간, 면을 걷고
     // 글자색 하나만 남깁니다(hwang 감사 W1, W4). 8월의 cyan, emerald는 무채색으로, violet은 accent로 모았습니다.
-    <span className={`mb-4 inline-flex items-center gap-2 text-[0.8125rem] font-bold ${AUG_TEXT[color]} ${className}`}>
+    <span className={`mb-4 inline-flex items-center gap-2 text-body font-bold ${AUG_TEXT[color]} ${className}`}>
       {children}
     </span>
   );
@@ -65,5 +65,5 @@ const EYEBROW_TEXT = {
   orange: "text-[#F2B183]",
 } as const;
 export default function Eyebrow({ children, color = "purple", className = "" }: { children: React.ReactNode; color?: keyof typeof EYEBROW_TEXT; className?: string }) {
-  return <span className={`mb-4 inline-flex items-center gap-2 text-[0.8125rem] font-bold ${EYEBROW_TEXT[color]} ${className}`}>{children}</span>;
+  return <span className={`mb-4 inline-flex items-center gap-2 text-body font-bold ${EYEBROW_TEXT[color]} ${className}`}>{children}</span>;
 }

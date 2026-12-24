@@ -20,7 +20,7 @@ import { decemberEventLabel, formatDecemberRange, DECEMBER_CITY } from "@/lib/na
 import MobileChatBar from "@/components/shared/MobileChatBar";
 import ManifestoViewer from "@/components/naru/ManifestoViewer";
 import { SiteFooter } from "@/components/home/shared";
-import { DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, BTN_GHOST, LINK, Lines } from "@/components/shared/redesign";
+import { DISPLAY, TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, BTN_GHOST, LINK, Lines } from "@/components/shared/redesign";
 import MediaSection from "@/components/shared/MediaSection";
 import { copy as C } from "./copy";
 import { retro } from "@/components/crossing/redesign/retroCopy";
@@ -64,13 +64,13 @@ export default function NaruHome() {
                 priority
                 className="absolute right-0 top-0 block h-auto w-[120px] sm:w-[200px] lg:static lg:order-2 lg:shrink-0 xl:w-[280px]"
               />
-              <h1 id="naru-title" className={`relative z-10 break-keep pt-[136px] sm:pt-[216px] lg:min-w-0 lg:pt-0 ${DISPLAY} ${locale === "en" ? "lg:text-[5rem]" : "lg:text-[min(6.25rem,calc((100vw-320px)/8.2))] xl:text-[min(6.25rem,calc((min(100vw,75rem)-400px)/8.3))]"} ${NAVY}`}>
+              <h1 id="naru-title" className={`relative z-10 break-keep pt-[136px] sm:pt-[216px] lg:min-w-0 lg:pt-0 ${DISPLAY} ${NAVY}`}>
                 <span className="block">{t(naru.hero.titleLine1)}</span>{" "}
                 <span className="block text-[#845185]">{t(naru.hero.titleLine2)}</span>
               </h1>
             </div>
             <div className="relative z-10 mt-12 lg:mt-[60px]">
-              <p className={`break-keep ${HEADING} ${INK}`}><Lines text={t(C.groupIntro)} /></p>
+              <p className={`break-keep ${LEAD} ${INK}`}><Lines text={t(C.groupIntro)} /></p>
               {/* DECIDED 2026-12-24 (사용자: "make every proposed edits", docs/home-proof-brief.md B): 첫 화면에 행동 하나. 12월이 끝나 나루가 보여 줄 첫 무대는 8월 기록입니다. */}
               <div className="mt-8">
                 <Link href={naruLinks.archive} onClick={() => track("naru_cta", { src: "home-hero", to: "archive" })} className={`${BTN_PRIMARY} w-full sm:w-auto`}>{t(C.recordCta)}</Link>
@@ -117,7 +117,7 @@ export default function NaruHome() {
                     <dl className={`border-t ${RULE}`}>
                       {aug.numbers.map((n) => (
                         <div key={n.value.en} className={`grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 border-b ${RULE} py-3`}>
-                          <dt className={`${HEADING} tabular-nums ${NAVY}`}>{t(n.value)}</dt>
+                          <dt className={`${LEAD} tabular-nums ${NAVY}`}>{t(n.value)}</dt>
                           <dd className={`break-keep ${BODY} ${INK}`}>
                             {t(n.label)}
                             {"note" in n && n.note && <span className={`block ${META} ${SOFT}`}>{t(n.note)}</span>}
@@ -145,7 +145,7 @@ export default function NaruHome() {
               {naru.why.cores.map((core, i) => (
                 <li key={core.index} className={`grid gap-5 border-b ${RULE} py-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12 lg:py-7`}>
                   <div>
-                    <h3 className={`break-keep ${HEADING} ${INK}`}>{t(C.coreTitles[i])}</h3>
+                    <h3 className={`break-keep ${LEAD} ${INK}`}>{t(C.coreTitles[i])}</h3>
                     <p className={`mt-3 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.coreLines[i])} /></p>
                   </div>
                   <dl className="rounded-xl bg-[#F6F4EE] px-5 py-4 lg:self-start">

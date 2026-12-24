@@ -21,11 +21,11 @@ export default function ToolHeader() {
         style={{ paddingLeft: "calc(env(safe-area-inset-left, 0px) + 20px)", paddingRight: "calc(env(safe-area-inset-right, 0px) + 20px)" }}
       >
         <a href="/crossing" className="-my-1 flex min-h-[44px] shrink-0 items-center py-1 leading-none">
-          <span lang={en ? "en" : undefined} className={`whitespace-nowrap pb-[0.08em] font-black tracking-[-0.02em] text-white ${en ? "text-sm sm:text-xl xl:text-2xl" : "text-xl sm:text-2xl xl:text-3xl"}`}>
+          <span lang={en ? "en" : undefined} className={`whitespace-nowrap pb-[0.08em] font-black tracking-[-0.02em] text-white text-heading`}>
             {decemberEventLabel(locale)}
           </span>
         </a>
-        <LocaleToggle className="h-9 !min-h-0 !py-0 xl:text-sm" />
+        <LocaleToggle className="h-9 !min-h-0 !py-0 text-body" />
       </div>
     </header>
   );

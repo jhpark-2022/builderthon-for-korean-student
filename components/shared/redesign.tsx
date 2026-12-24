@@ -1,10 +1,15 @@
 // DECIDED 2026-11-07 (redesign/crossing 브랜치): 세 페이지(나루 홈, 크로싱 서울, 8월 기록)가 같이 쓰는 글자 단과 부품.
-// 정보 위계를 글자 크기로 드러내는 다섯 단이고, 한 화면 안에서는 넷까지만 씁니다.
-export const DISPLAY = "text-[3.25rem] sm:text-[4.5rem] lg:text-[6.25rem] font-black leading-[0.95] tracking-[-0.04em]";
-export const TITLE = "text-[1.875rem] sm:text-[2.25rem] lg:text-[2.75rem] font-bold leading-[1.18] tracking-[-0.03em]";
-export const HEADING = "text-[1.25rem] lg:text-[1.5rem] font-bold leading-[1.4] tracking-[-0.02em]";
-export const BODY = "text-[1.0625rem] leading-[1.6]";
-export const META = "text-[0.9375rem] leading-[1.55]";
+// DECIDED 2026-12-24 (사용자: "only three font sizes only for the whole website"): 크기는 셋뿐입니다. 값은 app/globals.css의
+// --fs-title, --fs-heading, --fs-body이고 Tailwind에도 이 셋(text-title, text-heading, text-body)만 있습니다.
+// 크기는 중요도로 정합니다(같은 날 사용자). 1등급 DISPLAY: 로고 글자와 페이지 이름, 한 페이지에 하나.
+// 2등급 TITLE(장 제목)과 LEAD(히어로 문장, 코어 둘, 단계 이름, 숫자): 같은 크기. 3등급 HEADING(항목 이름), BODY, META: 같은 크기이고
+// HEADING은 굵기로만 구분합니다. 두 언어, 모든 페이지가 같은 값입니다.
+export const DISPLAY = "text-title font-black leading-[1.08] tracking-[-0.04em]";
+export const TITLE = "text-heading font-bold leading-[1.25] tracking-[-0.03em]";
+export const LEAD = "text-heading font-bold leading-[1.35] tracking-[-0.025em]";
+export const HEADING = "text-body font-bold leading-[1.5] tracking-[-0.01em]";
+export const BODY = "text-body leading-[1.6]";
+export const META = "text-body leading-[1.5]";
 
 export const INK = "text-naru-text";
 export const SOFT = "text-naru-muted";
@@ -12,7 +17,7 @@ export const NAVY = "text-naru-navy";
 export const RULE = "border-[#E3E0D8]";
 export const FRAME = "mx-auto w-full max-w-[75rem] px-5 sm:px-8 lg:px-10";
 
-export const BTN = "inline-flex min-h-[48px] items-center justify-center rounded-[10px] px-6 text-[1.0625rem] font-bold transition-[background-color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
+export const BTN = "inline-flex min-h-[48px] items-center justify-center rounded-[10px] px-6 text-body font-bold transition-[background-color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
 export const BTN_PRIMARY = `${BTN} bg-naru-navy text-[#fff] hover:bg-[#1D338A]`;
 // DECIDED 2026-11-15 (naru.community 판): 고스트 버튼은 흰 면 없이 바탕 그대로.
 export const BTN_GHOST = `${BTN} border ${RULE} bg-transparent ${INK} hover:border-naru-navy/40`;

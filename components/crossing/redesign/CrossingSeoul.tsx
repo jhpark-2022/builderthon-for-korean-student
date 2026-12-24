@@ -47,11 +47,11 @@ import { copy as C } from "./copy";
 import { partnerInfo } from "@/data/partnerInfo";
 import RetroDecember, { RetroNotice } from "./RetroDecember";
 import {
-  DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN, BTN_GHOST, LINK, Lines, formatDotRange,
+  DISPLAY, TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN, BTN_GHOST, LINK, Lines, formatDotRange,
 } from "@/components/shared/redesign";
 
 /** 히어로와 등록 블록의 버튼은 한 단 큽니다(56px). */
-const BTN_BIG = "!min-h-[56px] !rounded-[12px] px-8 !text-[1.125rem]";
+const BTN_BIG = "!min-h-[56px] !rounded-[12px] px-8 !text-body";
 const BTN_LOCKED = `${BTN} w-full cursor-not-allowed gap-2 border border-dashed ${RULE} bg-transparent ${SOFT}`;
 const SPONSOR_MAIL = naruLinks.contact;
 
@@ -418,7 +418,7 @@ export default function CrossingSeoul() {
           src={src}
           label={regState === "open" ? openChatLabels.join : openChatLabels.december}
           variant={regState === "open" ? "secondary" : "hero"}
-          className="!min-h-[56px] !rounded-[12px] !px-8 !text-[1.125rem] max-sm:w-full"
+          className="!min-h-[56px] !rounded-[12px] !px-8 !text-body max-sm:w-full"
         />
       )}
       {regState === "not_open" && (
@@ -438,7 +438,6 @@ export default function CrossingSeoul() {
 
   const timetable = d.stages[1].timetableCta;
 
-  const sideBySide = locale !== "en";
   const heroHeading = (
     <>
       <p className={`${HEADING} tabular-nums ${INK}`}>{formatDotRange(DECEMBER_STARTS_AT, DECEMBER_ENDS_AT)}, {DECEMBER_CITY[locale === "en" ? "en" : "ko"]}</p>
@@ -457,14 +456,12 @@ export default function CrossingSeoul() {
             {/* DECIDED 2026-12-23 (사용자: "12월은 클릭하면 먼저 뜨는걸로", 이어서 "회고를 아래로, 그리고 너무 양이 많음"): 맨 위에는 열지 않았다는 한 줄과
                 회고 링크만, 회고는 페이지 맨 아래(#retro)입니다. 브리프: docs/december-retro-brief.md */}
             <div className="mb-8 lg:mb-10"><RetroNotice /></div>
-            {/* DECIDED 2026-12-23 (사용자, 스크린숏: "좀 높이가 맞았으면 좋겠는데"): 한국어 데스크톱에서는 날짜와 워드마크를 왼쪽 칸 안에 넣어
-                사진 위끝이 날짜 줄과 맞습니다(-mt-16로 당기던 것을 대신함). 영문 워드마크는 칸보다 넓어 그대로 위에 둡니다. */}
-            {!sideBySide && heroHeading}
-
-            <div className={`grid gap-8 lg:grid-cols-12 lg:gap-12 ${sideBySide ? "mt-0" : "mt-6 lg:mt-8"}`}>
-              <div className="lg:col-span-6">
-                {sideBySide && heroHeading}
-                <p className={`break-keep ${HEADING} ${INK} ${sideBySide ? "mt-6 lg:mt-8" : ""}`}>
+            {/* DECIDED 2026-12-23 (사용자, 스크린숏: "좀 높이가 맞았으면 좋겠는데"): 날짜와 워드마크를 왼쪽 칸 안에 넣어 사진 위끝이 날짜 줄과 맞습니다.
+                DECIDED 2026-12-24 (사용자: "영어랑 한국어 그 크기와 사이즈들이 바뀌어짐 ... 싫음"): 영문만 제목을 위로 빼던 분기를 없앴습니다. 두 언어가 같은 배치입니다. */}
+            <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12`}>
+              <div>
+                {heroHeading}
+                <p className={`break-keep ${LEAD} ${INK} mt-6 lg:mt-8`}>
                   <span className="block">{t(hero.catch)}</span>
                   <span className="block"><Lines text={t(C.catchAnswer)} /></span>
                 </p>
@@ -475,7 +472,7 @@ export default function CrossingSeoul() {
               </div>
 
               {photos.length > 0 && (
-                <figure className="lg:col-span-6 lg:pt-1.5">
+                <figure className="lg:pt-1">
                   <button
                     type="button"
                     aria-haspopup="dialog"
@@ -574,7 +571,7 @@ export default function CrossingSeoul() {
                       )}
                     </div>
                     <div className="mt-3 min-w-0 lg:mt-0 lg:pl-10">
-                      <TypeHeading text={t(s.title)} className={`break-keep ${HEADING} ${INK}`} />
+                      <TypeHeading text={t(s.title)} className={`break-keep ${LEAD} ${INK}`} />
                       <p className={`mt-2 max-w-[42rem] break-keep ${BODY} ${SOFT} lg:max-w-none`}><Lines text={t(C.line[s.dayOffset] ?? s.line)} /></p>
                       {hasDetail && (
                         <DetailList>

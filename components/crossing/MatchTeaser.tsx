@@ -34,7 +34,7 @@ export default function MatchTeaser() {
           <span className={`-ml-2 flex h-9 items-center rounded-full border border-white/15 bg-naru-surface-2 px-2.5 ${META} font-semibold text-naru-muted`}>+{16 - SHOWN}</span>
         </div>
         <p className={`mt-4 ${META} font-semibold tracking-wide text-naru-muted`}>{t(copy.nextLabel)}</p>
-        <p className="mt-1 break-keep text-base font-extrabold leading-snug text-naru-navy">{t(copy.nextTitle)}</p>
+        <p className="mt-1 break-keep text-body font-extrabold leading-snug text-naru-navy">{t(copy.nextTitle)}</p>
         <p className={`mt-2 break-keep ${META} leading-relaxed text-naru-muted`}>{t(copy.nextBody)}</p>
         <a href="/match" onClick={() => track("match_click", { src: "naru-register-success" })} className={`${buttonClass("primary", "naru")} mt-4 w-full justify-center`}>
           {t(copy.nextCta)}<span aria-hidden className="ml-1.5">→</span>

@@ -776,7 +776,7 @@ export default function NaruHome() {
             {/* DECIDED 2026-10-11 (사용자, 스크린숏: "좀 더 로고가 크면 좋겠어", 이어서 "둘다 사이즈가 동일해야함"): 히어로의 로고는 TITLE의 1.25배입니다
                 (폰 45px, 데스크톱 84px). 한국어 화면과 영문 화면이 같은 크기입니다. 영문은 글자가 길어 이 크기에서 두 줄로 접힙니다.
                 한 화면의 글자 크기는 셋이라는 규칙(2026-10-07)에서 이 로고 하나만 예외입니다. 글이 아니라 표식입니다. 다른 자리에 이 크기를 쓰지 마세요. */}
-            <h1 id="hero-title" className="text-[clamp(2.5rem,6.875vw,4.6875rem)] max-sm:text-[40px] font-black leading-[1.05] tracking-tight">
+            <h1 id="hero-title" className="text-title font-black leading-[1.05] tracking-tight">
               {/* DECIDED 2026-10-08 (사용자: "영문 화면에도 같은 로고로", 이어서 "영어 crossing seoul 로고로 바꿨으면"):
                   영문 화면의 로고는 영문입니다. 큰 글자가 "CROSSING SEOUL"이고 같은 그라데이션을 씁니다. 한글 줄은
                   영문 화면에 보이지 않습니다(나루 락업의 규칙과 같아졌습니다). 영문 로고 파일이 따로 없어서 한국어
@@ -884,7 +884,7 @@ export default function NaruHome() {
       {/* 2026-11-06 (사용자: 간격 점검 "너무 벌어진거 같음"): 장 안의 줄 여백도 줄임. 제목 아래 48 → 36, 메인 후원 줄 64 → 40, 흐르는 띠 줄 56 → 28, 주최 줄 32 → 24(lg). 폰도 같은 비율. */}
       <section id="partners" aria-labelledby="partners-title" className="naru-content-chapter relative w-full px-6 py-14 sm:px-12 sm:py-20 lg:px-16 lg:py-24">
         <div className={WIDE}>
-          <h2 id="partners-title" className={`${H2} max-sm:text-[28px] text-center`}>{t(decemberPartners.heading)}</h2>
+          <h2 id="partners-title" className={`${H2} text-heading text-center`}>{t(decemberPartners.heading)}</h2>
           {/* DECIDED 2026-10-24 (밀도 브리프 1.4, D3): lg에서 다섯 줄을 줄였습니다. 1줄 = 메인 후원(AXMOS + 코어 5개사, 전과 같음), 2줄 = 장소 / 기술, 크레딧 /
               커뮤니티, 홍보 세 묶음이 한 줄(묶음마다 META 라벨 위, 로고 아래, 사이 세로 선). 섹션 위아래 108/126px → 72px. 로고와 글은 그대로. 폰은 그대로.
               같은 날 뒤(사용자, 스크린숏: "주최는 따로 빼주면 좋겠음"): 브리프 D3의 네 묶음에서 주최를 빼 셋째 줄에 따로 둡니다(전처럼 라벨, 로고, 링크 한 줄). */}
@@ -989,7 +989,7 @@ export default function NaruHome() {
           {/* DECIDED 2026-11-05 (사용자, 스크린숏: 왼쪽 단 "여기가 너무... 또 적어"): 리드 아래에 main의 "팀 구성 / 공간 / 미션" 세 줄(december.facts)을 둡니다.
               lg부터 왼쪽 단은 스크롤 동안 판 옆에 머뭅니다(sticky). */}
           <div className="lg:sticky lg:top-[calc(var(--site-header-height,96px)+24px)] lg:self-start">
-            <h2 id="december-title" className={`${H2} max-sm:text-[28px] !mx-0 text-balance`}>{t(naru.december.programHeading)}</h2>
+            <h2 id="december-title" className={`${H2} text-heading !mx-0 text-balance`}>{t(naru.december.programHeading)}</h2>
             <p id="mentoring" className={`mt-4 break-keep ${BODY} leading-[1.65] text-naru-muted`}>{t(naru.december.scheduleLead)}</p>
             <dl className="mt-8 flex flex-col">
               {naru.december.facts.map((f) => (
@@ -1165,7 +1165,7 @@ export default function NaruHome() {
         {/* DECIDED 2026-09-30 (사용자, 스크린숏): 이 챕터의 머리(알약, h2, 바로 아래 한 줄)는 가운데입니다.
             #december와 #naru의 머리와 같은 축입니다. 아래 다섯 행부터는 왼쪽 끝. */}
         <div className={`${READ} text-center`}><Eyebrow color="purple" className={`${eyebrowTrack(locale)} !mb-0`}>{t(naru.gains.eyebrow)}</Eyebrow></div>
-        <h2 id="gains-title" className={`${H2} max-sm:text-[28px] ${READ} mt-[18px] text-balance text-center`}>{t(naru.gains.heading)}</h2>
+        <h2 id="gains-title" className={`${H2} text-heading ${READ} mt-[18px] text-balance text-center`}>{t(naru.gains.heading)}</h2>
         {/* 제목 옆의 구체적인 한 줄(가독성 브리프 5, 2026-09-25 사용자 승인). 챕터 머리의 문단. */}
         {/* DECIDED 2026-10-11 (사용자, 스크린숏 둘: "이거 말고, 8월에 display 방식 차용해서"): 다섯 행 목록을 8월 페이지 "참가하면 무엇을
             얻나요?"의 문법으로 바꿨습니다(components/journey/Journey.tsx의 #benefits): 맨 위에 "남기는 단 하나" 판과 ✓ 칩, 그 아래 한 줄,

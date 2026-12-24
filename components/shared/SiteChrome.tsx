@@ -140,7 +140,7 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
           if (openRef.current) hold.current = mouse;
           setOpen((value) => !value);
         }}
-        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-[0.9375rem] font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
+        className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-body font-semibold transition-colors duration-150 hover:bg-white/[0.06] ${open ? "text-white" : "text-white/85"}`}
       >
         {current?.label}
         {page === "aug" && (
@@ -164,7 +164,7 @@ export function SiteMenu({ page, sitemap }: { page: SitePage; sitemap: SitemapPa
               const here = col.page === page;
               return (
                 <li key={col.page} className={`px-4 py-0.5 ${here ? "bg-white/[0.03]" : ""}`}>
-                  <MenuLink it={item} page={page} src="site-menu" className="w-full text-sm font-bold text-white hover:no-underline" />
+                  <MenuLink it={item} page={page} src="site-menu" className="w-full text-body font-bold text-white hover:no-underline" />
                 </li>
               );
             })}

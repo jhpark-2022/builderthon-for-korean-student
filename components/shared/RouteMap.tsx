@@ -189,7 +189,7 @@ export default function RouteMap({
                   {anchor ? (
                     <span
                       key={flash[stations.indexOf(s)] ?? 0}
-                      className={`relative flex h-7 w-7 items-center justify-center rounded-full border text-[0.6rem] shadow-[0_0_0_4px_rgb(var(--ui-ink)/0.9)] ${here ? "border-accent bg-accent/30 text-white" : "border-white/20 bg-white/[0.06] text-white/50"} ${flash[stations.indexOf(s)] ? "motion-safe:animate-[starFlash_600ms_ease-out_1]" : ""}`}
+                      className={`relative flex h-7 w-7 items-center justify-center rounded-full border text-body shadow-[0_0_0_4px_rgb(var(--ui-ink)/0.9)] ${here ? "border-accent bg-accent/30 text-white" : "border-white/20 bg-white/[0.06] text-white/50"} ${flash[stations.indexOf(s)] ? "motion-safe:animate-[starFlash_600ms_ease-out_1]" : ""}`}
                     >
                       <span aria-hidden>★</span>
                     </span>
@@ -260,7 +260,7 @@ export default function RouteMap({
       {legend && (
         <div className="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1.5 sm:flex">
           <span className={`flex items-center gap-1.5 ${META} text-naru-plum-tint/90`}>
-            <span aria-hidden className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-naru-plum-tint/60 bg-[#9A5A82]/40 text-[0.42rem] text-white">★</span>
+            <span aria-hidden className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-naru-plum-tint/60 bg-[#9A5A82]/40 text-body text-white">★</span>
             {legend.anchor}
           </span>
           {legend.plain && (

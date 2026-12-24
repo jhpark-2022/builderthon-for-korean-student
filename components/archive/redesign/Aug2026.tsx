@@ -20,7 +20,7 @@ import { naru } from "@/data/naru";
 import PhotoLightbox, { warmPhoto } from "@/components/shared/PhotoLightbox";
 import MediaSection from "@/components/shared/MediaSection";
 import { SiteFooter } from "@/components/shared/SiteChrome";
-import { DISPLAY, TITLE, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
+import { DISPLAY, TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
 import { aug as C } from "./copy";
 import { partnerInfo } from "@/data/partnerInfo";
 
@@ -92,7 +92,7 @@ export default function Aug2026() {
             </h1>
             <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6 lg:pt-1">
-                <p className={`break-keep ${HEADING} ${INK}`}><Lines text={t(C.lead)} /></p>
+                <p className={`break-keep ${LEAD} ${INK}`}><Lines text={t(C.lead)} /></p>
                 <p className={`mt-5 max-w-[34rem] break-keep ${BODY} ${SOFT}`}>{t(C.host)}</p>
               </div>
               <figure className="lg:col-span-6">
@@ -110,7 +110,7 @@ export default function Aug2026() {
           <ol className={`border-t ${RULE}`}>
             {C.numbers.map((n, i) => (
               <li key={i} className={`flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b ${RULE} py-4 lg:py-5`}>
-                <span className={`w-[4.5rem] shrink-0 ${HEADING} tabular-nums ${NAVY}`}>{t(n.value)}</span>
+                <span className={`w-[4.5rem] shrink-0 ${LEAD} tabular-nums ${NAVY}`}>{t(n.value)}</span>
                 <span className={`break-keep ${BODY} font-semibold ${INK}`}>{t(n.label)}</span>
                 {n.note && <span className={`${META} ${SOFT}`}>{t(n.note)}</span>}
               </li>

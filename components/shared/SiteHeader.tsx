@@ -155,11 +155,11 @@ export default function SiteHeader({ page }: { page: SitePage }) {
         data-page={page}
         className={`fixed inset-x-0 top-0 z-50 border-b bg-[#FCFBF8]/90 backdrop-blur-md transition-colors duration-200 supports-[not(backdrop-filter:blur(1px))]:bg-[#FCFBF8] ${scrolled ? "border-[#E3E0D8]" : "border-transparent"}`}
       >
-        <div className={`${FRAME} flex h-16 items-center gap-5 lg:h-[76px]`}>
+        <div className={`${FRAME} flex h-16 items-center gap-3 sm:gap-5 lg:h-[76px]`}>
           {/* 크로싱 서울은 글자 워드마크, 나루 홈과 8월 기록은 나루 가로 락업(brand 6장). 지금 페이지면 맨 위로, 8월 기록에서는 홈으로. */}
           <a href={page === "aug" ? "/" : "#top"} className="-my-1 flex min-h-[44px] shrink-0 items-center leading-none">
             {page === "crossing" ? (
-              <span lang={en ? "en" : undefined} className={`whitespace-nowrap font-black tracking-[-0.03em] text-naru-navy ${en ? "text-[1.125rem] sm:text-[1.375rem]" : "text-[1.375rem] lg:text-[1.625rem]"}`}>
+              <span lang={en ? "en" : undefined} className={`whitespace-nowrap font-black tracking-[-0.03em] text-naru-navy text-heading ${en ? "max-[389px]:text-body" : ""}`}>
                 {decemberEventLabel(locale)}<span aria-hidden className="text-naru-orange">.</span>
               </span>
             ) : (
@@ -178,7 +178,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
             <SiteMenu page={page} sitemap={SITEMAP} />
           </div>
           <nav aria-label={t(dict.nav.sectionsAria)} className={`ml-3 hidden items-center gap-7 ${row}`}>
-            {sectionLinks("text-[1.0625rem]")}
+            {sectionLinks("text-body")}
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-2">
             {links.openChat && (
@@ -188,14 +188,14 @@ export default function SiteHeader({ page }: { page: SitePage }) {
                 rel="noopener noreferrer"
                 aria-label={t({ ko: "오픈채팅, 카카오톡 새 창", en: "Open chat, KakaoTalk, new window" })}
                 onClick={() => trackOpenChat("nav")}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[10px] bg-naru-navy px-4 text-[0.9375rem] font-bold text-[#fff] transition-colors duration-150 hover:bg-[#1D338A] max-[419px]:w-11 max-[419px]:px-0"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[10px] bg-naru-navy px-4 text-body font-bold text-[#fff] transition-colors duration-150 hover:bg-[#1D338A] max-[419px]:w-11 max-[419px]:px-0"
               >
                 <ChatGlyph className="block h-4 w-4" />
                 <span className="max-[419px]:sr-only">{t(dict.nav.openChat)}</span>
               </a>
             )}
             {/* DECIDED 2026-12-23 (화면 점검 중 6): 폰에서 오픈채팅과 EN/KR이 40px라 누르는 높이 44px로. */}
-            <LocaleToggle className="tap-44 h-11 !min-h-0 !py-0 !text-[0.9375rem]" />
+            <LocaleToggle className="tap-44 h-11 !min-h-0 !py-0 !text-body" />
           </div>
         </div>
         <div className={rail}>
@@ -205,7 +205,7 @@ export default function SiteHeader({ page }: { page: SitePage }) {
             </div>
             <nav aria-label={t(dict.nav.sectionsAria)} className="min-w-0 flex-1">
               <div ref={railRef} className={`flex min-h-[48px] items-center gap-2 overflow-x-auto pr-8 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${railShifted ? "[mask-image:linear-gradient(to_right,transparent,#000_24px,#000_calc(100%_-_32px),transparent)]" : "[mask-image:linear-gradient(to_right,#000_calc(100%_-_32px),transparent)]"}`}>
-                {sectionLinks("text-[0.9375rem]")}
+                {sectionLinks("text-body")}
               </div>
             </nav>
           </div>

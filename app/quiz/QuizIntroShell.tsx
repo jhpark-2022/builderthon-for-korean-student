@@ -50,15 +50,15 @@ export default function QuizIntroShell() {
       <div className="relative z-10 mx-auto flex min-h-screen max-w-2xl flex-col px-6 pb-12">
         <div className="h-20 shrink-0" />
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <span className="mb-5 inline-flex items-center gap-2 text-[0.8125rem] font-semibold text-accent">
+          <span className="mb-5 inline-flex items-center gap-2 text-body font-semibold text-accent">
             ✦ <Both phrase={quizUI.eyebrow} />
           </span>
-          <h1 className="text-[2.6rem] font-black leading-[1.05] tracking-tight sm:text-[3rem]">
+          <h1 className="text-title font-black leading-[1.05] tracking-tight">
             <span className="pb-[0.12em] text-naru-navy">
               <Both phrase={quizUI.title} />
             </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white/70">
+          <p className="mx-auto mt-5 max-w-md text-body leading-relaxed text-white/70">
             <Both phrase={quizUI.subtitle} />
           </p>
           <div className="mx-auto mt-9 grid w-fit grid-cols-3 place-items-center gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
@@ -66,7 +66,7 @@ export default function QuizIntroShell() {
               <span
                 key={i}
                 aria-hidden
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-xl"
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-heading"
               >
                 {e}
               </span>
@@ -77,11 +77,11 @@ export default function QuizIntroShell() {
               isn't is worse than one that reads as still loading. */}
           <div
             aria-hidden
-            className="mt-10 flex min-h-[56px] w-full max-w-sm items-center justify-center rounded-full bg-cta/70 px-9 py-4 text-base font-bold text-[#fff] sm:w-auto"
+            className="mt-10 flex min-h-[56px] w-full max-w-sm items-center justify-center rounded-full bg-cta/70 px-9 py-4 text-body font-bold text-[#fff] sm:w-auto"
           >
             <Both phrase={quizUI.start} />
           </div>
-          <p className="mt-5 text-xs font-medium text-white/55"><Both phrase={quizUI.meta} /></p>
+          <p className="mt-5 text-body font-medium text-white/55"><Both phrase={quizUI.meta} /></p>
         </div>
       </div>
     </main>

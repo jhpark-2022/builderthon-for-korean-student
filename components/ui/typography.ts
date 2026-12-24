@@ -7,6 +7,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ─────────────────────────────────────────────────────────────────────────────
+// DECIDED 2026-12-24 (사용자: 사이트 전체에 셋만, 중요도로): 값은 app/globals.css의 --fs-title, --fs-heading, --fs-body입니다.
+// 이 파일의 TITLE은 heading 단, SUBTITLE, BODY, META는 모두 body 단입니다. 아래 px 설명은 그 전 기록입니다.
+//
 // 글자 크기는 셋뿐입니다 (DECIDED 2026-10-07, 이슈 브리프 4.1)
 //
 // 한 화면(뷰포트 한 장) 안의 글자 크기는 셋 이하입니다. 크기를 말하는 클래스는 아래 세 토큰에만
@@ -36,13 +39,13 @@
 
 /** 제목. DECIDED 2026-10-21: 기존 세 크기를 유지하고 역할만 정리합니다. */
 // DECIDED 2026-10-26 (압축안, 루트 16px): 장 제목 28~48px, 소제목 22px(lg), 본문 15/16px, 캡션 13px.
-export const TITLE = "text-[clamp(1.75rem,4.5vw,3rem)]";
+export const TITLE = "text-heading";
 /** 본문. 버튼(components/ui/Button.tsx)과 같은 값입니다. */
-export const BODY = "text-[0.9375rem] sm:text-base";
+export const BODY = "text-body";
 /** 챕터 안 소제목. lg부터만 BODY보다 큽니다(2026-10-26). */
-export const SUBTITLE = "text-[0.9375rem] sm:text-base lg:text-[1.375rem]";
+export const SUBTITLE = "text-body";
 /** 라벨과 캡션. 알약 라벨(components/ui/Eyebrow.tsx)과 같은 값입니다. */
-export const META = "text-[0.8125rem]";
+export const META = "text-body";
 
 // ── 아래는 크기가 아니라 역할입니다. 크기는 위 셋에서만 옵니다. ─────────────────────────
 

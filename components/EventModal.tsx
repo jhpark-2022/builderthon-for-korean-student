@@ -192,7 +192,7 @@ export default function EventModal({
               {/* Category + day chips */}
               <div className="flex flex-wrap items-center gap-2 pr-12">
                 <span
-                  className="inline-flex items-center gap-1.5 text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 text-body font-bold"
                   style={{ backgroundColor: `${meta.dot}1f`, color: meta.dot }}
                 >
                   {isMain && (
@@ -203,12 +203,12 @@ export default function EventModal({
                   {t(meta.label)}
                 </span>
                 {dayMeta && (
-                  <span className="text-xs font-semibold text-white/70">
+                  <span className="text-body font-semibold text-white/70">
                     {timeChip}
                   </span>
                 )}
                 <span
-                  className={`inline-flex items-center gap-1 text-xs font-bold ${
+                  className={`inline-flex items-center gap-1 text-body font-bold ${
                     !selfPaced && event.mode === "offline"
                       ? "text-white/85"
                       : " text-white/65"
@@ -226,7 +226,7 @@ export default function EventModal({
                   )}
                 </span>
                 {event.confirmed && (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-accent ">
+                  <span className="inline-flex items-center gap-1 text-body font-bold text-accent ">
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
                       <path
                         d="M1.5 5.2 4 7.5 8.5 2.5"
@@ -243,18 +243,18 @@ export default function EventModal({
 
               <h3
                 id="event-modal-title"
-                className="mt-5 text-[26px] font-bold leading-tight text-white sm:text-[34px]"
+                className="mt-5 text-heading font-bold leading-tight text-white"
               >
                 {t(event.title)}
               </h3>
 
               {dayMeta && (
-                <p className="mt-2 text-sm font-semibold text-accent">
+                <p className="mt-2 text-body font-semibold text-accent">
                   {t(dayMeta.theme)}
                 </p>
               )}
 
-              <p className="mt-6 text-[15px] leading-7 text-white/70 sm:text-base sm:leading-8">
+              <p className="mt-6 text-body leading-7 text-white/70 sm:leading-8">
                 {t(event.description)}
               </p>
 
@@ -264,7 +264,7 @@ export default function EventModal({
                   runs it" answers a question nobody nervous about coding asked. */}
               {event.speakerProfile && (
                 <div className="mt-7 rounded-2xl border border-accent/20 bg-accent/[0.05] p-6">
-                  <p className="text-xs font-semibold text-white/70">
+                  <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.runBy)}
                   </p>
                   <div className="mt-3 flex items-start gap-4">
@@ -278,7 +278,7 @@ export default function EventModal({
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="break-keep text-base font-bold text-white">{t(event.speakerProfile.name)}</span>
+                        <span className="break-keep text-body font-bold text-white">{t(event.speakerProfile.name)}</span>
                         {event.speakerProfile.linkedin && (
                           <a
                             href={event.speakerProfile.linkedin}
@@ -293,8 +293,8 @@ export default function EventModal({
                           </a>
                         )}
                       </div>
-                      <p className="mt-0.5 break-keep text-xs font-semibold text-accent">{t(event.speakerProfile.role)}</p>
-                      <p className="mt-2 break-keep text-sm leading-relaxed text-white/70">{t(event.speakerProfile.bio)}</p>
+                      <p className="mt-0.5 break-keep text-body font-semibold text-accent">{t(event.speakerProfile.role)}</p>
+                      <p className="mt-2 break-keep text-body leading-relaxed text-white/70">{t(event.speakerProfile.bio)}</p>
                     </div>
                   </div>
                 </div>
@@ -302,22 +302,22 @@ export default function EventModal({
 
               {event.org && (
                 <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <p className="text-xs font-semibold text-white/70">
+                  <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.about)}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <span className="text-lg font-bold text-white">{event.org.name}</span>
+                    <span className="text-body font-bold text-white">{event.org.name}</span>
                     <a
                       href={event.org.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent transition hover:bg-accent/20"
+                      className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-body font-semibold text-accent transition hover:bg-accent/20"
                     >
                       {t(dict.modal.visit)}
                       <span aria-hidden>↗</span>
                     </a>
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-white/70">{t(event.org.desc)}</p>
+                  <p className="mt-3 text-body leading-7 text-white/70">{t(event.org.desc)}</p>
                 </div>
               )}
 
@@ -329,18 +329,18 @@ export default function EventModal({
                   checkpoints가 없는 카드는 이 블록 자체가 렌더되지 않습니다. */}
               {event.checkpoints && event.checkpoints.length > 0 && (
                 <div className="mt-7">
-                  <p className="text-xs font-semibold text-white/70">
+                  <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.checkpoints)}
                   </p>
                   <ul className="mt-3 space-y-3">
                     {event.checkpoints.map((c, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-3 text-sm leading-7 text-white/75"
+                        className="flex items-start gap-3 text-body leading-7 text-white/75"
                       >
                         <span
                           aria-hidden
-                          className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-xs font-bold text-accent"
+                          className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-body font-bold text-accent"
                         >
                           {i + 1}
                         </span>
@@ -353,14 +353,14 @@ export default function EventModal({
               {/* What's in it for you - concrete opportunities */}
               {event.opportunities && event.opportunities.length > 0 && (
                 <div className="mt-7">
-                  <p className="text-xs font-semibold text-white/70">
+                  <p className="text-body font-semibold text-white/70">
                     {t(dict.modal.opportunities)}
                   </p>
                   <ul className="mt-3 space-y-3">
                     {event.opportunities.map((o, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-3 text-sm leading-7 text-white/75"
+                        className="flex items-start gap-3 text-body leading-7 text-white/75"
                       >
                         <span
                           aria-hidden
@@ -374,9 +374,9 @@ export default function EventModal({
               )}
 
               {/* Detail rows */}
-              <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm sm:grid-cols-2">
+              <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-body sm:grid-cols-2">
                 <div className="flex flex-col gap-1">
-                  <dt className="text-xs font-semibold text-white/70">
+                  <dt className="text-body font-semibold text-white/70">
                     {t(dict.modal.category)}
                   </dt>
                   <dd className="font-semibold text-white">
@@ -384,13 +384,13 @@ export default function EventModal({
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <dt className="text-xs font-semibold text-white/70">
+                  <dt className="text-body font-semibold text-white/70">
                     {t(dict.modal.time)}
                   </dt>
                   <dd className="font-semibold text-white">{timeChip}</dd>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <dt className="text-xs font-semibold text-white/70">
+                  <dt className="text-body font-semibold text-white/70">
                     {t(dict.modal.speaker)}
                   </dt>
                   <dd className="font-semibold text-white">
@@ -403,7 +403,7 @@ export default function EventModal({
                     FORMAT and say plainly that there's no time and nothing to
                     join. Every other category keeps its real venue. */}
                 <div className="flex flex-col gap-1">
-                  <dt className="text-xs font-semibold text-white/70">
+                  <dt className="text-body font-semibold text-white/70">
                     {t(selfPaced ? dict.modal.mode : dict.modal.location)}
                   </dt>
                   {/* A venue with its own site becomes a link (Day 1's Foundry
