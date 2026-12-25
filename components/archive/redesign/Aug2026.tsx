@@ -21,7 +21,7 @@ import Collapse from "@/components/shared/Collapse";
 import PhotoLightbox, { warmPhoto } from "@/components/shared/PhotoLightbox";
 import MediaSection from "@/components/shared/MediaSection";
 import { SiteFooter } from "@/components/shared/SiteChrome";
-import { DISPLAY, TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
+import { TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
 import { aug as C } from "./copy";
 import { dayNotes, preNotes, type Talk } from "./dayNotes";
 import { partnerInfo } from "@/data/partnerInfo";
@@ -138,14 +138,16 @@ export default function Aug2026() {
         {/* ── 히어로 ─────────────────────────────────────────────── */}
         <section id="top" aria-labelledby="aug-title" className="pt-[calc(var(--site-header-height,96px)+28px)] lg:pt-[calc(var(--site-header-height,96px)+40px)]">
           <div className={FRAME}>
-            <p className={`${HEADING} ${INK}`}>{t(C.date)}</p>
-            <h1 id="aug-title" className={`mt-2 break-keep ${DISPLAY} ${NAVY}`}>
-              {t(C.title)}<span aria-hidden="true" className="text-naru-orange">.</span>
-            </h1>
-            <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-6 lg:pt-1">
-                <p className={`break-keep ${LEAD} ${INK}`}><Lines text={t(C.lead)} /></p>
-                <p className={`mt-5 max-w-[34rem] break-keep ${BODY} ${SOFT}`}>{t(C.host)}</p>
+            {/* DECIDED 2026-12-25 (사용자: "제로백 로고를 쓰고, 그리고 너무 아래가 비어 있음"): 제목은 제로백 워드마크(원래 색 그대로), 이름은 날짜 줄에 글자로.
+                데스크톱에서 사진 위끝은 날짜 줄, 아래끝은 주최 줄과 맞습니다. */}
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="flex flex-col lg:col-span-6">
+                <p className={`break-keep ${HEADING} ${INK}`}>{t(C.title)}, {t(C.date)}</p>
+                <h1 id="aug-title" className="mt-4">
+                  <Image src="/partners/zero100-wordmark.png" alt={t(C.title)} width={602} height={127} priority unoptimized className="h-11 w-auto lg:h-16" />
+                </h1>
+                <p className={`mt-7 break-keep lg:mt-9 ${LEAD} ${INK}`}><Lines text={t(C.lead)} /></p>
+                <p className={`mt-5 max-w-[34rem] break-keep lg:mt-auto lg:pt-5 ${BODY} ${SOFT}`}>{t(C.host)}</p>
               </div>
               <figure className="lg:col-span-6">
                 <button type="button" aria-haspopup="dialog" onPointerEnter={() => warmPhoto(photos[0].src)} onClick={() => setOpen(0)} className={`${ZOOM} rounded-card`}>
