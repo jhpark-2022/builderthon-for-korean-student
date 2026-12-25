@@ -7,13 +7,13 @@
 
 # 나루 NARU 웹사이트
 
-**나루**는 한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다. 이벤트로 학생을 모으고, 모인 사람들을 진짜 커뮤니티로 잇습니다. 이 레포는 나루의 공식 사이트이고, 나루가 직접 여는 첫 자리 **크로싱 서울 CROSSING SEOUL**(2026년 12월 17일부터 21일까지, 서울)을 함께 담습니다.
+**나루**는 한국에 뿌리를 두고 학생이 직접 운영하는, 영리를 목적으로 하지 않는 그룹입니다. 이벤트로 학생을 모으고, 모인 사람들을 진짜 커뮤니티로 잇습니다. 이 레포는 나루의 공식 사이트입니다. 나루가 시작된 2026년 8월 제로백 빌더톤의 기록과, 12월에 열려고 했던 **크로싱 서울 CROSSING SEOUL**의 계획과 회고를 함께 담습니다.
 
 > 처음엔 다 서툽니다.<br>건너기 전에 연습부터.
 
 사이트: https://naru-crossing-seoul.vercel.app (한국어와 영어, KR/EN 전환)
 
-*NARU is a Korea-rooted, student-run, not-for-profit group. This repo is its website and the home of CROSSING SEOUL.*
+*NARU is a Korea-rooted, student-run, not-for-profit group. This repo is its website: the record of the August 2026 builderthon where it began, and the plan and retrospective of CROSSING SEOUL, which was not held.*
 
 ## 화면
 
@@ -29,12 +29,12 @@
     <td><sub>크로싱 서울 <code>/crossing</code></sub></td>
   </tr>
   <tr>
-    <td><img src="docs/readme/team-1440.png" alt="멘토 시간표와 미션 인증"></td>
+    <td><img src="docs/readme/retro-1440.png" alt="크로싱 서울 회고"></td>
     <td><img src="docs/readme/record-1440.png" alt="8월 기록"></td>
   </tr>
   <tr>
-    <td><sub>멘토 시간표와 미션 인증 <code>/crossing/team?day=2</code></sub></td>
-    <td><sub>8월 기록 <code>/2026-08</code></sub></td>
+    <td><sub>왜 열지 않았나 <code>/crossing#retro</code></sub></td>
+    <td><sub>8월 기록 <code>/2026-08</code>. 날을 누르면 그날 나눈 이야기가 펼쳐집니다</sub></td>
   </tr>
 </table>
 
@@ -44,12 +44,12 @@
 <p>
   <img src="docs/readme/home-390.png" alt="나루 홈, 폰" width="24%">
   <img src="docs/readme/crossing-390.png" alt="크로싱 서울, 폰" width="24%">
-  <img src="docs/readme/team-390.png" alt="멘토 시간표, 폰" width="24%">
+  <img src="docs/readme/retro-390.png" alt="크로싱 서울 회고, 폰" width="24%">
   <img src="docs/readme/record-390.png" alt="8월 기록, 폰" width="24%">
 </p>
 </details>
 
-<sub>2026-11-09에 배포본을 첫 화면만 찍었습니다. 사람 이름과 얼굴이 보이는 자리(시간표 머리, 8월 연사)는 README용 그림에서만 흐렸습니다. 화면이 크게 바뀔 때 다시 찍습니다.</sub>
+<sub>2026-12-25에 찍었습니다. 화면이 크게 바뀔 때 다시 찍습니다.</sub>
 
 ## 변하지 않는 두 개
 
@@ -81,22 +81,36 @@
 | | CORE 01 안전하게 도전할 수 있는 자리 | CORE 02 자기 가치를 증명해 보는 경험 |
 | --- | --- | --- |
 | 8월, 제로백 빌더톤 | 스크리닝 없이 74명이 신청했고, 순위 없이 부문별로 시상했습니다 | 실제 기업의 문제를 8일 동안 풀고, 21팀이 마지막 날 그 기업 앞에서 발표했습니다 |
-| 12월, 크로싱 서울 | 오는 사람이 참가자입니다. 점수를 매기지 않고, 현업 멘토가 끝까지 듣습니다 | 기업이 아직 손으로 하는 일을 이슈로 받아 병목 하나를 찾고, 마지막 날 그 기업 앞에서 발표합니다 |
+| 12월, 크로싱 서울(계획) | 오는 사람이 참가자이고, 점수를 매기지 않고 현업 멘토가 끝까지 듣는 자리로 짰습니다 | 기업이 아직 손으로 하는 일을 이슈로 받아 병목 하나를 찾고, 마지막 날 그 기업 앞에서 발표하는 순서였습니다 |
 
 무엇을 할지 고민될 때 묻는 것도 이 둘입니다. 이 방식이 안전하게 도전할 자리를 넓히는가, 자기 가치를 증명할 기회를 주는가. 둘 다 아니라면 우리 것이 아닙니다.
 
-## 크로싱 서울, 닷새
+## 크로싱 서울, 계획과 회고
 
-*CROSSING SEOUL: five days, Day 0 to Day 4.*
+*CROSSING SEOUL was planned for 17 to 21 December 2026 and was not held.*
 
-2026년 12월 17일(목)부터 21일(월)까지, 서울. 기업이 아직 사람 손으로 하는 일 하나가 이슈입니다. 팀은 그 일의 흐름에서 누가 어느 단계에서 무엇에 막히는지 병목 하나를 문제로 고르고, 그 병목만 푸는 작은 툴을 만들어 마지막 날 그 기업 앞에서 발표합니다. 결과물보다 과정을 봅니다.
+2026년 12월 17일(목)부터 21일(월)까지 서울에서 열려고 했고, 열지 않았습니다. 싱가포르에서 건너올 참가자가 기대에 크게 못 미쳤고, 한국 학생만으로 열면 아무도 건너지 않는 크로싱이기 때문입니다. 등록은 11월 23일에 닫았습니다.
+
+회고에 남긴 것은 셋입니다. 전문은 [`/crossing`](https://naru-crossing-seoul.vercel.app/crossing#retro) 맨 아래에 있습니다.
+
+1. 8월이 잘된 이유를 잘못 읽었습니다. 우리는 진짜 이슈와 증명의 경험이라고 믿었는데, 학생들은 처음이라 신기해서, 친구가 가자고 해서, 싱가포르에서 열려서 왔다고 했습니다.
+2. 우리가 완성도라고 본 것이 학생에게는 난이도였습니다. 남아 있을 이유는 많이 만들었고, 와야 할 이유는 거의 생각하지 않았습니다.
+3. 신호를 보고도 멈출 기준이 없었습니다. 언제까지 몇 명이면 바꾸거나 멈출지 정해 두지 않았습니다.
+
+아래는 계획했던 닷새입니다. 다음 자리를 여는 사람이 가져다 쓸 수 있도록 그대로 둡니다.
+
+<details>
+<summary>계획했던 닷새, 장치와 그 이유</summary>
+<br>
+
+기업이 아직 사람 손으로 하는 일 하나가 이슈입니다. 팀은 그 일의 흐름에서 누가 어느 단계에서 무엇에 막히는지 병목 하나를 문제로 고르고, 그 병목만 푸는 작은 툴을 만들어 마지막 날 그 기업 앞에서 발표합니다. 결과물보다 과정을 봅니다.
 
 ```mermaid
 timeline
     title 크로싱 서울, 닷새
     Day 0 컨텍스트 열기 : 이슈 공개
     Day 1 찾기 : 현장에서 팀 맺기 : 출제사 30분 : 병목 하나 고르기 : Lovable workshop : 12시 멘토 시간표 열림
-    Day 2 확인받기 : 멘토 찾아가기 : PO session : 미션
+    Day 2 확인받기 : 멘토 찾아가기 : 빌더 세션 : 미션
     Day 3 만들기 : 작은 툴 : Open tables : 미션
     Day 4 공유하기 : 성과 공유회 : 트랙별 인기투표 : 부문별 시상
 ```
@@ -105,13 +119,11 @@ timeline
 | --- | --- | --- | --- | --- | --- |
 | Day 0, 12.17 목 | 컨텍스트 열기 Context Open | 어느 기업이 어떤 이슈로 오는지 미리 엽니다. 자세한 설명은 Day 1에 출제사가 직접 합니다 | | | |
 | Day 1, 12.18 금 | 찾기 Find | 현장에서 팀을 맺고, 병목 하나를 골라 팀의 생각 1장을 먼저 씁니다 | Lovable workshop | FASTFIVE | 없음. 1장은 Day 2에 들고 갑니다 |
-| Day 2, 12.19 토 | 확인받기 Check | 왜 그 병목인지 멘토를 찾아가 설명하고, 일을 해 본 사람의 반박을 듣습니다 | PO session | | ★ 있음 |
+| Day 2, 12.19 토 | 확인받기 Check | 왜 그 병목인지 멘토를 찾아가 설명하고, 일을 해 본 사람의 반박을 듣습니다 | 빌더 세션 | | ★ 있음 |
 | Day 3, 12.20 일 | 만들기 Build | 그 병목만 푸는 작은 툴을 만들고, 기업이 가져다 쓸 수 있을지 멘토에게 묻습니다 | Open tables (Zoom) | | ★ 있음 |
 | Day 4, 12.21 월 | 공유하기 Share | 성과 공유회. 이슈를 낸 기업 앞에서 고른 병목과 만든 툴을 발표하고 질의를 받습니다 | | MARU180 | 없음 |
 
-Day 1부터 Day 4까지는 아침부터 저녁까지 현장에서 열립니다. 등록은 2026년 11월 16일(월)에 엽니다(아래 [어디를 고치나](#어디를-고치나)의 등록 창 참고).
-
-## 장치와 그 이유
+**장치와 그 이유**
 
 *Each device answers one of the two questions.*
 
@@ -122,27 +134,29 @@ Day 1부터 Day 4까지는 아침부터 저녁까지 현장에서 열립니다. 
 | 스크리닝 없음 | 학점도 이력서도 보지 않습니다. 오는 사람이 참가자입니다 | 입구에서 거르지 않고 안에서 빨리 알아봅니다(CORE 01) |
 | 이슈로 출제 | 이슈는 기업이 아직 사람 손으로 하는 일 하나입니다. 30분 통화로 듣고 운영팀이 한 장으로 정리합니다 | 8월에는 완성된 문제를 받아 결과물이 서로 닮았습니다. 문제를 찾는 구간부터 학생에게 엽니다(CORE 02) |
 | 병목 하나, 작은 툴 | 문제는 누가 어느 단계에서 무엇에 막히는지 한 문장. 만드는 것은 그 병목만 푸는 툴이고, 효과는 숫자 하나로 봅니다 | 닷새 안에 만들고 확인할 수 있는 크기입니다. 현업이 문제에 다가가는 방식을 익힙니다 |
-| 혼자 등록, 현장 팀 | 팀은 Day 1 현장에서 전원이 맺습니다. 한국의 대학생과 해외에서 공부하는 한인 학생이 같은 팀이 됩니다 | 아는 사람이 없어도 시작할 수 있습니다(CORE 01). 나라나 학교끼리 겨루는 대항전이 아닙니다 |
+| 한 사람씩 등록, 현장 팀 | 팀은 Day 1 현장에서 전원이 맺습니다. 같이 할 사람은 팀 코드로 둘까지 미리 묶입니다. 한국의 대학생과 해외에서 공부하는 한인 학생이 같은 팀이 됩니다 | 아는 사람이 없어도 시작할 수 있습니다(CORE 01). 나라나 학교끼리 겨루는 대항전이 아닙니다 |
 | 팀의 생각 1장 | Day 1에 팀이 먼저 쓰고, AI는 그 글을 고치는 데만 씁니다. Day 2, 3에 멘토에게 들고 갑니다 | AI가 쓴 것을 고치지 말고, 내가 쓴 것을 AI가 고치게. 자기 판단을 먼저 꺼내 놓습니다 |
 | 찾아가는 멘토링 | Day 2, 3에 팀이 멘토가 계신 곳(오피스, 카페, 온라인)으로 갑니다. 한 칸은 40분, 정각에 시작하고 앞뒤 10분은 멘토가 쉽니다 | 멘토는 답을 주러 오지 않고, 일을 해 본 사람의 감각으로 반박합니다. 8월에는 멘토링 자리를 한 번도 쓰지 않은 팀이 있었습니다 |
 | 멘토 칸 규칙 | 칸은 Day 1 12:00(KST)에 열립니다. 오전 칸(13:00 전 시작)은 전날에(Day 2는 Day 1 17:00, Day 3은 Day 2 14:00), 오후 칸은 그날 12:00에 닫힙니다. 칸 수는 제한이 없지만 같은 날 우리 팀의 다른 칸과 시작이 2시간 이상 떨어져야 하고, 넣은 칸은 바꾸지 않습니다 | 모든 팀이 한 번은 멘토를 만나고, 멘토에게 무리가 가지 않게. 멘토는 점심 뒤로 바뀌지 않는 표를 받고, 팀은 이동 시간을 둡니다 |
-| 미션 | Day 2와 Day 3에만. 조건 넷: 팀원 과반이 현장에(Day 3은 Zoom에), 멘토 한 분 이상을 과반이 함께 찾아가기(사진), 그날 세션(PO session, Open tables)에 함께 있기, 1장을 반박에 맞춰 고쳐 올리기(Day 3은 발표 자료 PDF) | 무엇을 냈는가보다 함께 있었는가를 봅니다. 해낸 팀은 모두 그날 세션이 끝난 뒤 지원을 받고, 1위 한 팀에게 몰아 주지 않습니다 |
-| 세션 셋 | Lovable workshop(Day 1), PO session(Day 2), Open tables(Day 3, Zoom) | 그날 할 일에 맞춥니다. Open tables는 8월에 팀과 팀이 섞이지 않았던 것을 메우는 자리입니다 |
+| 미션 | Day 2와 Day 3에만. 조건 넷: 팀원 과반이 현장에(Day 3은 Zoom에), 멘토 한 분 이상을 과반이 함께 찾아가기(사진), 그날 세션(빌더 세션, Open tables)에 함께 있기, 1장을 반박에 맞춰 고쳐 올리기(Day 3은 발표 자료 PDF) | 무엇을 냈는가보다 함께 있었는가를 봅니다. 해낸 팀은 모두 그날 세션이 끝난 뒤 지원을 받고, 1위 한 팀에게 몰아 주지 않습니다 |
+| 세션 셋 | Lovable workshop(Day 1), 빌더 세션(Day 2), Open tables(Day 3, Zoom) | 그날 할 일에 맞춥니다. Open tables는 8월에 팀과 팀이 섞이지 않았던 것을 메우는 자리입니다 |
 | 성과 공유회 | 이슈를 낸 기업 앞에서 발표하고 질의를 받습니다. 아이디어 단계여도 무대에 섭니다 | 그 이슈의 주인 앞에 섭니다(CORE 02) |
 | 부문별 시상, 트랙별 인기투표 | 등수 대신 부문별로 시상하고, 참가자가 트랙마다 기억에 남는 팀 하나를 고릅니다(`/crossing/vote`) | 결과보다 과정을 봅니다. 서로 다른 강점이 드러날 자리를 여럿 둡니다(CORE 01) |
 | 끝난 뒤 먼저 연락하기 | 멘토에게 먼저 연락합니다. 제목은 인사가 아니라 결과 | 8월에 끝난 뒤 멘토에게 먼저 연락한 팀은 한 팀이었습니다. 이어 가는 것은 각자의 몫이고, 현장에서 여러 번 말합니다 |
 
 남는 것은 둘이고 한 물건의 양면입니다. 학생에게는 아직 손으로 하는 일이 왜 손으로 남았는지부터 생각하는 힘, 기업에는 그 일에 가져다 쓸 수 있는 작은 툴. 가져다 쓸 수 있는지까지 말하고, 쓴다고 약속하지 않습니다.
 
+</details>
+
 ## 8월에서 12월로
 
-*From August in Singapore to December in Seoul.*
+*What August left open, and how the December plan answered it.*
 
-8월의 두 장면(스크리닝 없이 진짜 문제를 받은 것, 마지막 날 그 기업 앞에 선 것)이 나루의 변하지 않는 두 개가 됐습니다. 크로싱 서울은 그 둘을 잇는 자리입니다. 한 번으로는 사례가 되지 않고, 두 번째부터 선례가 됩니다.
+8월의 두 장면(스크리닝 없이 진짜 문제를 받은 것, 마지막 날 그 기업 앞에 선 것)이 나루의 변하지 않는 두 개가 됐습니다. 크로싱 서울은 그 둘을 이으려고 짠 자리였습니다.
 
-8월을 치르고 남은 아쉬움 다섯과 12월의 답입니다.
+8월을 치르고 남은 아쉬움 다섯과, 12월 계획에 넣었던 답입니다.
 
-| 8월 | 12월 |
+| 8월 | 12월 계획 |
 | --- | --- |
 | 출제사가 문제 접근법까지 정리해서 줬고, 팀마다 만든 것이 비슷했습니다 | 무엇을 만들지, 어디에 적용할지까지 학생이 정의합니다 |
 | 멘토링 슬롯은 넉넉했는데 한 번도 쓰지 않은 팀이 있었습니다 | 멘토 찾아가기를 Day 2, 3 미션에 넣고, 시간표를 모든 팀이 같이 봅니다 |
@@ -154,7 +168,7 @@ Day 1부터 Day 4까지는 아침부터 저녁까지 현장에서 열립니다. 
 
 *NARU: the group, what the name means, and how it works.*
 
-제로백 빌더톤에서 나루가 시작됐고, 크로싱 서울은 나루가 직접 여는 첫 자리입니다.
+나루는 2026년 8월 싱가포르의 제로백 빌더톤에서 시작됐습니다.
 
 싱가포르에는 1,000명이 넘는 한인 유학생이 있지만, 이들을 대표해 온 학생 단체는 없었습니다. 선배가 후배에게 내려주는 것이 없고, 졸업한 사람이 남기고 가는 것이 없습니다. 경쟁이 치열할수록 눈앞의 칸(학점, 인턴, 졸업, 오퍼)부터 채우느라 나는 어디로 나아갈 수 있는가를 물을 시간이 없습니다. 이 이벤트가 주려는 가치를 주는 창구가 한국 청년에게 없어서, 나루가 그 창구가 됩니다. 절박하지 않아도 시작할 수 있도록.
 
@@ -186,6 +200,8 @@ flowchart LR
 *We begin owing the people who made those eight days.*
 
 나루가 시작된 이벤트는 2026년 8월 22일부터 29일까지 싱가포르에서 열린 제로백 빌더톤입니다. Zero100 커뮤니티에 속한 AXMOS 소속 회사들이 주최했고, 스크리닝 없이 실제 기업의 문제를 받아 8일 동안 풀고 마지막 날 그 기업 앞에서 발표했습니다.
+
+본 행사 9일 전인 8월 13일에는 Microsoft 솔루션 아키텍트의 사전 세션이 있었습니다. [`/2026-08`](https://naru-crossing-seoul.vercel.app/2026-08#days)에서 날을 누르면 키노트, 크래시코스, 멘토링, 간담회에서 나눈 이야기를 읽을 수 있습니다.
 
 <p align="center">
   <img src="public/record/day1-full-hall.webp" alt="Day 1, 싱가포르 파운드리 홀을 가득 채운 참가자들" width="32%">
@@ -231,20 +247,20 @@ flowchart LR
 | 주소 | 내용 |
 | --- | --- |
 | `/` | 나루 홈. 변하지 않는 두 개, 일하는 방식, 왜, 매니페스토 |
-| `/crossing` | 크로싱 서울. 닷새, 남는 것, 함께하는 곳, 등록 |
+| `/crossing` | 크로싱 서울. 계획했던 닷새, 남는 것, 함께하는 곳, 회고 |
 | `/crossing/team` | 멘토 시간표(Day 2, 3)와 미션 인증 올리기(Day 1~3). `?day=n` |
 | `/crossing/mentor` | 멘토 페이지. 멘토마다 받은 서명된 링크(`?k=`)로만 열립니다 |
 | `/crossing/vote` | 성과 공유회 날의 트랙별 인기투표 |
-| `/match` | Day 1 현장 팀 매칭용 AI 유형 테스트 |
+| `/match` | 현장 팀 매칭용 AI 유형 테스트. 닫혀 있고 안내만 보입니다 |
 | `/quiz` | 8월 팀 매칭에 쓴 유형 테스트 |
-| `/2026-08` | 제로백 빌더톤(2026년 8월, 싱가포르)의 기록 |
+| `/2026-08` | 제로백 빌더톤(2026년 8월, 싱가포르)의 기록. 날마다 나눈 이야기, 사진, 사람들, 함께한 곳 |
 | `/en/...` | 위 페이지의 영어판(`?lang=en`과 같음) |
 | `/naru` | `/`로 영구 이동 |
 | `/go/openchat/[src]` | 오픈채팅으로 보내는 중간 주소(어디서 들어왔는지 셈) |
 
 | API | 하는 일 |
 | --- | --- |
-| `/api/crossing/register` | 크로싱 서울 등록(Turnstile 확인) |
+| `/api/crossing/register` | 크로싱 서울 등록(Turnstile 확인). 등록은 닫혀 있습니다 |
 | `/api/crossing/mentoring` | 시간표 읽기와 칸 넣기(마감과 팀 간격 검사) |
 | `/api/crossing/proofs` | 미션 인증 사진과 PDF 올리기 |
 | `/api/crossing/mentor` | 멘토 페이지 데이터(서명된 키 확인) |
@@ -258,12 +274,12 @@ app/                     페이지와 API 라우트(위 표)
 components/
   naru/redesign/         나루 홈 화면과 한국어 글(copy.ts)
   crossing/redesign/     크로싱 서울 화면과 한국어 글(copy.ts)
-  crossing/              시간표(TeamTool), 멘토 페이지(MentorTool), 등록 모달, 하루의 흐름
-  journey/, home/        8월 기록과 옛 홈(배포 화면 아님)
-  shared/, ui/           헤더, 푸터, 로고 띠, 글자 크기
+  crossing/              시간표(TeamTool), 멘토 페이지(MentorTool), 인기투표, 등록 모달
+  archive/redesign/      8월 기록 화면, 글(copy.ts), 날마다 나눈 이야기(dayNotes.ts)
+  shared/, ui/           헤더, 푸터, 펼치기(Collapse), 글자 단과 버튼(redesign.tsx)
 data/                    글의 정본(naru, crossingTeam, crossingForm, dictionary, schedule, quiz)
 lib/                     날짜(naruDates), 등록 창, 시간표 규칙(crossingOps), Supabase 서버 클라이언트
-supabase/migrations/     표 정의 0001~0022
+supabase/migrations/     표 정의 0001~0026
 docs/                    brand.md(브랜드 정본), 브리프, 감사 기록, README 그림
 scripts/                 빌드 전 체인지로그 검사, 로고 처리, 명단 굽기
 public/                  로고, 사진, 서체, 매니페스토
@@ -351,7 +367,7 @@ dev 서버가 도는 동안 같은 폴더에서 `npm run build`를 돌리지 마
 주요 표: `crossing_registrations`, `crossing_members`, `crossing_teams`, `crossing_team_members`, `crossing_tracks`, `crossing_mentors`, `crossing_mentor_windows`, `crossing_mentor_bookings`, `crossing_mission_proofs`, `crossing_votes`, `crossing_match_profiles`. 8월 표는 `registrations`, `registration_members`, `day8_votes`. 운영진이 보는 뷰는 `crossing_participants`, `crossing_team_roster`, `crossing_mentor_timetable`, `crossing_mission_progress` 등입니다.
 
 <details>
-<summary>마이그레이션 0001~0022</summary>
+<summary>마이그레이션 0001~0026</summary>
 <br>
 
 | 파일 | 한 것 |
@@ -378,6 +394,9 @@ dev 서버가 도는 동안 같은 폴더에서 `npm run build`를 돌리지 마
 | 0020 | 멘토 한 분의 오전을 9:00~12:00으로 |
 | 0021 | 멘토 두 분의 날 바꿈 |
 | 0022 | 칸 마감(오전은 전날, 오후는 그날 12:00), 팀 간격 2시간, 멘토 장소 |
+| 0023 | 미션 인증은 한 번만, 이슈 브리프 버킷 |
+| 0024 | 팀 코드로 묶인 두 사람을 팀 짜기 명단에 |
+| 0026 | 크로싱 서울 등록을 DB에서 닫음(0025는 없음) |
 
 </details>
 
@@ -394,13 +413,15 @@ dev 서버가 도는 동안 같은 폴더에서 `npm run build`를 돌리지 마
 | 나루 홈 화면의 한국어 | `components/naru/redesign/copy.ts` |
 | 영어 전부와 한국어 기본값, 닷새와 미션의 데이터 | `data/naru.ts` |
 | 크로싱 서울의 이름과 날짜 | `lib/naruDates.ts` (단일 출처. 다른 곳에 날짜를 적지 않습니다) |
-| 등록 창이 열리고 닫히는 시각 | `lib/registrationWindow.ts` (`CROSSING_WINDOW`. 지금은 비어 있어 닫힘) |
+| 등록 창이 열리고 닫히는 시각 | `lib/registrationWindow.ts` (`CROSSING_WINDOW`. 2026-11-23에 닫힘) |
 | 등록 폼의 문항 | `data/crossingForm.ts` |
 | 시간표와 인증의 글 | `data/crossingTeam.ts` |
 | 시간표 규칙(칸 길이, 마감, 팀 간격) | `lib/crossingOps.ts` (DB 마이그레이션과 같은 값이어야 합니다) |
 | 함께하는 곳 로고 | `data/naru.ts` `decemberPartners`, `public/partners/` |
-| 8월 기록의 문장과 일정 | `data/dictionary.ts`, `data/schedule.ts` |
-| 색과 서체, 글자 크기 넷 | `tailwind.config.ts`, `app/globals.css`, `components/ui/typography.ts` |
+| 8월 기록의 화면 글 | `components/archive/redesign/copy.ts` |
+| 8월에 날마다 나눈 이야기 | `components/archive/redesign/dayNotes.ts` |
+| 함께한 곳의 소개와 지원 내역 | `data/partnerInfo.ts` |
+| 색과 서체, 글자 크기 셋, 모서리 넷, 움직임 시간 셋 | `app/globals.css`(값), `tailwind.config.ts`, `components/shared/redesign.tsx`, `lib/motion.ts` |
 | 공유 카드 | `lib/ogCards.tsx` |
 | 나루 로고 | `public/naru/` (같은 폴더 README에 출처와 규칙) |
 
@@ -425,8 +446,10 @@ dev 서버가 도는 동안 같은 폴더에서 `npm run build`를 돌리지 마
 | 주제 | 브리프 |
 | --- | --- |
 | 브랜드와 목소리 | `brand.md`, `brand-voice-brief.md`, `catchphrase-brief.md`, `crossing-seoul-positioning-brief.md`, `naru-identity-brief.md`, `write-first-brief.md` |
-| 화면과 디자인 | `site-tells-brief.md`, `merge-paper-brief.md`, `first-click-brief.md`, `density-brief.md`, `one-axis-brief.md` |
+| 화면과 디자인 | `site-tells-brief.md`, `merge-paper-brief.md`, `first-click-brief.md`, `density-brief.md`, `one-axis-brief.md`, `scale-tokens-brief.md` |
 | 크로싱 서울 프로그램 | `program-approach-brief.md`, `issue-first-brief.md`, `day-flow-brief.md`, `gains-detail-brief.md`, `outputs-two-sides-brief.md` |
+| 열지 않은 뒤 | `december-retro-brief.md`, `past-tense-brief.md` |
+| 8월 기록 | `aug-day-notes-brief.md` |
 | 멘토링과 시간표 | `mentoring-days-brief.md`, `mentoring-hours-brief.md`, `mentor-halfday-brief.md`, `booking-cutoff-brief.md`, `mentors-section-brief.md` |
 | 미션 | `milestone-mentoring-brief.md`, `missions-brief.md`, `mission-card-brief.md` |
 | 등록 | `registration-form-brief.md`, `register-ux-brief.md`, `supabase-december-brief.md` |
@@ -441,4 +464,4 @@ dev 서버가 도는 동안 같은 폴더에서 `npm run build`를 돌리지 마
 
 ## English summary
 
-NARU is a Korea-rooted, student-run, not-for-profit group that brings students in through events and grows them into a genuine community (A Korea-rooted collective of student builders). This repo is its website: the NARU home at `/` and CROSSING SEOUL at `/crossing`, the first event NARU runs itself (17 to 21 December 2026, Seoul). Two things do not change: a safe place to try something new, and a chance to prove your own worth. Over five days, teams take an issue from a company (a job still done by hand), pick one bottleneck in it, check it with working mentors they visit on Day 2 and 3, build a small tool for that bottleneck only, and present to the company at the Showcase on Day 4. There is no screening and no ranking. `/2026-08` keeps the record of the Zero100 builderthon in Singapore (August 2026), where NARU began; without it there is no NARU and no CROSSING SEOUL. The site is Next.js 15 on Vercel with Supabase behind server routes only. Korean screen copy lives in the two `copy.ts` files, English and Korean defaults in `data/naru.ts`, and `docs/brand.md` is the source of truth for names and sentences.
+NARU is a Korea-rooted, student-run, not-for-profit group that brings students in through events and grows them into a genuine community (A Korea-rooted collective of student builders). This repo is its website: the NARU home at `/`, the August 2026 record at `/2026-08`, and CROSSING SEOUL at `/crossing`. Two things do not change: a safe place to try something new, and a chance to prove your own worth. CROSSING SEOUL was planned as the first event NARU would run itself (17 to 21 December 2026, Seoul). It was not held, because far fewer participants than hoped would have crossed from Singapore; the page keeps the plan for the five days and a short retrospective. `/2026-08` keeps the record of the Zero100 builderthon in Singapore (August 2026), where NARU began; without it there is no NARU. Selecting a day there opens what speakers and mentors shared. The site is Next.js 15 on Vercel with Supabase behind server routes only. Korean screen copy lives in the two `copy.ts` files, English and Korean defaults in `data/naru.ts`, and `docs/brand.md` is the source of truth for names and sentences.

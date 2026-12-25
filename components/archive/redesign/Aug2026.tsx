@@ -12,16 +12,18 @@
 //   #partners  그때의 표기 그대로
 //   #media     제로백 빌더톤 기사(components/shared/MediaSection)
 //   #thanks    고마운 이름들, 다음 자리
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/LocaleContext";
 import { naru } from "@/data/naru";
+import Collapse from "@/components/shared/Collapse";
 import PhotoLightbox, { warmPhoto } from "@/components/shared/PhotoLightbox";
 import MediaSection from "@/components/shared/MediaSection";
 import { SiteFooter } from "@/components/shared/SiteChrome";
 import { DISPLAY, TITLE, LEAD, HEADING, BODY, META, INK, SOFT, NAVY, RULE, FRAME, BTN_PRIMARY, Lines } from "@/components/shared/redesign";
 import { aug as C } from "./copy";
+import { dayNotes, preNotes, type Talk } from "./dayNotes";
 import { partnerInfo } from "@/data/partnerInfo";
 
 const ZOOM = "relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[#F6F4EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naru-navy";
@@ -74,6 +76,56 @@ function Logos({ list, cols }: { list: Logo[]; cols: string }) {
   );
 }
 
+const DAY_COLS = "sm:grid-cols-[11rem_minmax(0,1fr)]";
+
+// DECIDED 2026-12-25 (사용자: "각날을 클릭하면 좀 디테일하게"): 한 줄 전체가 버튼이고, 누르면 그날 나눈 이야기(dayNotes.ts)가 아래로 펼쳐집니다.
+// 여러 날을 같이 열어 둘 수 있습니다. 접혀 있어도 글은 서버 HTML에 있습니다.
+function DayRow({ id, dot, label, date, what, line, talks }: { id: string; dot: string; label: string; date: string; what: string; line?: ReactNode; talks: Talk[] }) {
+  const { t } = useLocale();
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={`relative border-b ${RULE} pl-8`}>
+      <span aria-hidden="true" className={`absolute left-0 top-[24px] z-10 block h-3 w-3 rounded-full ${dot}`} />
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className="group flex w-full items-start justify-between gap-3 rounded-control py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-naru-navy"
+      >
+        <span className={`grid min-w-0 flex-1 gap-x-8 ${DAY_COLS}`}>
+          <span className={`${BODY} font-bold tabular-nums ${NAVY}`}>
+            {label} <span className={`ml-2 whitespace-nowrap font-semibold ${SOFT}`}>{date}</span>
+          </span>
+          <span className={`break-keep ${BODY} ${INK} group-hover:underline group-hover:decoration-naru-navy/30 group-hover:underline-offset-[5px]`}>{what}</span>
+        </span>
+        <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`mt-[6px] shrink-0 ${SOFT} transition-transform duration-fast motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <Collapse id={id} open={open}>
+        <div className={`grid gap-x-8 pb-6 pr-6 ${DAY_COLS}`}>
+          <div className="flex max-w-[46rem] flex-col gap-6 sm:col-start-2">
+            {line && <p className={`break-keep ${BODY} ${SOFT}`}>{line}</p>}
+            {talks.map((k) => (
+              <div key={k.title.en}>
+                <h3 className={`break-keep ${HEADING} ${INK}`}>{t(k.title)}</h3>
+                {k.by && <p className={`break-keep ${META} ${SOFT}`}>{t(k.by)}</p>}
+                {k.lead && <p className={`mt-2 break-keep ${BODY} ${INK}`}>{t(k.lead)}</p>}
+                <ul className={`mt-2 flex list-disc flex-col gap-2 pl-5 marker:text-naru-navy/40 ${BODY} ${INK}`}>
+                  {k.points.map((pt) => (
+                    <li key={pt.en} className="break-keep">{t(pt)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Collapse>
+    </li>
+  );
+}
+
 export default function Aug2026() {
   const { t } = useLocale();
   const photos = naru.record.photos;
@@ -122,27 +174,25 @@ export default function Aug2026() {
         <Chapter id="days" title={t(C.daysTitle)} lead={t(C.daysLead)}>
           <ol className="relative">
             <span aria-hidden="true" className="absolute bottom-6 left-[5px] top-6 w-px bg-naru-navy/25" />
-            <li className={`relative grid gap-x-8 gap-y-1 border-b ${RULE} py-4 pl-8 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)]`}>
-              <span aria-hidden="true" className="absolute left-0 top-[24px] z-10 block h-3 w-3 rounded-full border-[1.5px] border-dashed border-naru-navy bg-[#FCFBF8]" />
-              <p className={`${BODY} font-bold tabular-nums ${NAVY}`}>
-                {t(C.pre.label)} <span className={`ml-2 whitespace-nowrap font-semibold ${SOFT}`}>{C.pre.date} {t(C.pre.dow)}</span>
-              </p>
-              <div>
-                <p className={`break-keep ${BODY} ${INK}`}>{t(C.pre.what)}</p>
-                <p className={`mt-1 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.pre.line)} /></p>
-              </div>
-            </li>
+            <DayRow
+              id="aug-day-pre"
+              dot="border-[1.5px] border-dashed border-naru-navy bg-[#FCFBF8]"
+              label={t(C.pre.label)}
+              date={`${C.pre.date} ${t(C.pre.dow)}`}
+              what={t(C.pre.what)}
+              line={<Lines text={t(C.pre.line)} />}
+              talks={preNotes}
+            />
             {C.days.map((d, i) => (
-              <li key={d.date} className={`relative grid gap-x-8 border-b ${RULE} py-4 pl-8 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)]`}>
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 top-[24px] z-10 block h-3 w-3 rounded-full ${i === C.days.length - 1 ? "bg-naru-orange" : "border-[1.5px] border-naru-navy bg-[#FCFBF8]"}`}
-                />
-                <p className={`${BODY} font-bold tabular-nums ${NAVY}`}>
-                  Day {i + 1} <span className={`ml-2 font-semibold ${SOFT}`}>{d.date} {t(d.dow)}</span>
-                </p>
-                <p className={`break-keep ${BODY} ${INK}`}>{t(d.what)}</p>
-              </li>
+              <DayRow
+                key={d.date}
+                id={`aug-day-${i + 1}`}
+                dot={i === C.days.length - 1 ? "bg-naru-orange" : "border-[1.5px] border-naru-navy bg-[#FCFBF8]"}
+                label={`Day ${i + 1}`}
+                date={`${d.date} ${t(d.dow)}`}
+                what={t(d.what)}
+                talks={dayNotes[i]}
+              />
             ))}
           </ol>
         </Chapter>

@@ -33,8 +33,8 @@ export const aug = {
 
   daysTitle: p("8일", "Eight days"),
   daysLead: p(
-    "첫 이틀은 문제를 받고 배웠고 가운데 닷새는 멘토를 만나며 만들었어요.\n마지막 날에는 문제를 낸 회사 앞에 섰고요.",
-    "The first two days were for the problem and the basics, the middle five for building with mentors.\nOn the last day, teams stood in front of the company that set the problem.",
+    "첫 이틀은 문제를 받고 배웠고 가운데 닷새는 멘토를 만나며 만들었어요.\n마지막 날에는 문제를 낸 회사 앞에 섰고요.\n날을 누르면 그날 나눈 이야기가 펼쳐져요.",
+    "The first two days were for the problem and the basics, the middle five for building with mentors.\nOn the last day, teams stood in front of the company that set the problem.\nSelect a day to read what was shared.",
   ),
   // DECIDED 2026-12-25 (사용자: "8월에 그 시작전에 MS 연사 있었는데, 시작 몇일 전에 그것도 반영"): 8일에 넣지 않고 Day 1 앞에 한 줄로.
   // 연사가 이름 공개를 원하지 않았습니다(data/schedule.ts의 pre-enterprise-deep-dive). 이름, 사진, LinkedIn을 채우지 않습니다.
@@ -45,8 +45,8 @@ export const aug = {
     dow: p("목", "Thu"),
     what: p("Microsoft 솔루션 아키텍트의 테크 세션", "Tech session with a Microsoft solution architect"),
     line: p(
-      "주제는 ‘데모는 쉽고, 시스템은 어렵다’. 회사에서 실제로 쓰는 AI 에이전트를 만드는 이야기였어요.\n빌더톤에 신청하지 않은 한인 학생도 올 수 있었어요.",
-      "The topic was “The demo is easy, the system is hard”: building AI agents that companies really use.\nKorean students could come even if they had not signed up for the builderthon.",
+      "회사에서 실제로 쓰는 AI 에이전트를 만드는 이야기였어요.\n빌더톤에 신청하지 않은 한인 학생도 올 수 있었어요.",
+      "It was about building AI agents that companies really use.\nKorean students could come even if they had not signed up for the builderthon.",
     ),
   },
   days: [

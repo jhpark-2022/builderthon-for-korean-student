@@ -118,6 +118,7 @@
 | 11-09 | `readme-brief.md` | README를 읽는 사람 셋으로 | 적용 (dc4af93) |
 | 11-23 | `registration-close-brief.md` | 크로싱 서울 등록을 DB와 main에서 닫음 | 적용 |
 | 12-25 | `past-tense-brief.md` | 열지 않은 12월에 맞춘 글, 공유 카드, 접은 일정, 닫은 `/match` | 적용 |
+| 12-25 | `aug-day-notes-brief.md` | 8월 기록에서 날을 누르면 그날 나눈 이야기, README를 지금 상태로 | 적용 |
 | 12-25 | `scale-tokens-brief.md` | 모서리 넷, 움직임 시간 셋, 헤더 목차 밑줄 남색 | 적용 |
 | 12-24 | `three-sizes-brief.md` | 사이트 전체 글자 크기 셋, 중요도로 배정, 영어와 한국어 같은 배치 | 적용 |
 | 12-24 | `home-proof-brief.md` | 홈에 8월 사진과 숫자, 첫 화면 버튼, 회사용 목록 접기, 메일 버튼 | 적용 |

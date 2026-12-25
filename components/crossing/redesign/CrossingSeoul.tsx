@@ -39,6 +39,7 @@ import { VOTE_BUTTON_OPEN } from "@/lib/crossingVote";
 const HELD = false;
 import { useCrossingRegisterOptional } from "@/components/crossing/RegisterProvider";
 import PhotoLightbox, { warmPhoto } from "@/components/shared/PhotoLightbox";
+import Collapse from "@/components/shared/Collapse";
 import MobileChatBar from "@/components/shared/MobileChatBar";
 import MediaSection from "@/components/shared/MediaSection";
 import OpenChatLink from "@/components/ui/OpenChatLink";
@@ -75,19 +76,6 @@ function Stop({ arrive, passed = false, size = "md" }: { arrive: boolean; passed
         arrive ? `bg-naru-orange ${passed ? "ring-4 ring-naru-orange/25" : ""}` : `border-[1.5px] border-naru-navy ${passed ? "bg-naru-navy" : "bg-[#FCFBF8]"}`
       }`}
     />
-  );
-}
-
-/** 접히는 칸. 높이를 grid-rows로 열고 닫고, 닫혀 있는 동안은 inert라 탭으로 들어가지 않습니다. */
-function Collapse({ id, open, className = "", children }: { id: string; open: boolean; className?: string; children: ReactNode }) {
-  return (
-    <div
-      id={id}
-      inert={!open}
-      className={`grid transition-[grid-template-rows] duration-fast ease-standard motion-reduce:transition-none [html[data-motion=off]_&]:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"} ${className}`}
-    >
-      <div className="min-h-0 overflow-hidden">{children}</div>
-    </div>
   );
 }
 
