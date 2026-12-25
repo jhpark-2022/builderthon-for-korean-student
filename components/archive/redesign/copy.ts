@@ -36,6 +36,19 @@ export const aug = {
     "첫 이틀은 문제를 받고 배웠고 가운데 닷새는 멘토를 만나며 만들었어요.\n마지막 날에는 문제를 낸 회사 앞에 섰고요.",
     "The first two days were for the problem and the basics, the middle five for building with mentors.\nOn the last day, teams stood in front of the company that set the problem.",
   ),
+  // DECIDED 2026-12-25 (사용자: "8월에 그 시작전에 MS 연사 있었는데, 시작 몇일 전에 그것도 반영"): 8일에 넣지 않고 Day 1 앞에 한 줄로.
+  // 연사가 이름 공개를 원하지 않았습니다(data/schedule.ts의 pre-enterprise-deep-dive). 이름, 사진, LinkedIn을 채우지 않습니다.
+  // Microsoft는 파트너가 아니라 연사가 다니는 회사라 함께한 곳에는 두지 않습니다.
+  pre: {
+    label: p("사전 세션", "Pre-event"),
+    date: "08.13",
+    dow: p("목", "Thu"),
+    what: p("Microsoft 솔루션 아키텍트의 테크 세션", "Tech session with a Microsoft solution architect"),
+    line: p(
+      "주제는 ‘데모는 쉽고, 시스템은 어렵다’. 회사에서 실제로 쓰는 AI 에이전트를 만드는 이야기였어요.\n빌더톤에 신청하지 않은 한인 학생도 올 수 있었어요.",
+      "The topic was “The demo is easy, the system is hard”: building AI agents that companies really use.\nKorean students could come even if they had not signed up for the builderthon.",
+    ),
+  },
   days: [
     { date: "08.22", dow: p("토", "Sat"), what: p("오프닝, 문제 공개", "Opening, problem release") },
     { date: "08.23", dow: p("일", "Sun"), what: p("크래시코스", "Crash course") },
@@ -69,6 +82,8 @@ export const aug = {
         { name: p("원대로 대표님", "Won Dae-ro"), org: p("Wilt Venture Builder 창업자, 대표 (싱가포르)", "Founder & CEO, Wilt Venture Builder (SG)"), photo: "/people/2026-08/won.jpg", linkedin: "https://www.linkedin.com/in/wondaero/" },
         { name: p("한장환 님", "Jang Whan Han"), org: p("AWS Well-Architected Solution Innovation 솔루션즈 아키텍트 (싱가포르)", "Well-Architected Solution Innovation Solutions Architect, AWS (SG)"), photo: "/people/2026-08/han-jh.jpg", linkedin: "https://www.linkedin.com/in/jangwhan/" },
         { name: p("박희덕 대표님", "Park Hee-deok"), org: p("트랜스링크인베스트먼트 대표, GP", "CEO and General Partner, Translink Investment"), photo: "/people/2026-08/park.jpg", linkedin: "https://www.linkedin.com/in/hee-duk-park-304079bb/" },
+        // 이름 비공개(위 pre의 주석). 역할만 씁니다.
+        { name: p("솔루션 아키텍트", "Solution architect"), org: p("Microsoft 클라우드와 AI (8월 13일 사전 세션)", "Cloud & AI, Microsoft (pre-event session, 13 August)") },
       ] as Person[],
     },
     {

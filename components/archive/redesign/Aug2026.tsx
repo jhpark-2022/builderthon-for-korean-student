@@ -122,6 +122,16 @@ export default function Aug2026() {
         <Chapter id="days" title={t(C.daysTitle)} lead={t(C.daysLead)}>
           <ol className="relative">
             <span aria-hidden="true" className="absolute bottom-6 left-[5px] top-6 w-px bg-naru-navy/25" />
+            <li className={`relative grid gap-x-8 gap-y-1 border-b ${RULE} py-4 pl-8 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)]`}>
+              <span aria-hidden="true" className="absolute left-0 top-[24px] z-10 block h-3 w-3 rounded-full border-[1.5px] border-dashed border-naru-navy bg-[#FCFBF8]" />
+              <p className={`${BODY} font-bold tabular-nums ${NAVY}`}>
+                {t(C.pre.label)} <span className={`ml-2 whitespace-nowrap font-semibold ${SOFT}`}>{C.pre.date} {t(C.pre.dow)}</span>
+              </p>
+              <div>
+                <p className={`break-keep ${BODY} ${INK}`}>{t(C.pre.what)}</p>
+                <p className={`mt-1 break-keep ${BODY} ${SOFT}`}><Lines text={t(C.pre.line)} /></p>
+              </div>
+            </li>
             {C.days.map((d, i) => (
               <li key={d.date} className={`relative grid gap-x-8 border-b ${RULE} py-4 pl-8 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[11rem_minmax(0,1fr)]`}>
                 <span
